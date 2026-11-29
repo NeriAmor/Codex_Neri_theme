@@ -17,7 +17,7 @@ try {
   original = await trigger().getAttribute('data-selected-reasoning-effort');
   // Do not inject the source bundle: require the installed service to recover it.
   await page.evaluate(() => window.__codexEffortSlider?.destroy());
-  await page.waitForFunction(() => window.__codexEffortSlider?.version === 1);
+  await page.waitForFunction(() => window.__codexEffortSlider?.version === 2);
   check(true, 'installed companion automatically injects slider after destruction');
   await trigger().click(); await slider().waitFor();
   await slider().focus(); await page.keyboard.press('Home');

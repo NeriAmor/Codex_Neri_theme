@@ -1,8 +1,9 @@
 // Codex native model-menu adapter. No model catalog, quota, or conversation polling.
-if (window.__codexEffortSlider?.version === 1) return;
+if (window.__codexEffortSlider?.version === 2) return;
 window.__codexEffortSlider?.destroy();
 const effects = createUpstreamEffort();
 const mounts = new Map();
+const menuSelector = '[role="menu"]';
 const labels = { none: '无', minimal: '极低', low: '轻度', medium: '中', high: '高', xhigh: '极高', max: 'Max', ultra: 'Ultra', persistent: '持续' };
 const style = document.createElement('style');
 style.id = 'codex-effort-slider-style';
@@ -94,17 +95,24 @@ function sync() {
   for (const [host, mount] of mounts) if (!active.has(host)) unmount(host, mount);
 }
 
-// Mutation filtering ignores canvas/style animation churn from the slider itself.
+// Only menu changes can add or replace the native model controls.
 let scheduled = false;
 const observer = new MutationObserver(records => {
-  if (records.every(record => record.target.closest?.('.codex-effort-slider'))) return;
+  if (scheduled) return;
+  const menuChanged = records.some(({target, addedNodes, type}) => {
+    if (target.closest?.('.codex-effort-slider')) return false;
+    if (target.closest?.(menuSelector)) return true;
+    return type === 'childList' && [...addedNodes].some(node =>
+      node.nodeType === Node.ELEMENT_NODE && (node.matches(menuSelector) || node.querySelector(menuSelector)));
+  });
+  if (!menuChanged && ![...mounts.keys()].some(host => !host.isConnected)) return;
   if (!scheduled) {
     scheduled = true;
     queueMicrotask(() => { scheduled = false; sync(); });
   }
 });
-observer.observe(document.body, { childList: true, subtree: true });
-const timer = setInterval(sync, 400);
+observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-state'] });
+const timer = setInterval(() => { if (mounts.size) sync(); }, 400);
 function sliderKey(event) {
   if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) return;
   const container = event.target.closest?.('.codex-effort-slider');
@@ -118,7 +126,7 @@ function sliderKey(event) {
 // Codex's delegated menu handlers can consume End before the slider's keydown.
 window.addEventListener('keydown', sliderKey, true);
 window.__codexEffortSlider = {
-  version: 1,
+  version: 2,
   destroy() {
     observer.disconnect();
     clearInterval(timer);

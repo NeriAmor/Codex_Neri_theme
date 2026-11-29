@@ -55,14 +55,28 @@ html[data-codex-prism] [data-codex-prism-provider-label] {display:none!important
 /* NERI_THEME_CSS */
 `;
   // Codex displays the custom model provider name beneath the account header.
-  function hideProviderLabel() {
-    for (const label of document.querySelectorAll('[role="menu"] [role="menuitem"].cursor-default.select-text.text-codex-description')) {
+  const providerLabel = '[role="menu"] [role="menuitem"].cursor-default.select-text.text-codex-description';
+  function hideProviderLabel(labels) {
+    for (const label of labels) {
       label.toggleAttribute('data-codex-prism-provider-label', label.textContent.trim() === '晚照云');
     }
   }
-  const providerLabelObserver = new MutationObserver(hideProviderLabel);
+  const providerLabelObserver = new MutationObserver(records => {
+    const labels = new Set();
+    for (const record of records) {
+      const target = record.target.nodeType === Node.ELEMENT_NODE ? record.target : record.target.parentElement;
+      const label = target?.closest(providerLabel);
+      if (label) labels.add(label);
+      for (const node of record.addedNodes) {
+        if (node.nodeType !== Node.ELEMENT_NODE) continue;
+        if (node.matches(providerLabel)) labels.add(node);
+        for (const item of node.querySelectorAll(providerLabel)) labels.add(item);
+      }
+    }
+    hideProviderLabel(labels);
+  });
   providerLabelObserver.observe(document.documentElement, {childList:true, subtree:true, characterData:true});
-  hideProviderLabel();
+  hideProviderLabel(document.querySelectorAll(providerLabel));
   function mount() {
     /* NERI_FRAME_SCRIPT */
     /* NERI_COMPOSER_SCRIPT */

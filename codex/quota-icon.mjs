@@ -9,6 +9,10 @@ function installQuotaIcon(artwork,exhaustedArtwork) {
   if(window.__codexPrismQuota)return;
   let serial=0,scheduled=false,disposed=false;
   const mounted=new Map();
+  const buttonSelector='button:is([aria-label="用量"],[aria-label="Usage"])';
+  const buttons=new Set();
+  let tooltipIds=new Set();
+  let lastTooltips=[];
   const clamp=v=>Math.max(0,Math.min(100,v));
   function description(button) {
     // 只读取额度按钮及其关联 Tooltip，避免把聊天正文中的“使用上限”当作额度状态。
@@ -60,7 +64,10 @@ function installQuotaIcon(artwork,exhaustedArtwork) {
   function sync() {
     scheduled=false;if(disposed)return;
     const seen=new Set();
-    for(const button of document.querySelectorAll('button[aria-label="用量"],button[aria-label="Usage"]')) {
+    tooltipIds=new Set();
+    for(const button of buttons) {
+      if(!button.isConnected||!button.matches(buttonSelector)){buttons.delete(button);continue;}
+      for(const id of (button.getAttribute('aria-describedby')||'').split(/\s+/))if(id)tooltipIds.add(id);
       const text=description(button);
       const exhaustedText=/已用完|已耗尽|额度用尽|已达到(?:使用)?上限|(?:usage|quota)\s+limit\s+(?:reached|exceeded)|reached\s+(?:your\s+)?(?:usage\s+)?limit|quota\s+(?:exhausted|exceeded)/i.test(text);
       const natives=[...button.querySelectorAll('svg:not([data-neri-quota])')]
@@ -95,12 +102,33 @@ function installQuotaIcon(artwork,exhaustedArtwork) {
       }
     }
     for(const [slot,svg] of mounted)if(!seen.has(slot)){svg.remove();slot.removeAttribute('data-neri-quota-slot');mounted.delete(slot);}
+    lastTooltips=[...tooltipIds].map(id=>document.getElementById(id)).filter(Boolean);
   }
   const observer=new MutationObserver(records=>{
-    // 忽略自身 SVG 内的写入，避免 observer 反复触发。
-    if(!scheduled&&records.some(r=>!r.target.closest?.('[data-neri-quota]'))){scheduled=true;queueMicrotask(sync);}
+    let changed=false;
+    const tooltips=[...tooltipIds].map(id=>document.getElementById(id)).filter(Boolean);
+    for(const record of records){
+      const target=record.target.nodeType===Node.ELEMENT_NODE?record.target:record.target.parentElement;
+      if(target?.closest('[data-neri-quota]'))continue;
+      const button=target?.closest(buttonSelector);
+      if(button){buttons.add(button);changed=true;}
+      if(buttons.has(target)||tooltips.some(tip=>tip.contains(record.target))||lastTooltips.includes(target))changed=true;
+      for(const node of record.addedNodes){
+        if(node.nodeType!==Node.ELEMENT_NODE)continue;
+        if(node.matches(buttonSelector)){buttons.add(node);changed=true;}
+        for(const item of node.querySelectorAll(buttonSelector)){buttons.add(item);changed=true;}
+        if(tooltips.some(tip=>node.contains(tip)))changed=true;
+      }
+      for(const node of record.removedNodes){
+        if(node.nodeType!==Node.ELEMENT_NODE)continue;
+        if(lastTooltips.some(tip=>node.contains(tip)))changed=true;
+        for(const item of buttons)if(node.contains(item))changed=true;
+      }
+    }
+    if(changed&&!scheduled){scheduled=true;queueMicrotask(sync);}
   });
-  observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-description','aria-describedby','aria-label','title','stroke-dashoffset','stroke-dasharray','pathLength','data-icon','data-testid','opacity','class','style']});
+  observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-description','aria-describedby','aria-label','title','stroke-dashoffset','stroke-dasharray','pathLength','data-icon','data-testid','opacity','class','style','id']});
   window.__codexPrismQuota={sync,destroy(){disposed=true;observer.disconnect();for(const [slot,svg] of mounted){svg.remove();slot.removeAttribute('data-neri-quota-slot');}mounted.clear();delete window.__codexPrismQuota;}};
+  for(const button of document.querySelectorAll(buttonSelector))buttons.add(button);
   sync();
 }

@@ -28,7 +28,6 @@
   // upstream/packages/effects/builtin/caret/effect.js
   var require_effect = __commonJS({
     "upstream/packages/effects/builtin/caret/effect.js"(exports, module) {
-      "use strict";
       module.exports = function caret2(ctx) {
         const clip = document.createElement("div");
         clip.setAttribute("data-woodfish-caret-clip", "");
@@ -152,7 +151,6 @@ ${blink || ""}
   // upstream/packages/effects/builtin/typing-particles/effect.js
   var require_effect2 = __commonJS({
     "upstream/packages/effects/builtin/typing-particles/effect.js"(exports, module) {
-      "use strict";
       module.exports = function typingParticles(ctx) {
         const MAX_PER_SECOND = 240;
         const dots = [];
@@ -426,6 +424,71 @@ ${blink || ""}
     return HEX_COLOR_PATTERN.test(value) || CSS_NAMED_COLORS.has(value.toLowerCase()) || isValidFunctionalColor(value);
   }
 
+  // upstream/packages/theme-core/src/effects/sanitize.ts
+  var EFFECT_INPUT_LIMITS = {
+    customRuleCount: 32,
+    customRuleLength: 4096,
+    customRulesTotalLength: 16384,
+    gradientStopCount: 16,
+    gradientStopLength: 64
+  };
+  var UNSAFE_CSS_PATTERN = /<\/?script\b|<\/style\b|@import\b|url\s*\(|(?:-webkit-)?image-set\s*\(|\bimage\s*\(|(?:https?|data|file|ftp|blob):/i;
+  function normalizeCssForSafety(value) {
+    const withoutComments = value.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\\(?:\r\n|[\n\r\f])/g, "");
+    return withoutComments.replace(
+      /\\([0-9a-f]{1,6})(?:[ \t\r\n\f])?|\\([^\r\n\f])/gi,
+      (_match, hexadecimal, escapedCharacter) => {
+        if (!hexadecimal) {
+          return escapedCharacter ?? "";
+        }
+        const codePoint = Number.parseInt(hexadecimal, 16);
+        return codePoint === 0 || codePoint > 1114111 ? "\uFFFD" : String.fromCodePoint(codePoint);
+      }
+    );
+  }
+  function containsUnsafeCss(value) {
+    return UNSAFE_CSS_PATTERN.test(normalizeCssForSafety(value));
+  }
+  function sanitizeCustomCssRules(value) {
+    if (!Array.isArray(value)) {
+      return [];
+    }
+    const rules = [];
+    let totalLength = 0;
+    for (const candidate of value.slice(0, EFFECT_INPUT_LIMITS.customRuleCount)) {
+      if (typeof candidate !== "string") {
+        continue;
+      }
+      const rule = candidate.trim();
+      if (rule.length === 0 || rule.length > EFFECT_INPUT_LIMITS.customRuleLength || totalLength + rule.length > EFFECT_INPUT_LIMITS.customRulesTotalLength || containsUnsafeCss(rule)) {
+        continue;
+      }
+      rules.push(rule);
+      totalLength += rule.length;
+    }
+    return rules;
+  }
+
+  // upstream/packages/theme-core/src/effects/params.ts
+  var DEFAULT_CURSOR_GRADIENT_STOPS = /* @__PURE__ */ Object.freeze([
+    "#ff2d95",
+    "#ff4500",
+    "#ffd700",
+    "#7cfc00",
+    "#00ffff",
+    "#1e90ff",
+    "#9370db",
+    "#ff00ff",
+    "#ff1493"
+  ]);
+  var DEFAULT_CURSOR = /* @__PURE__ */ Object.freeze({
+    animationDuration: 8,
+    gradientStops: DEFAULT_CURSOR_GRADIENT_STOPS,
+    borderRadius: 2,
+    glowBlur: 0,
+    glowOpacity: 0.7
+  });
+
   // upstream/packages/theme-core/src/effects/plugins.ts
   var EFFECT_HOSTS = ["codex", "vscode"];
   var EFFECT_ID = /^[a-z][a-z0-9-]{0,39}$/;
@@ -610,6 +673,1379 @@ ${blink || ""}
     }
     return values;
   }
+
+  // upstream/packages/theme-core/src/palettes/originals.ts
+  var ORIGINAL_PALETTES = [
+    {
+      slug: "light",
+      label: "Woodfish Light",
+      type: "light",
+      ui: {
+        bg: "#FBFAF7",
+        bgAlt: "#F3F1EC",
+        bgDeep: "#ECE9E2",
+        bgWidget: "#FFFFFF",
+        border: "#DDD8CE",
+        fg: "#24292F",
+        fgMuted: "#57606A",
+        fgSubtle: "#8C959F",
+        lineHighlight: "#F1EEE6",
+        selection: "#C9DCF7",
+        selectionInactive: "#E2E8F2",
+        findMatch: "#F6D58E",
+        accent: "#1F5FBF",
+        accentFg: "#FFFFFF",
+        accent2: "#B4235A",
+        error: "#CF222E",
+        warning: "#9A6700",
+        info: "#1F5FBF",
+        success: "#1A7F37"
+      },
+      tokens: {
+        keyword: "#B4235A",
+        storage: "#7B3FC4",
+        function: "#1F5FBF",
+        type: "#0B7568",
+        string: "#3B7A1C",
+        number: "#A04F00",
+        parameter: "#8A6200",
+        variable: "#2B3A67",
+        property: "#0A6A8A",
+        decorator: "#9B2F94",
+        operator: "#8E3A55",
+        punctuation: "#5B6370",
+        comment: "#6A737D",
+        tag: "#B4235A",
+        attribute: "#8A6200",
+        regexp: "#0B7568",
+        escape: "#A04F00",
+        namespace: "#5F4BB6",
+        macro: "#9B2F94",
+        self: "#7B3FC4",
+        invalid: "#CF222E"
+      },
+      ansi: [
+        "#24292F",
+        "#CF222E",
+        "#1A7F37",
+        "#9A6700",
+        "#1F5FBF",
+        "#8250DF",
+        "#1B7C83",
+        "#6E7781",
+        "#57606A",
+        "#A40E26",
+        "#2DA44E",
+        "#BF8700",
+        "#218BFF",
+        "#A475F9",
+        "#3192AA",
+        "#8C959F"
+      ],
+      meta: {
+        activityBadgeGradient: "linear-gradient(45deg, #1F5FBF, #B4235A)",
+        activityBadgeTextColor: "#FFFFFF",
+        tabBorderGradient: "linear-gradient(to right, #1F5FBF, #7B3FC4, #B4235A, #0B7568)",
+        runtime: {
+          activityBadgeShadow: "none",
+          tabBorderShadow: "none",
+          tabBorderAnimationDuration: "6s",
+          cursorDefaults: {
+            animationDuration: 10,
+            gradientStops: ["#1F5FBF", "#7B3FC4", "#B4235A", "#A04F00", "#0B7568", "#1F5FBF"],
+            borderRadius: 1,
+            glowBlur: 0,
+            glowOpacity: 0.35
+          }
+        }
+      }
+    },
+    {
+      slug: "black",
+      label: "Woodfish Black",
+      type: "dark",
+      ui: {
+        bg: "#000000",
+        bgAlt: "#0A0A0A",
+        bgDeep: "#050505",
+        bgWidget: "#111111",
+        border: "#1F1F1F",
+        fg: "#E6E6E6",
+        fgMuted: "#A3A3A3",
+        fgSubtle: "#6B6B6B",
+        lineHighlight: "#0E0E0E",
+        selection: "#2A2440",
+        selectionInactive: "#1C1A26",
+        findMatch: "#5C4A12",
+        accent: "#EACD61",
+        accentFg: "#141414",
+        accent2: "#EA618E",
+        error: "#FF5C7A",
+        warning: "#EACD61",
+        info: "#61AFEA",
+        success: "#3CEC85"
+      },
+      tokens: {
+        keyword: "#EA618E",
+        storage: "#B78AFF",
+        function: "#61AFEA",
+        type: "#22ECDB",
+        string: "#3CEC85",
+        number: "#FF9E64",
+        parameter: "#EACD61",
+        variable: "#E6E6E6",
+        property: "#D9C9A3",
+        decorator: "#C79BFF",
+        operator: "#F28AAA",
+        punctuation: "#A3A3A3",
+        comment: "#6E7D92",
+        tag: "#EA618E",
+        attribute: "#EACD61",
+        regexp: "#22ECDB",
+        escape: "#FF9E64",
+        namespace: "#7EE0D4",
+        macro: "#C79BFF",
+        self: "#B78AFF",
+        invalid: "#FF5C7A"
+      },
+      ansi: [
+        "#1A1A1A",
+        "#FF5C7A",
+        "#3CEC85",
+        "#EACD61",
+        "#61AFEA",
+        "#B78AFF",
+        "#22ECDB",
+        "#D4D4D4",
+        "#5C5C5C",
+        "#FF8197",
+        "#6AF5A2",
+        "#F5DD85",
+        "#8AC6F2",
+        "#CDB0FF",
+        "#6BF5EA",
+        "#FFFFFF"
+      ],
+      meta: {
+        activityBadgeGradient: "linear-gradient(45deg, #EACD61, #EA618E)",
+        activityBadgeTextColor: "#141414",
+        tabBorderGradient: "linear-gradient(to right, #EACD61, #EA618E, #3CEC85, #61AFEA)",
+        runtime: {
+          activityBadgeShadow: "0 0 10px rgb(234 97 142 / 35%)",
+          tabBorderShadow: "0 0 8px rgb(97 175 234 / 30%)",
+          tabBorderAnimationDuration: "4s",
+          cursorDefaults: {
+            animationDuration: 8,
+            gradientStops: [
+              "#EACD61",
+              "#EA618E",
+              "#B78AFF",
+              "#61AFEA",
+              "#22ECDB",
+              "#3CEC85",
+              "#EACD61"
+            ],
+            borderRadius: 2,
+            glowBlur: 0,
+            glowOpacity: 0.7
+          }
+        }
+      }
+    },
+    {
+      slug: "neon",
+      label: "Woodfish Neon",
+      type: "dark",
+      ui: {
+        bg: "#0D0B1E",
+        bgAlt: "#110E27",
+        bgDeep: "#090716",
+        bgWidget: "#17133A",
+        border: "#2A2356",
+        fg: "#E8E3FF",
+        fgMuted: "#A9A3D9",
+        fgSubtle: "#6C6A99",
+        lineHighlight: "#151232",
+        selection: "#3A2A6E",
+        selectionInactive: "#251E4A",
+        findMatch: "#6B2A5E",
+        accent: "#FF2E97",
+        accentFg: "#0D0B1E",
+        accent2: "#00E5FF",
+        error: "#FF4D6D",
+        warning: "#FFE66D",
+        info: "#00E5FF",
+        success: "#01FFC3"
+      },
+      tokens: {
+        keyword: "#FF2E97",
+        storage: "#B967FF",
+        function: "#00E5FF",
+        type: "#01FFC3",
+        string: "#B8FF5A",
+        number: "#FF9E3D",
+        parameter: "#FFE66D",
+        variable: "#E8E3FF",
+        property: "#8EC5FF",
+        decorator: "#FF6AD5",
+        operator: "#FF6AD5",
+        punctuation: "#A9A3D9",
+        comment: "#7A76B0",
+        tag: "#FF2E97",
+        attribute: "#FFE66D",
+        regexp: "#01FFC3",
+        escape: "#FF9E3D",
+        namespace: "#7DF9FF",
+        macro: "#FF6AD5",
+        self: "#B967FF",
+        invalid: "#FF4D6D"
+      },
+      ansi: [
+        "#1B1740",
+        "#FF4D6D",
+        "#01FFC3",
+        "#FFE66D",
+        "#00A3FF",
+        "#B967FF",
+        "#00E5FF",
+        "#D9D4F5",
+        "#4A4580",
+        "#FF7A93",
+        "#5CFFD8",
+        "#FFF09E",
+        "#4DC0FF",
+        "#D09BFF",
+        "#7DF9FF",
+        "#FFFFFF"
+      ],
+      meta: {
+        activityBadgeGradient: "linear-gradient(45deg, #FF2E97, #00E5FF)",
+        activityBadgeTextColor: "#0D0B1E",
+        tabBorderGradient: "linear-gradient(to right, #FF2E97, #B967FF, #00E5FF, #01FFC3)",
+        runtime: {
+          activityBadgeShadow: "0 0 12px rgb(255 46 151 / 45%)",
+          tabBorderShadow: "0 0 10px rgb(0 229 255 / 40%)",
+          tabBorderAnimationDuration: "3s",
+          cursorDefaults: {
+            animationDuration: 6,
+            gradientStops: ["#FF2E97", "#B967FF", "#00E5FF", "#01FFC3", "#FFE66D", "#FF2E97"],
+            borderRadius: 2,
+            glowBlur: 0,
+            glowOpacity: 0.8
+          }
+        }
+      }
+    }
+  ];
+
+  // upstream/packages/theme-core/src/palettes/ported.ts
+  var PORTED_PALETTES = [
+    {
+      slug: "dark",
+      label: "Woodfish Dark",
+      type: "dark",
+      ui: {
+        bg: "#1C2433",
+        bgAlt: "#181F2C",
+        bgDeep: "#131822",
+        bgWidget: "#253043",
+        border: "#11161F",
+        fg: "#D0D7E4",
+        fgMuted: "#9AA2AF",
+        fgSubtle: "#727A88",
+        lineHighlight: "#8196B50F",
+        selection: "#8196B54D",
+        selectionInactive: "#8196B54D",
+        findMatch: "#8196B530",
+        accent: "#EACD61",
+        accentFg: "#464646",
+        accent2: "#EA618E",
+        error: "#E35535",
+        warning: "#EACD61",
+        info: "#69C3FF",
+        success: "#3CEC85"
+      },
+      tokens: {
+        keyword: "#EACD61",
+        storage: "#B78AFF",
+        function: "#69C3FF",
+        type: "#B78AFF",
+        string: "#3CEC85",
+        number: "#FF955C",
+        parameter: "#F38CEC",
+        variable: "#FF738A",
+        property: "#FF738A",
+        decorator: "#F38CEC",
+        operator: "#EACD61",
+        punctuation: "#646C7A",
+        comment: "#4A5E84",
+        tag: "#69C3FF",
+        attribute: "#EACD61",
+        regexp: "#3CEC85",
+        escape: "#E35535",
+        namespace: "#B78AFF",
+        macro: "#69C3FF",
+        self: "#FF955C",
+        invalid: "#E35535"
+      },
+      ansi: [
+        "#1C2433",
+        "#E35535",
+        "#3CEC85",
+        "#EACD61",
+        "#69C3FF",
+        "#F38CEC",
+        "#22ECDB",
+        "#D0D7E4",
+        "#3E4F71",
+        "#FF4319",
+        "#29FF82",
+        "#FFD94C",
+        "#69C3FF",
+        "#FF80F6",
+        "#0FFFEB",
+        "#FFFFFF"
+      ],
+      meta: {
+        activityBadgeGradient: "linear-gradient(45deg, #eacd61, #ea618e)",
+        activityBadgeTextColor: "rgb(70 70 70)",
+        tabBorderGradient: "linear-gradient(to right, #eacd61, #ea618e, #3cec85, #61afea)",
+        runtime: {
+          activityBadgeShadow: "none",
+          tabBorderShadow: "none",
+          tabBorderAnimationDuration: "3s"
+        }
+      }
+    },
+    {
+      slug: "dracula",
+      label: "Woodfish Dracula",
+      type: "dark",
+      ui: {
+        bg: "#282A36",
+        bgAlt: "#21222C",
+        bgDeep: "#191A21",
+        bgWidget: "#343746",
+        border: "#191A21",
+        fg: "#F8F8F2",
+        fgMuted: "#BABBBA",
+        fgSubtle: "#8C8D90",
+        lineHighlight: "#333540",
+        selection: "#44475A",
+        selectionInactive: "#44475A",
+        findMatch: "#FFB86C80",
+        accent: "#FF79C6",
+        accentFg: "#282A36",
+        accent2: "#BD93F9",
+        error: "#FF5555",
+        warning: "#FFB86C",
+        info: "#BD93F9",
+        success: "#50FA7B"
+      },
+      tokens: {
+        keyword: "#FF79C6",
+        storage: "#FF79C6",
+        function: "#50FA7B",
+        type: "#8BE9FD",
+        string: "#F1FA8C",
+        number: "#BD93F9",
+        parameter: "#FFB86C",
+        variable: "#F8F8F2",
+        property: "#F8F8F2",
+        decorator: "#50FA7B",
+        operator: "#FF79C6",
+        punctuation: "#F8F8F2",
+        comment: "#6272A4",
+        tag: "#FF79C6",
+        attribute: "#50FA7B",
+        regexp: "#F1FA8C",
+        escape: "#FF79C6",
+        namespace: "#8BE9FD",
+        macro: "#50FA7B",
+        self: "#BD93F9",
+        invalid: "#FF5555"
+      },
+      ansi: [
+        "#21222C",
+        "#FF5555",
+        "#50FA7B",
+        "#F1FA8C",
+        "#BD93F9",
+        "#FF79C6",
+        "#8BE9FD",
+        "#F8F8F2",
+        "#6272A4",
+        "#FF6E6E",
+        "#69FF94",
+        "#FFFFA5",
+        "#D6ACFF",
+        "#FF92DF",
+        "#A4FFFF",
+        "#FFFFFF"
+      ],
+      meta: {
+        activityBadgeGradient: "linear-gradient(45deg, #ff79c6, #bd93f9)",
+        activityBadgeTextColor: "#282A36",
+        tabBorderGradient: "linear-gradient(to right, #ff79c6, #bd93f9, #8be9fd, #50fa7b)",
+        runtime: {
+          activityBadgeShadow: "0 0 10px rgb(255 121 198 / 35%)",
+          tabBorderShadow: "0 0 8px rgb(189 147 249 / 32%)",
+          tabBorderAnimationDuration: "7s",
+          cursorDefaults: {
+            animationDuration: 12,
+            gradientStops: [
+              "#ff79c6",
+              "#bd93f9",
+              "#8be9fd",
+              "#50fa7b",
+              "#8be9fd",
+              "#bd93f9",
+              "#ff79c6"
+            ],
+            borderRadius: 1,
+            glowBlur: 0,
+            glowOpacity: 0.45
+          }
+        }
+      }
+    },
+    {
+      slug: "onedark",
+      label: "Woodfish One Dark Pro",
+      type: "dark",
+      ui: {
+        bg: "#282C34",
+        bgAlt: "#21252B",
+        bgDeep: "#21252B",
+        bgWidget: "#32373F",
+        border: "#3E4452",
+        fg: "#ABB2BF",
+        fgMuted: "#848A96",
+        fgSubtle: "#676C77",
+        lineHighlight: "#2C313C",
+        selection: "#67769660",
+        selectionInactive: "#67769660",
+        findMatch: "#D19A6644",
+        accent: "#61AFEF",
+        accentFg: "#282C34",
+        accent2: "#C678DD",
+        error: "#C24038",
+        warning: "#D19A66",
+        info: "#61AFEF",
+        success: "#8CC265"
+      },
+      tokens: {
+        keyword: "#C678DD",
+        storage: "#C678DD",
+        function: "#61AFEF",
+        type: "#E5C07B",
+        string: "#98C379",
+        number: "#D19A66",
+        parameter: "#E06C75",
+        variable: "#E06C75",
+        property: "#E06C75",
+        decorator: "#61AFEF",
+        operator: "#56B6C2",
+        punctuation: "#ABB2BF",
+        comment: "#7F848E",
+        tag: "#E06C75",
+        attribute: "#D19A66",
+        regexp: "#E06C75",
+        escape: "#56B6C2",
+        namespace: "#E5C07B",
+        macro: "#61AFEF",
+        self: "#E5C07B",
+        invalid: "#FFFFFF"
+      },
+      ansi: [
+        "#3F4451",
+        "#E05561",
+        "#8CC265",
+        "#D18F52",
+        "#4AA5F0",
+        "#C162DE",
+        "#42B3C2",
+        "#D7DAE0",
+        "#4F5666",
+        "#FF616E",
+        "#A5E075",
+        "#F0A45D",
+        "#4DC4FF",
+        "#DE73FF",
+        "#4CD1E0",
+        "#E6E6E6"
+      ],
+      meta: {
+        activityBadgeGradient: "linear-gradient(45deg, #61AFEF, #C678DD)",
+        activityBadgeTextColor: "#282C34",
+        tabBorderGradient: "linear-gradient(to right, #61AFEF, #C678DD, #E06C75, #98C379)",
+        runtime: {
+          activityBadgeShadow: "none",
+          tabBorderShadow: "none",
+          tabBorderAnimationDuration: "6s",
+          cursorDefaults: {
+            animationDuration: 10,
+            gradientStops: [
+              "#61AFEF",
+              "#C678DD",
+              "#E06C75",
+              "#E5C07B",
+              "#98C379",
+              "#56B6C2",
+              "#61AFEF"
+            ],
+            borderRadius: 1,
+            glowBlur: 0,
+            glowOpacity: 0.45
+          }
+        }
+      }
+    },
+    {
+      slug: "tokyonight",
+      label: "Woodfish Tokyo Night",
+      type: "dark",
+      ui: {
+        bg: "#1A1B26",
+        bgAlt: "#16161E",
+        bgDeep: "#16161E",
+        bgWidget: "#252734",
+        border: "#101014",
+        fg: "#A9B1D6",
+        fgMuted: "#7E84A2",
+        fgSubtle: "#5E637A",
+        lineHighlight: "#1E202E",
+        selection: "#515C7E4D",
+        selectionInactive: "#515C7E25",
+        findMatch: "#3D59A166",
+        accent: "#7AA2F7",
+        accentFg: "#1A1B26",
+        accent2: "#BB9AF7",
+        error: "#DB4B4B",
+        warning: "#E0AF68",
+        info: "#0DA0BA",
+        success: "#449DAB"
+      },
+      tokens: {
+        keyword: "#BB9AF7",
+        storage: "#BB9AF7",
+        function: "#7AA2F7",
+        type: "#C0CAF5",
+        string: "#9ECE6A",
+        number: "#FF9E64",
+        parameter: "#E0AF68",
+        variable: "#C0CAF5",
+        property: "#7DCFFF",
+        decorator: "#7AA2F7",
+        operator: "#89DDFF",
+        punctuation: "#89DDFF",
+        comment: "#51597D",
+        tag: "#F7768E",
+        attribute: "#BB9AF7",
+        regexp: "#B4F9F8",
+        escape: "#89DDFF",
+        namespace: "#0DB9D7",
+        macro: "#7AA2F7",
+        self: "#F7768E",
+        invalid: "#FF5370"
+      },
+      ansi: [
+        "#363B54",
+        "#F7768E",
+        "#73DACA",
+        "#E0AF68",
+        "#7AA2F7",
+        "#BB9AF7",
+        "#7DCFFF",
+        "#787C99",
+        "#363B54",
+        "#F7768E",
+        "#73DACA",
+        "#E0AF68",
+        "#7AA2F7",
+        "#BB9AF7",
+        "#7DCFFF",
+        "#ACB0D0"
+      ],
+      meta: {
+        activityBadgeGradient: "linear-gradient(45deg, #7AA2F7, #BB9AF7)",
+        activityBadgeTextColor: "#1A1B26",
+        tabBorderGradient: "linear-gradient(to right, #7AA2F7, #BB9AF7, #F7768E, #9ECE6A)",
+        runtime: {
+          activityBadgeShadow: "none",
+          tabBorderShadow: "none",
+          tabBorderAnimationDuration: "6s",
+          cursorDefaults: {
+            animationDuration: 10,
+            gradientStops: [
+              "#7AA2F7",
+              "#BB9AF7",
+              "#F7768E",
+              "#E0AF68",
+              "#9ECE6A",
+              "#7DCFFF",
+              "#7AA2F7"
+            ],
+            borderRadius: 1,
+            glowBlur: 0,
+            glowOpacity: 0.45
+          }
+        }
+      }
+    },
+    {
+      slug: "catppuccin-mocha",
+      label: "Woodfish Catppuccin Mocha",
+      type: "dark",
+      ui: {
+        bg: "#1E1E2E",
+        bgAlt: "#181825",
+        bgDeep: "#11111B",
+        bgWidget: "#313244",
+        border: "#181825",
+        fg: "#CDD6F4",
+        fgMuted: "#999FB9",
+        fgSubtle: "#72768D",
+        lineHighlight: "#CDD6F412",
+        selection: "#9399B240",
+        selectionInactive: "#9399B240",
+        findMatch: "#5E3F53",
+        accent: "#CBA6F7",
+        accentFg: "#1E1E2E",
+        accent2: "#F5C2E7",
+        error: "#F38BA8",
+        warning: "#FAB387",
+        info: "#89B4FA",
+        success: "#A6E3A1"
+      },
+      tokens: {
+        keyword: "#CBA6F7",
+        storage: "#CBA6F7",
+        function: "#89B4FA",
+        type: "#F9E2AF",
+        string: "#A6E3A1",
+        number: "#FAB387",
+        parameter: "#EBA0AC",
+        variable: "#CDD6F4",
+        property: "#F9E2AF",
+        decorator: "#89B4FA",
+        operator: "#94E2D5",
+        punctuation: "#9399B2",
+        comment: "#9399B2",
+        tag: "#89B4FA",
+        attribute: "#F9E2AF",
+        regexp: "#A6E3A1",
+        escape: "#F5C2E7",
+        namespace: "#F9E2AF",
+        macro: "#89B4FA",
+        self: "#F38BA8",
+        invalid: "#F38BA8"
+      },
+      ansi: [
+        "#45475A",
+        "#F38BA8",
+        "#A6E3A1",
+        "#F9E2AF",
+        "#89B4FA",
+        "#F5C2E7",
+        "#94E2D5",
+        "#A6ADC8",
+        "#585B70",
+        "#F37799",
+        "#89D88B",
+        "#EBD391",
+        "#74A8FC",
+        "#F2AEDE",
+        "#6BD7CA",
+        "#BAC2DE"
+      ],
+      meta: {
+        activityBadgeGradient: "linear-gradient(45deg, #CBA6F7, #F5C2E7)",
+        activityBadgeTextColor: "#1E1E2E",
+        tabBorderGradient: "linear-gradient(to right, #CBA6F7, #F5C2E7, #89B4FA, #A6E3A1)",
+        runtime: {
+          activityBadgeShadow: "none",
+          tabBorderShadow: "none",
+          tabBorderAnimationDuration: "6s",
+          cursorDefaults: {
+            animationDuration: 10,
+            gradientStops: [
+              "#CBA6F7",
+              "#F5C2E7",
+              "#F38BA8",
+              "#FAB387",
+              "#F9E2AF",
+              "#A6E3A1",
+              "#89DCEB",
+              "#89B4FA",
+              "#CBA6F7"
+            ],
+            borderRadius: 1,
+            glowBlur: 0,
+            glowOpacity: 0.45
+          }
+        }
+      }
+    },
+    {
+      slug: "catppuccin-latte",
+      label: "Woodfish Catppuccin Latte",
+      type: "light",
+      ui: {
+        bg: "#EFF1F5",
+        bgAlt: "#E6E9EF",
+        bgDeep: "#DCE0E8",
+        bgWidget: "#FFFFFF",
+        border: "#E6E9EF",
+        fg: "#4C4F69",
+        fgMuted: "#7D7F93",
+        fgSubtle: "#A1A3B2",
+        lineHighlight: "#4C4F6912",
+        selection: "#7C7F934D",
+        selectionInactive: "#7C7F934D",
+        findMatch: "#E6ADBD",
+        accent: "#8839EF",
+        accentFg: "#EFF1F5",
+        accent2: "#EA76CB",
+        error: "#D20F39",
+        warning: "#FE640B",
+        info: "#1E66F5",
+        success: "#40A02B"
+      },
+      tokens: {
+        keyword: "#8839EF",
+        storage: "#8839EF",
+        function: "#1E66F5",
+        type: "#DF8E1D",
+        string: "#40A02B",
+        number: "#FE640B",
+        parameter: "#E64553",
+        variable: "#4C4F69",
+        property: "#DF8E1D",
+        decorator: "#1E66F5",
+        operator: "#179299",
+        punctuation: "#7C7F93",
+        comment: "#7C7F93",
+        tag: "#1E66F5",
+        attribute: "#DF8E1D",
+        regexp: "#40A02B",
+        escape: "#EA76CB",
+        namespace: "#DF8E1D",
+        macro: "#1E66F5",
+        self: "#D20F39",
+        invalid: "#D20F39"
+      },
+      ansi: [
+        "#5C5F77",
+        "#D20F39",
+        "#40A02B",
+        "#DF8E1D",
+        "#1E66F5",
+        "#EA76CB",
+        "#179299",
+        "#ACB0BE",
+        "#6C6F85",
+        "#DE293E",
+        "#49AF3D",
+        "#EEA02D",
+        "#456EFF",
+        "#FE85D8",
+        "#2D9FA8",
+        "#BCC0CC"
+      ],
+      meta: {
+        activityBadgeGradient: "linear-gradient(45deg, #8839EF, #EA76CB)",
+        activityBadgeTextColor: "#EFF1F5",
+        tabBorderGradient: "linear-gradient(to right, #8839EF, #EA76CB, #1E66F5, #40A02B)",
+        runtime: {
+          activityBadgeShadow: "none",
+          tabBorderShadow: "none",
+          tabBorderAnimationDuration: "6s",
+          cursorDefaults: {
+            animationDuration: 10,
+            gradientStops: [
+              "#8839EF",
+              "#EA76CB",
+              "#D20F39",
+              "#FE640B",
+              "#DF8E1D",
+              "#40A02B",
+              "#04A5E5",
+              "#1E66F5",
+              "#8839EF"
+            ],
+            borderRadius: 1,
+            glowBlur: 0,
+            glowOpacity: 0.35
+          }
+        }
+      }
+    },
+    {
+      slug: "nord",
+      label: "Woodfish Nord",
+      type: "dark",
+      ui: {
+        bg: "#2E3440",
+        bgAlt: "#2E3440",
+        bgDeep: "#2E3440",
+        bgWidget: "#3B4252",
+        border: "#3B4252",
+        fg: "#D8DEE9",
+        fgMuted: "#A5ABB7",
+        fgSubtle: "#7F8591",
+        lineHighlight: "#3B4252",
+        selection: "#434C5ECC",
+        selectionInactive: "#434C5ECC",
+        findMatch: "#88C0D066",
+        accent: "#88C0D0",
+        accentFg: "#2E3440",
+        accent2: "#B48EAD",
+        error: "#BF616A",
+        warning: "#EBCB8B",
+        info: "#88C0D0",
+        success: "#A3BE8C"
+      },
+      tokens: {
+        keyword: "#81A1C1",
+        storage: "#81A1C1",
+        function: "#88C0D0",
+        type: "#8FBCBB",
+        string: "#A3BE8C",
+        number: "#B48EAD",
+        parameter: "#D8DEE9",
+        variable: "#D8DEE9",
+        property: "#D8DEE9",
+        decorator: "#88C0D0",
+        operator: "#81A1C1",
+        punctuation: "#ECEFF4",
+        comment: "#616E88",
+        tag: "#81A1C1",
+        attribute: "#8FBCBB",
+        regexp: "#EBCB8B",
+        escape: "#EBCB8B",
+        namespace: "#D8DEE9",
+        macro: "#88C0D0",
+        self: "#81A1C1",
+        invalid: "#D8DEE9"
+      },
+      ansi: [
+        "#3B4252",
+        "#BF616A",
+        "#A3BE8C",
+        "#EBCB8B",
+        "#81A1C1",
+        "#B48EAD",
+        "#88C0D0",
+        "#E5E9F0",
+        "#4C566A",
+        "#BF616A",
+        "#A3BE8C",
+        "#EBCB8B",
+        "#81A1C1",
+        "#B48EAD",
+        "#8FBCBB",
+        "#ECEFF4"
+      ],
+      meta: {
+        activityBadgeGradient: "linear-gradient(45deg, #88C0D0, #B48EAD)",
+        activityBadgeTextColor: "#2E3440",
+        tabBorderGradient: "linear-gradient(to right, #8FBCBB, #88C0D0, #81A1C1, #B48EAD)",
+        runtime: {
+          activityBadgeShadow: "none",
+          tabBorderShadow: "none",
+          tabBorderAnimationDuration: "6s",
+          cursorDefaults: {
+            animationDuration: 10,
+            gradientStops: [
+              "#8FBCBB",
+              "#88C0D0",
+              "#81A1C1",
+              "#5E81AC",
+              "#B48EAD",
+              "#A3BE8C",
+              "#8FBCBB"
+            ],
+            borderRadius: 1,
+            glowBlur: 0,
+            glowOpacity: 0.45
+          }
+        }
+      }
+    },
+    {
+      slug: "github-dark",
+      label: "Woodfish GitHub Dark",
+      type: "dark",
+      ui: {
+        bg: "#0D1117",
+        bgAlt: "#010409",
+        bgDeep: "#010409",
+        bgWidget: "#161B22",
+        border: "#30363D",
+        fg: "#E6EDF3",
+        fgMuted: "#A5ABB1",
+        fgSubtle: "#757A80",
+        lineHighlight: "#6E76811A",
+        selection: "#1E385B",
+        selectionInactive: "#182B44",
+        findMatch: "#9E6A03",
+        accent: "#4493F8",
+        accentFg: "#0D1117",
+        accent2: "#AB7DF8",
+        error: "#FF7B72",
+        warning: "#D29922",
+        info: "#2F81F7",
+        success: "#3FB950"
+      },
+      tokens: {
+        keyword: "#FF7B72",
+        storage: "#FF7B72",
+        function: "#D2A8FF",
+        type: "#FFA657",
+        string: "#A5D6FF",
+        number: "#79C0FF",
+        parameter: "#FFA657",
+        variable: "#E6EDF3",
+        property: "#E6EDF3",
+        decorator: "#D2A8FF",
+        operator: "#FF7B72",
+        punctuation: "#E6EDF3",
+        comment: "#8B949E",
+        tag: "#7EE787",
+        attribute: "#79C0FF",
+        regexp: "#A5D6FF",
+        escape: "#FF7B72",
+        namespace: "#FFA657",
+        macro: "#D2A8FF",
+        self: "#79C0FF",
+        invalid: "#FFA198"
+      },
+      ansi: [
+        "#484F58",
+        "#FF7B72",
+        "#3FB950",
+        "#D29922",
+        "#58A6FF",
+        "#BC8CFF",
+        "#39C5CF",
+        "#B1BAC4",
+        "#6E7681",
+        "#FFA198",
+        "#56D364",
+        "#E3B341",
+        "#79C0FF",
+        "#D2A8FF",
+        "#56D4DD",
+        "#FFFFFF"
+      ],
+      meta: {
+        activityBadgeGradient: "linear-gradient(45deg, #4493F8, #AB7DF8)",
+        activityBadgeTextColor: "#0D1117",
+        tabBorderGradient: "linear-gradient(to right, #4493F8, #AB7DF8, #F778BA, #3FB950)",
+        runtime: {
+          activityBadgeShadow: "none",
+          tabBorderShadow: "none",
+          tabBorderAnimationDuration: "6s",
+          cursorDefaults: {
+            animationDuration: 10,
+            gradientStops: [
+              "#4493F8",
+              "#AB7DF8",
+              "#F778BA",
+              "#FF7B72",
+              "#D29922",
+              "#3FB950",
+              "#4493F8"
+            ],
+            borderRadius: 1,
+            glowBlur: 0,
+            glowOpacity: 0.45
+          }
+        }
+      }
+    },
+    {
+      slug: "github-light",
+      label: "Woodfish GitHub Light",
+      type: "light",
+      ui: {
+        bg: "#FFFFFF",
+        bgAlt: "#F6F8FA",
+        bgDeep: "#F6F8FA",
+        bgWidget: "#FFFFFF",
+        border: "#D0D7DE",
+        fg: "#1F2328",
+        fgMuted: "#626568",
+        fgSubtle: "#949698",
+        lineHighlight: "#EAEEF280",
+        selection: "#B5D2F4",
+        selectionInactive: "#CEE1F8",
+        findMatch: "#BF8700",
+        accent: "#0969DA",
+        accentFg: "#FFFFFF",
+        accent2: "#8250DF",
+        error: "#CF222E",
+        warning: "#4D2D00",
+        info: "#0969DA",
+        success: "#1A7F37"
+      },
+      tokens: {
+        keyword: "#CF222E",
+        storage: "#CF222E",
+        function: "#8250DF",
+        type: "#953800",
+        string: "#0A3069",
+        number: "#0550AE",
+        parameter: "#953800",
+        variable: "#1F2328",
+        property: "#1F2328",
+        decorator: "#8250DF",
+        operator: "#CF222E",
+        punctuation: "#1F2328",
+        comment: "#6E7781",
+        tag: "#116329",
+        attribute: "#0550AE",
+        regexp: "#0A3069",
+        escape: "#CF222E",
+        namespace: "#953800",
+        macro: "#8250DF",
+        self: "#0550AE",
+        invalid: "#82071E"
+      },
+      ansi: [
+        "#24292F",
+        "#CF222E",
+        "#116329",
+        "#4D2D00",
+        "#0969DA",
+        "#8250DF",
+        "#1B7C83",
+        "#6E7781",
+        "#57606A",
+        "#A40E26",
+        "#1A7F37",
+        "#633C01",
+        "#218BFF",
+        "#A475F9",
+        "#3192AA",
+        "#8C959F"
+      ],
+      meta: {
+        activityBadgeGradient: "linear-gradient(45deg, #0969DA, #8250DF)",
+        activityBadgeTextColor: "#FFFFFF",
+        tabBorderGradient: "linear-gradient(to right, #0969DA, #8250DF, #BF3989, #1A7F37)",
+        runtime: {
+          activityBadgeShadow: "none",
+          tabBorderShadow: "none",
+          tabBorderAnimationDuration: "6s",
+          cursorDefaults: {
+            animationDuration: 10,
+            gradientStops: [
+              "#0969DA",
+              "#8250DF",
+              "#BF3989",
+              "#CF222E",
+              "#9A6700",
+              "#1A7F37",
+              "#0969DA"
+            ],
+            borderRadius: 1,
+            glowBlur: 0,
+            glowOpacity: 0.35
+          }
+        }
+      }
+    },
+    {
+      slug: "nightowl",
+      label: "Woodfish Night Owl",
+      type: "dark",
+      ui: {
+        bg: "#011627",
+        bgAlt: "#011627",
+        bgDeep: "#011627",
+        bgWidget: "#0B253A",
+        border: "#011627",
+        fg: "#D6DEEB",
+        fgMuted: "#97A2B1",
+        fgSubtle: "#677685",
+        lineHighlight: "#28707D29",
+        selection: "#1D3B53",
+        selectionInactive: "#7E57C25A",
+        findMatch: "#5F7E9779",
+        accent: "#82AAFF",
+        accentFg: "#011627",
+        accent2: "#C792EA",
+        error: "#EF5350",
+        warning: "#B39554",
+        info: "#82AAFF",
+        success: "#C5E478"
+      },
+      tokens: {
+        keyword: "#C792EA",
+        storage: "#C792EA",
+        function: "#82AAFF",
+        type: "#FFCB8B",
+        string: "#ECC48D",
+        number: "#F78C6C",
+        parameter: "#D7DBE0",
+        variable: "#C5E478",
+        property: "#BAEBE2",
+        decorator: "#82AAFF",
+        operator: "#C792EA",
+        punctuation: "#D6DEEB",
+        comment: "#637777",
+        tag: "#CAECE6",
+        attribute: "#C5E478",
+        regexp: "#5CA7E4",
+        escape: "#F78C6C",
+        namespace: "#D6DEEB",
+        macro: "#82AAFF",
+        self: "#7FDBCA",
+        invalid: "#FFFFFF"
+      },
+      ansi: [
+        "#011627",
+        "#EF5350",
+        "#22DA6E",
+        "#C5E478",
+        "#82AAFF",
+        "#C792EA",
+        "#21C7A8",
+        "#FFFFFF",
+        "#575656",
+        "#EF5350",
+        "#22DA6E",
+        "#FFEB95",
+        "#82AAFF",
+        "#C792EA",
+        "#7FDBCA",
+        "#FFFFFF"
+      ],
+      meta: {
+        activityBadgeGradient: "linear-gradient(45deg, #82AAFF, #C792EA)",
+        activityBadgeTextColor: "#011627",
+        tabBorderGradient: "linear-gradient(to right, #82AAFF, #C792EA, #7FDBCA, #ADDB67)",
+        runtime: {
+          activityBadgeShadow: "none",
+          tabBorderShadow: "none",
+          tabBorderAnimationDuration: "6s",
+          cursorDefaults: {
+            animationDuration: 10,
+            gradientStops: [
+              "#82AAFF",
+              "#C792EA",
+              "#FF5874",
+              "#F78C6C",
+              "#ECC48D",
+              "#ADDB67",
+              "#7FDBCA",
+              "#82AAFF"
+            ],
+            borderRadius: 1,
+            glowBlur: 0,
+            glowOpacity: 0.45
+          }
+        }
+      }
+    },
+    {
+      slug: "ayu-mirage",
+      label: "Woodfish Ayu Mirage",
+      type: "dark",
+      ui: {
+        bg: "#242936",
+        bgAlt: "#1F2430",
+        bgDeep: "#181C26",
+        bgWidget: "#282E3B",
+        border: "#171B24",
+        fg: "#CCCAC2",
+        fgMuted: "#9A9A98",
+        fgSubtle: "#747679",
+        lineHighlight: "#1A1F29",
+        selection: "#409FFF40",
+        selectionInactive: "#409FFF21",
+        findMatch: "#736950",
+        accent: "#FFCC66",
+        accentFg: "#1F2430",
+        accent2: "#F28779",
+        error: "#FF6666",
+        warning: "#FFCC66",
+        info: "#FFCC66",
+        success: "#87D96C"
+      },
+      tokens: {
+        keyword: "#FFA659",
+        storage: "#FFA659",
+        function: "#FFCD66",
+        type: "#73D0FF",
+        string: "#D5FF80",
+        number: "#DFBFFF",
+        parameter: "#DFBFFF",
+        variable: "#CCCAC2",
+        property: "#CCCAC2",
+        decorator: "#D9BE98",
+        operator: "#F29E74",
+        punctuation: "#999998",
+        comment: "#6E7C8F",
+        tag: "#5CCFE6",
+        attribute: "#FFCD66",
+        regexp: "#95E6CB",
+        escape: "#95E6CB",
+        namespace: "#73D0FF",
+        macro: "#FFCD66",
+        self: "#5CCFE6",
+        invalid: "#FF6666"
+      },
+      ansi: [
+        "#171B24",
+        "#F28273",
+        "#87D96C",
+        "#FCCA60",
+        "#6ACDFF",
+        "#DDBBFF",
+        "#93E2C8",
+        "#C7C7C7",
+        "#686868",
+        "#F28779",
+        "#D5FF80",
+        "#FFCD66",
+        "#73D0FF",
+        "#DFBFFF",
+        "#95E6CB",
+        "#FFFFFF"
+      ],
+      meta: {
+        activityBadgeGradient: "linear-gradient(45deg, #FFCC66, #F28779)",
+        activityBadgeTextColor: "#1F2430",
+        tabBorderGradient: "linear-gradient(to right, #FFCC66, #F28779, #73D0FF, #D5FF80)",
+        runtime: {
+          activityBadgeShadow: "none",
+          tabBorderShadow: "none",
+          tabBorderAnimationDuration: "6s",
+          cursorDefaults: {
+            animationDuration: 10,
+            gradientStops: [
+              "#FFCC66",
+              "#FFAD66",
+              "#F28779",
+              "#DFBFFF",
+              "#73D0FF",
+              "#95E6CB",
+              "#D5FF80",
+              "#FFCC66"
+            ],
+            borderRadius: 1,
+            glowBlur: 0,
+            glowOpacity: 0.45
+          }
+        }
+      }
+    },
+    {
+      slug: "gruvbox-dark",
+      label: "Woodfish Gruvbox Dark",
+      type: "dark",
+      ui: {
+        bg: "#282828",
+        bgAlt: "#282828",
+        bgDeep: "#282828",
+        bgWidget: "#373633",
+        border: "#3C3836",
+        fg: "#EBDBB2",
+        fgMuted: "#B1A689",
+        fgSubtle: "#857E6A",
+        lineHighlight: "#3C383660",
+        selection: "#689D6A40",
+        selectionInactive: "#689D6A40",
+        findMatch: "#83A59870",
+        accent: "#FABD2F",
+        accentFg: "#282828",
+        accent2: "#FE8019",
+        error: "#CC241D",
+        warning: "#D79921",
+        info: "#458588",
+        success: "#98971A"
+      },
+      tokens: {
+        keyword: "#FB4934",
+        storage: "#FE8019",
+        function: "#FABD2F",
+        type: "#FABD2F",
+        string: "#B8BB26",
+        number: "#D3869B",
+        parameter: "#83A598",
+        variable: "#83A598",
+        property: "#83A598",
+        decorator: "#FABD2F",
+        operator: "#8EC07C",
+        punctuation: "#A89984",
+        comment: "#928374",
+        tag: "#8EC07C",
+        attribute: "#FABD2F",
+        regexp: "#FE8019",
+        escape: "#D3869B",
+        namespace: "#FABD2F",
+        macro: "#FABD2F",
+        self: "#83A598",
+        invalid: "#CC241D"
+      },
+      ansi: [
+        "#3C3836",
+        "#CC241D",
+        "#98971A",
+        "#D79921",
+        "#458588",
+        "#B16286",
+        "#689D6A",
+        "#A89984",
+        "#928374",
+        "#FB4934",
+        "#B8BB26",
+        "#FABD2F",
+        "#83A598",
+        "#D3869B",
+        "#8EC07C",
+        "#EBDBB2"
+      ],
+      meta: {
+        activityBadgeGradient: "linear-gradient(45deg, #FABD2F, #FE8019)",
+        activityBadgeTextColor: "#282828",
+        tabBorderGradient: "linear-gradient(to right, #FABD2F, #FE8019, #FB4934, #B8BB26)",
+        runtime: {
+          activityBadgeShadow: "none",
+          tabBorderShadow: "none",
+          tabBorderAnimationDuration: "6s",
+          cursorDefaults: {
+            animationDuration: 10,
+            gradientStops: [
+              "#FB4934",
+              "#FE8019",
+              "#FABD2F",
+              "#B8BB26",
+              "#8EC07C",
+              "#83A598",
+              "#D3869B",
+              "#FB4934"
+            ],
+            borderRadius: 1,
+            glowBlur: 0,
+            glowOpacity: 0.45
+          }
+        }
+      }
+    }
+  ];
+
+  // upstream/packages/theme-core/src/palettes/all.ts
+  var [WOODFISH_DARK, WOODFISH_DRACULA, ...POPULAR_PALETTES] = PORTED_PALETTES;
+  var WOODFISH_PALETTES = /* @__PURE__ */ Object.freeze([
+    WOODFISH_DARK,
+    WOODFISH_DRACULA,
+    ...ORIGINAL_PALETTES,
+    ...POPULAR_PALETTES
+  ]);
 
   // upstream/packages/renderer-runtime/src/styleManager.ts
   function createStyleManager(options) {
@@ -1847,6 +3283,53 @@ ${blink || ""}
   ].map((tag) => `[data-markdown-text-style="assistant-message"] ${tag}`).join(", ");
   var BODY_ROOT_SELECTOR = selectorOf("assistantMarkdown");
 
+  // upstream/apps/chatgpt-app/src/settings.ts
+  var CODEX_PALETTE_SLUGS = Object.freeze(
+    WOODFISH_PALETTES.map((palette) => palette.slug)
+  );
+  var CODEX_DEFAULT_BACKGROUND_ID = "caiyun";
+  var CODEX_GRADIENT_BACKGROUND_ID = "gradient";
+  var SAVED_BACKGROUND_ID = /^[0-9a-f]{12}$/;
+  function isCodexBackgroundId(value) {
+    return typeof value === "string" && (value === CODEX_DEFAULT_BACKGROUND_ID || value === CODEX_GRADIENT_BACKGROUND_ID || SAVED_BACKGROUND_ID.test(value));
+  }
+  function section(input, key2) {
+    if (input === null || typeof input !== "object") {
+      return {};
+    }
+    const value = input[key2];
+    return value !== null && typeof value === "object" ? value : {};
+  }
+  function paletteSlug(value) {
+    return typeof value === "string" && CODEX_PALETTE_SLUGS.includes(value) ? value : null;
+  }
+  function codexPaletteMode(slug) {
+    return findCodexPalette(slug).type === "light" ? "light" : "dark";
+  }
+  function paletteFor(mode, value) {
+    const slug = paletteSlug(value);
+    return slug && codexPaletteMode(slug) === mode ? slug : null;
+  }
+  function normalizeCodexSettings(input = {}) {
+    const palette = section(input, "palette");
+    const loose = input !== null && typeof input === "object" ? input : {};
+    const image = loose.backgroundImage ?? section(input, "background").image;
+    return {
+      palette: { dark: paletteFor("dark", palette.dark), light: paletteFor("light", palette.light) },
+      backgroundImage: isCodexBackgroundId(image) ? image : CODEX_DEFAULT_BACKGROUND_ID,
+      customCss: sanitizeCustomCssRules(loose.customCss)
+    };
+  }
+  var DEFAULT_CODEX_SETTINGS = Object.freeze(normalizeCodexSettings());
+  var DEFAULT_CODEX_CARET_STOPS = DEFAULT_CURSOR.gradientStops;
+  function findCodexPalette(slug) {
+    const palette = WOODFISH_PALETTES.find((candidate) => candidate.slug === slug);
+    if (!palette) {
+      throw new Error(`Unknown palette: ${slug}`);
+    }
+    return palette;
+  }
+
   // upstream/apps/chatgpt-app/src/renderer/caretLayer.ts
   var owners = /* @__PURE__ */ new WeakMap();
   function placeCaretLayer(layer, caret2) {
@@ -1917,7 +3400,8 @@ ${blink || ""}
   }
 
   // reply-particles.js
-  var chatTurn = '[data-chatgpt-conversation-selection-target] [data-talvt-turn-state="in_progress"]';
+  var activeTurn = '[data-talvt-turn-state="in_progress"]';
+  var chatTurn = "[data-chatgpt-conversation-selection-target] " + activeTurn;
   var chatReply = '[data-markdown-text-style="assistant-message"]';
   var codexTimeline = "[data-app-action-timeline-scroll]";
   var codexComposerCover = "[data-thread-scroll-footer] > .bg-surface.pointer-events-none";
@@ -1960,7 +3444,18 @@ ${blink || ""}
       if (!frame) frame = requestAnimationFrame(sync);
     }
     const observer = new MutationObserver((records) => {
-      if (records.some((record) => !reply?.contains(record.target))) schedule();
+      if (reply && !reply.isConnected) {
+        schedule();
+        return;
+      }
+      if (records.some(({ target, type, addedNodes }) => {
+        if (reply?.contains(target)) return false;
+        if (type === "attributes" || target.closest?.(activeTurn) || target.closest?.('[data-app-action-sidebar-thread-active="true"]')) return true;
+        if (target.closest?.(codexTimeline) && !target.closest("[data-chatgpt-conversation-selection-target]")) {
+          return [...addedNodes].some((node) => node.nodeType === Node.ELEMENT_NODE && (node.matches(chatReply) || node.querySelector(chatReply)));
+        }
+        return [...addedNodes].some((node) => node.nodeType === Node.ELEMENT_NODE && (node.matches(activeTurn) || node.querySelector(activeTurn)));
+      })) schedule();
     });
     observer.observe(document.body, {
       subtree: true,
@@ -1968,7 +3463,7 @@ ${blink || ""}
       attributes: true,
       attributeFilter: ["data-talvt-turn-state", "data-app-action-sidebar-thread-active", "data-sidebar-indicator"]
     });
-    const timer = setInterval(schedule, 400);
+    const timer = setInterval(schedule, 1500);
     sync();
     return () => {
       observer.disconnect();
@@ -1979,7 +3474,7 @@ ${blink || ""}
   }
 
   // renderer.js
-  var import_effect = __toESM(require_effect());
+  var import_effect = __toESM(require_effect(), 1);
 
   // upstream/packages/effects/builtin/caret/effect.json
   var effect_default = {
@@ -2068,7 +3563,7 @@ ${blink || ""}
   };
 
   // renderer.js
-  var import_effect3 = __toESM(require_effect2());
+  var import_effect3 = __toESM(require_effect2(), 1);
 
   // upstream/packages/effects/builtin/typing-particles/effect.json
   var effect_default2 = {

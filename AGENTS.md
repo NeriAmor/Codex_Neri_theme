@@ -40,3 +40,4 @@
 | 输入框底部原生控制区外壳必须透明，不能覆盖内部模型/语音/发送按钮 | node test/composer-border.mjs + node test/live-composer.mjs 检查长条背景、主按钮颜色和命中 |
 
 | 星轨华框必须使用border-starlight四角及原始横/纵SVG平铺，角饰160–240px且比例统一；菜单文字和头像须留空 | node test/frame-starlight.mjs + node test/live-frame.mjs + python test/frame-pixels.py + node test/live-frame-visibility.mjs |
+| 流式回复的正文更新不能触发输入框边框、菜单或额度图标的整页扫描 | `node test/long-chat.mjs` 用长对话和持续更新验证 |

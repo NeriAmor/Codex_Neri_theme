@@ -1,4 +1,4 @@
-# Neri Desktop Theme 1.1.10
+# Neri Desktop Theme 1.1.11
 
 Windows ChatGPT / Codex 桌面外观插件。
 
@@ -83,3 +83,9 @@ python test/frame-pixels.py
 按最新素材说明恢复 v1 精致星夜输入框边框：48×48四角/-8px、260×18星冠/-9px、220×14底饰/-7px，移除 v2 内层缝边并减弱光晕。保留全屏星轨华框、深浅模式、玻璃滑块及原生按钮交互。
 
 验证：`node test/composer-border.mjs`、`node test/live-composer.mjs`、`npm run test:browser`、`npm run test:appearance`。
+
+## 1.1.11
+
+减少长对话中流式回复触发的整页扫描。输入框边框、菜单、额度图标和粒子只处理与自身相关的页面变化。主题连接后通过短消息同步配置，窗口首次连接或重载时才传送完整脚本。
+
+用 `node test/long-chat.mjs` 检查长对话中的扫描次数和输入响应。壁纸、毛玻璃和粒子仍沿用用户设置。

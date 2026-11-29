@@ -6,6 +6,7 @@ const browser=await chromium.connectOverCDP('http://127.0.0.1:9340');
 const page=browser.contexts().flatMap(c=>c.pages()).find(p=>p.url()==='app://-/index.html');
 const errors=[];const onError=e=>errors.push(e.message);page.on('pageerror',onError);
 let checks=0;const check=(v,m)=>{assert.ok(v,m);checks++;};
+const fixedCorner=i=>Math.abs(parseFloat(i.width)-48)<.02&&Math.abs(parseFloat(i.height)-48)<.02;
 let scrollState;
 try {
   await page.bringToFront();
@@ -23,14 +24,23 @@ try {
   check(capsule.old.every(v=>v==='none')&&capsule.stitch.events==='none','v1 removes old outline and inner stitch without intercepting clicks');
   check(capsule.pieces.length===6&&capsule.pieces.every(i=>i.ready),'all six bundled SVG images decode in real host');
   check(capsule.pieces.every(i=>i.events==='none'&&i.fit==='contain'),'decorations never intercept and retain aspect ratio');
-  check(capsule.pieces.filter(i=>i.name.includes('corner')).every(i=>i.width==='48px'&&i.height==='48px'),'four corners remain fixed size');
+  check(capsule.pieces.filter(i=>i.name.includes('corner')).every(fixedCorner),'four corners remain fixed size');
   check(capsule.gap>14,'decorations stay above the full-window bottom edge');
   const expandedStyle=await page.evaluate(()=>{const s=document.createElement('style');s.id='neri-composer-size-test';s.textContent='[data-neri-composer-border]{min-height:240px!important}';document.head.append(s);return true;});
   try{
-    check(await action.evaluate(e=>[...e.closest('[data-composer-surface-variant]').querySelectorAll('.neri-c-corner')].every(i=>getComputedStyle(i).width==='48px'&&getComputedStyle(i).height==='48px')),'expanded native capsule never stretches corner art');
+    const expandedCorners=await action.evaluate(e=>[...e.closest('[data-composer-surface-variant]').querySelectorAll('.neri-c-corner')].map(i=>{
+      const style=getComputedStyle(i);return {width:style.width,height:style.height};
+    }));
+    check(expandedCorners.length===4&&expandedCorners.every(fixedCorner),'expanded native capsule never stretches corner art');
     await page.screenshot({path:fileURLToPath(new URL('../artifacts/53-composer-expanded.png',import.meta.url))});
   }finally{await page.evaluate(()=>document.getElementById('neri-composer-size-test')?.remove());}
-  const normal=await action.evaluate(e=>({background:getComputedStyle(e).backgroundColor,color:getComputedStyle(e.querySelector('svg')).color,radius:getComputedStyle(e).borderRadius,label:e.getAttribute('aria-label')}));
+  await page.mouse.move(600,50);
+  let normal;
+  for(let i=0;i<20;i++){
+    normal=await action.evaluate(e=>({background:getComputedStyle(e).backgroundColor,color:getComputedStyle(e.querySelector('svg')).color,radius:getComputedStyle(e).borderRadius,label:e.getAttribute('aria-label')}));
+    if(normal.background==='rgb(201, 74, 97)')break;
+    await page.waitForTimeout(50);
+  }
   check(normal.background==='rgb(201, 74, 97)','primary action uses madder red');
   check((normal.color.match(/\d+/g)||[]).slice(0,3).every(v=>Number(v)>=220),'action icon remains light');
   check(normal.radius==='50%','primary action stays circular');

@@ -1,7 +1,8 @@
 import { cutArea, watchStream } from '@woodfish/renderer-runtime';
 import { findStreamingReply } from '@upstream/apps/chatgpt-app/src/renderer/effects';
 
-const chatTurn = '[data-chatgpt-conversation-selection-target] [data-talvt-turn-state="in_progress"]';
+const activeTurn = '[data-talvt-turn-state="in_progress"]';
+const chatTurn = '[data-chatgpt-conversation-selection-target] ' + activeTurn;
 const chatReply = '[data-markdown-text-style="assistant-message"]';
 const codexTimeline = '[data-app-action-timeline-scroll]';
 const codexComposerCover = '[data-thread-scroll-footer] > .bg-surface.pointer-events-none';
@@ -53,7 +54,21 @@ export function trackReplyParticles(host) {
 
   const observer = new MutationObserver((records) => {
     // The stream watcher already handles changes inside the active reply.
-    if (records.some(record => !reply?.contains(record.target))) schedule();
+    if (reply && !reply.isConnected) {
+      schedule();
+      return;
+    }
+    if (records.some(({target, type, addedNodes}) => {
+      if (reply?.contains(target)) return false;
+      if (type === 'attributes' || target.closest?.(activeTurn) ||
+          target.closest?.('[data-app-action-sidebar-thread-active="true"]')) return true;
+      if (target.closest?.(codexTimeline) && !target.closest('[data-chatgpt-conversation-selection-target]')) {
+        return [...addedNodes].some(node =>
+          node.nodeType === Node.ELEMENT_NODE && (node.matches(chatReply) || node.querySelector(chatReply)));
+      }
+      return [...addedNodes].some(node =>
+        node.nodeType === Node.ELEMENT_NODE && (node.matches(activeTurn) || node.querySelector(activeTurn)));
+    })) schedule();
   });
   observer.observe(document.body, {
     subtree: true,
@@ -61,7 +76,8 @@ export function trackReplyParticles(host) {
     attributes: true,
     attributeFilter: ['data-talvt-turn-state', 'data-app-action-sidebar-thread-active', 'data-sidebar-indicator'],
   });
-  const timer = setInterval(schedule, 400);
+  // A route switch can change visibility without replacing a reply or its turn state.
+  const timer = setInterval(schedule, 1500);
   sync();
 
   return () => {

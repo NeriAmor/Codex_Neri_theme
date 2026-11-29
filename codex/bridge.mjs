@@ -14,6 +14,7 @@ const neriAssetBase = appFileUrl(fileURLToPath(new URL('../assets/neri-chatgpt-u
 const neriOverlayMode = process.env.CODEX_PRISM_NERI_OVERLAY_MODE === 'screen' ? 'screen' : 'transparent';
 const effectsScript=process.env.NERI_TYPING_EFFECTS==='0'?'':readFileSync(new URL('./typing-effects/effects.js',import.meta.url),'utf8');
 export const panelScript = readFileSync(new URL('./panel.js', import.meta.url), 'utf8').replace('/* NERI_PANEL_CSS */',readFileSync(new URL('./neri-panel.css',import.meta.url),'utf8'));
+const bootstrapScript = [effortSliderScript, panelScript, script].join(';\n');
 const builtinPreview = 'data:image/svg+xml;base64,' + Buffer.from(buildBuiltinAuroraSvg()).toString('base64');
 export function appFileUrl(path) {
   return 'app://fs/@fs/' + path.replace(/\\/g, '/').split('/').map(encodeURIComponent).join('/');
@@ -65,7 +66,14 @@ export function createCodexBridge({ engine, port = 9340, openStudio, onStatus = 
           }
           connected.add(target.webSocketDebuggerUrl);
           // Runtime.evaluate does not require Runtime.enable, persistent bindings, or a CSP bypass.
-          const result = await session.evaluate(`${effortSliderScript};\n${panelScript}\n${script}\n;window.__codexPrism.apply(${JSON.stringify(payload)});if(${payload.enabled && payload.config?.typingEffectsEnabled!==false}){${effectsScript}}else{window.__codexTypingEffects?.dispose()};[...window.__codexPrism.drain(),...window.__codexPrismPanel.drain()]`, { returnByValue: true });
+          const typing = Boolean(effectsScript && payload.enabled && payload.config?.typingEffectsEnabled !== false);
+          const apply = `window.__codexPrism.apply(${JSON.stringify(payload)});if(!${typing})window.__codexTypingEffects?.dispose();`;
+          const drain = '[...window.__codexPrism.drain(),...window.__codexPrismPanel.drain()]';
+          const ready = `window.__codexPrism && window.__codexPrismPanel && window.__codexEffortSlider && (!${typing} || window.__codexTypingEffects)`;
+          let result = await session.evaluate(`if(${ready}){${apply}${drain}}else{null}`, { returnByValue: true });
+          if (result === null) {
+            result = await session.evaluate(`${bootstrapScript};\n${apply}\nif(${typing}){${effectsScript}}\n${drain}`, { returnByValue: true });
+          }
           for (const action of result || []) {
             if(action && typeof action==='object') {
               try {
