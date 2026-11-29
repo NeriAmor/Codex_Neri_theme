@@ -39,9 +39,11 @@
 
 | 输入框底部原生控制区外壳必须透明，不能覆盖内部模型/语音/发送按钮 | node test/composer-border.mjs + node test/live-composer.mjs 检查长条背景、主按钮颜色和命中 |
 
-| 星轨华框必须使用border-starlight四角及原始横/纵SVG平铺，角饰160–240px且比例统一；菜单文字和头像须留空 | node test/frame-starlight.mjs + node test/live-frame.mjs + python test/frame-pixels.py + node test/live-frame-visibility.mjs |
+| 星轨华框必须使用border-starlight四角及原始横/纵SVG平铺，角饰160–240px且比例统一；菜单文字须留空，头像区域不挖洞以免形成暗边 | node test/frame-starlight.mjs + node test/live-frame.mjs + python test/frame-pixels.py + node test/live-frame-visibility.mjs |
 | 流式回复的正文更新不能触发输入框边框、菜单或额度图标的整页扫描 | `node test/long-chat.mjs` 用长对话和持续更新验证 |
 
 | 头像框须保留原图及原生菜单点击，138% 静态叠加不裁切，禁用清除且 React 重建后恢复 | node test/avatar-frame.mjs + node test/live-avatar.mjs（实机菜单及截图） |
 
 | ChatGPT 与 Codex 选中会话仅保留外层胶囊，内层按钮背景透明且不重复指示条 | node test/live-thread-selection.mjs（真实会话切换后恢复，深浅色及两类行结构） |
+
+| 头像外不能用矩形、圆形或柔边遮罩切掉角饰光晕；背景须连续 | node test/live-avatar-background.mjs（实机像素与无遮罩基准相同，放回暗块必须被拒绝） |

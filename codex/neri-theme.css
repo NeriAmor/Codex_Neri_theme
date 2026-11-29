@@ -480,7 +480,6 @@ html[data-codex-prism] button:is([aria-label="打开个人资料菜单"],[aria-l
 }
 html[data-codex-prism] button:is([aria-label="打开个人资料菜单"],[aria-label="Open profile menu"]) span:has(> img.rounded-full) {
   position: relative;
-  --neri-avatar-frame-scale: 1.38;
 }
 html[data-codex-prism] button:is([aria-label="打开个人资料菜单"],[aria-label="Open profile menu"]) span:has(> img.rounded-full)::after {
   content: "";

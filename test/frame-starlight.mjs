@@ -23,7 +23,7 @@ try{
     for(const c of g.corners){check(c.width===size&&c.height===size,'corners follow requested clamp');check(c.natural===320&&c.url.includes('/border-starlight/'),'real starlight corner resources decode');}
     check(g.top===g.bottom&&g.left===g.right,'opposite edges mirror identical artwork');
     check(JSON.stringify(g.patterns)===JSON.stringify([['400','36'],['36','400']]),'edge tiles keep original aspect ratios');
-    check(g.controls===5&&g.mask.startsWith('url('),'menu text and avatar receive clearance');
+    check(g.controls===4&&g.mask.startsWith('url('),'only menu text receives clearance; avatar background stays continuous');
     check(g.events,'all decorations permit pointer input');
   }
   const oldMask=await page.locator('#codex-prism-frame').evaluate(e=>e.style.maskImage);

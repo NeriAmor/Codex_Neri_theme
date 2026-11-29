@@ -15,17 +15,9 @@ function installFrame(horizontal,vertical){
       const range=document.createRange();range.selectNodeContents(e);const r=range.getBoundingClientRect();
       if(r.width&&r.height)holes.push({x:r.x-1,y:r.y-1,width:r.width+2,height:r.height+2,rx:2});
     }
-    for(const e of document.querySelectorAll('button:is([aria-label="打开个人资料菜单"],[aria-label="Open profile menu"]) img')){
-      if(getComputedStyle(e).visibility!=='visible')continue;
-      const r=e.getBoundingClientRect();
-      const scale=Number(getComputedStyle(e.parentElement).getPropertyValue("--neri-avatar-frame-scale"))||1;
-      const pad=Math.max(2,r.width*(scale-1)/2+2);
-      if(r.width&&r.height)holes.push({x:r.x-pad,y:r.y-pad,width:r.width+pad*2,height:r.height+pad*2,rx:(r.width+pad*2)/2,feather:scale>1?6:0});
-    }
     const key=JSON.stringify([innerWidth,innerHeight,holes]);if(key===maskSignature)return;maskSignature=key;
-    const shape=holes.map((r,i)=>r.feather
-      ? `<defs><radialGradient id="avatar-clearance-${i}"><stop offset="75%" stop-color="black"/><stop offset="100%" stop-color="white"/></radialGradient></defs><ellipse cx="${r.x+r.width/2}" cy="${r.y+r.height/2}" rx="${r.width/2+r.feather}" ry="${r.height/2+r.feather}" fill="url(#avatar-clearance-${i})"/>`
-      : `<rect x="${r.x}" y="${r.y}" width="${r.width}" height="${r.height}" rx="${r.rx}" fill="black"/>`).join('');
+    // Only menu text is masked. Avatar clearance cuts the corner aura and creates a dark halo.
+    const shape=holes.map(r=>`<rect x="${r.x}" y="${r.y}" width="${r.width}" height="${r.height}" rx="${r.rx}" fill="black"/>`).join('');
     const image=`<svg xmlns="http://www.w3.org/2000/svg" width="${innerWidth}" height="${innerHeight}" viewBox="0 0 ${innerWidth} ${innerHeight}"><mask id="neri-control-clearance"><rect width="100%" height="100%" fill="white"/>${shape}</mask><rect width="100%" height="100%" fill="white" mask="url(#neri-control-clearance)"/></svg>`;
     const url='url("data:image/svg+xml,'+encodeURIComponent(image)+'")';element.style.maskImage=url;element.style.webkitMaskImage=url;
     element.dataset.neriProtectedControls=String(holes.length);
