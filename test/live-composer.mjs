@@ -20,14 +20,14 @@ try {
   check(capsule.position==='relative'&&capsule.overflow==='visible','outer capsule allows decoration outside its bounds');
   check(capsule.trailing.length>0&&capsule.trailing.every(c=>c==='rgba(0, 0, 0, 0)'), 'native grey control strip is transparent');
   check(capsule.containsControls,'capsule contains editor and all left/right controls');
-  check(capsule.old[0]===String.fromCharCode(34,34)&&capsule.old[1]==='none'&&capsule.stitch.border==='dashed'&&capsule.stitch.inset==='4px'&&capsule.stitch.events==='none','v2 inner stitch replaces old outline without intercepting clicks');
+  check(capsule.old.every(v=>v==='none')&&capsule.stitch.events==='none','v1 removes old outline and inner stitch without intercepting clicks');
   check(capsule.pieces.length===6&&capsule.pieces.every(i=>i.ready),'all six bundled SVG images decode in real host');
   check(capsule.pieces.every(i=>i.events==='none'&&i.fit==='contain'),'decorations never intercept and retain aspect ratio');
-  check(capsule.pieces.filter(i=>i.name.includes('corner')).every(i=>i.width==='96px'&&i.height==='72px'),'four corners remain fixed size');
+  check(capsule.pieces.filter(i=>i.name.includes('corner')).every(i=>i.width==='48px'&&i.height==='48px'),'four corners remain fixed size');
   check(capsule.gap>14,'decorations stay above the full-window bottom edge');
   const expandedStyle=await page.evaluate(()=>{const s=document.createElement('style');s.id='neri-composer-size-test';s.textContent='[data-neri-composer-border]{min-height:240px!important}';document.head.append(s);return true;});
   try{
-    check(await action.evaluate(e=>[...e.closest('[data-composer-surface-variant]').querySelectorAll('.neri-c-corner')].every(i=>getComputedStyle(i).width==='96px'&&getComputedStyle(i).height==='72px')),'expanded native capsule never stretches corner art');
+    check(await action.evaluate(e=>[...e.closest('[data-composer-surface-variant]').querySelectorAll('.neri-c-corner')].every(i=>getComputedStyle(i).width==='48px'&&getComputedStyle(i).height==='48px')),'expanded native capsule never stretches corner art');
     await page.screenshot({path:fileURLToPath(new URL('../artifacts/53-composer-expanded.png',import.meta.url))});
   }finally{await page.evaluate(()=>document.getElementById('neri-composer-size-test')?.remove());}
   const normal=await action.evaluate(e=>({background:getComputedStyle(e).backgroundColor,color:getComputedStyle(e.querySelector('svg')).color,radius:getComputedStyle(e).borderRadius,label:e.getAttribute('aria-label')}));
