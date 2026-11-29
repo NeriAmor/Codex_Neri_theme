@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <!-- Neri Avatar Frame (Minimal): Ultra-clean Starry Ring + Mini Crimson Bow + 4-Point Star -->
+  <!-- Ideal for compact 24px-32px sidebar rail avatars -->
+  <defs>
+    <linearGradient id="afmRing" gradientUnits="userSpaceOnUse" x1="14" y1="14" x2="86" y2="86">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#F8BCE2"/>
+      <stop offset="100%" stop-color="#B992E2"/>
+    </linearGradient>
+    <linearGradient id="afmBow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF96B4"/>
+      <stop offset="50%" stop-color="#DA3A66"/>
+      <stop offset="100%" stop-color="#871939"/>
+    </linearGradient>
+    <radialGradient id="afmGem" cx="45%" cy="38%" r="62%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#F9B4DB"/>
+      <stop offset="100%" stop-color="#C44E92"/>
+    </radialGradient>
+    <filter id="afmGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.8" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Crisp glowing pearlescent halo ring -->
+  <circle cx="50" cy="50" r="37" fill="none" stroke="url(#afmRing)" stroke-width="2.8" filter="url(#afmGlow)"/>
+  <!-- Delicate outer starry crescent arc -->
+  <path d="M 16,32 A 41,41 0 0,1 84,32" fill="none" stroke="#FCE0F4" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M 84,68 A 41,41 0 0,1 16,68" fill="none" stroke="#D8BCEE" stroke-opacity="0.48" stroke-width="1.2" stroke-dasharray="2.5 4" stroke-linecap="round"/>
+
+  <!-- Top-Left: Glowing 4-Point Neri Eye-Crystal Star -->
+  <g filter="url(#afmGlow)">
+    <path d="M 23,14.5 L 25.4,20.6 L 31.5,23 L 25.4,25.4 L 23,31.5 L 20.6,25.4 L 14.5,23 L 20.6,20.6 Z"
+          fill="url(#afmGem)" stroke="#FFF8FD" stroke-width="0.85"/>
+    <circle cx="23" cy="23" r="1.4" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Bottom-Right: Mini Crimson Satin Bow -->
+  <g transform="translate(76, 76) rotate(-38)" filter="url(#afmGlow)">
+    <path d="M -0.8,0 C -6.5,-6.8 -13.6,-4.0 -12.4,1.8 C -11.4,6.8 -5.4,5.8 -0.8,1.4 Z"
+          fill="url(#afmBow)" stroke="#FFE0EE" stroke-opacity="0.78" stroke-width="0.7"/>
+    <path d="M 0.8,0 C 6.5,-6.8 13.6,-4.0 12.4,1.8 C 11.4,6.8 5.4,5.8 0.8,1.4 Z"
+          fill="url(#afmBow)" stroke="#FFE0EE" stroke-opacity="0.78" stroke-width="0.7"/>
+    <rect x="-2.6" y="-2.5" width="5.2" height="5.0" rx="1.8" fill="#FF8EAE" stroke="#7A1332" stroke-width="0.65"/>
+  </g>
+
+  <circle cx="77" cy="23" r="1.6" fill="#FFF5FC" opacity="0.88" filter="url(#afmGlow)"/>
+</svg>

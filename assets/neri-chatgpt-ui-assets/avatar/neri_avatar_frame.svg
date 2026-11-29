@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <!-- Neri Avatar Frame (Primary): Starry Halo + White Feather & x Hairpin + Crimson Bow + Eye-Star -->
+  <!-- Transparent center circle r=36 (cx=50, cy=50) leaves avatar face 100% unobstructed -->
+  <defs>
+    <linearGradient id="afRing" gradientUnits="userSpaceOnUse" x1="12" y1="12" x2="88" y2="88">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="35%" stop-color="#FAD0EA"/>
+      <stop offset="70%" stop-color="#C8A2E8"/>
+      <stop offset="100%" stop-color="#F596CA"/>
+    </linearGradient>
+    <linearGradient id="afOrbit" gradientUnits="userSpaceOnUse" x1="88" y1="14" x2="14" y2="86">
+      <stop offset="0%" stop-color="#FFF5FC" stop-opacity="0.82"/>
+      <stop offset="50%" stop-color="#F6B2DC" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#C4A0E8" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="afFeather" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#FCEAF7"/>
+      <stop offset="100%" stop-color="#C8A6E4"/>
+    </linearGradient>
+    <linearGradient id="afBow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF96B4"/>
+      <stop offset="50%" stop-color="#DA3A66"/>
+      <stop offset="100%" stop-color="#871939"/>
+    </linearGradient>
+    <radialGradient id="afPom" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#4A3658"/>
+      <stop offset="55%" stop-color="#22162C"/>
+      <stop offset="100%" stop-color="#120B18"/>
+    </radialGradient>
+    <radialGradient id="afGem" cx="45%" cy="38%" r="62%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="42%" stop-color="#F9B4DB"/>
+      <stop offset="82%" stop-color="#C44E92"/>
+      <stop offset="100%" stop-color="#6B255E"/>
+    </radialGradient>
+    <filter id="afGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.8" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Subtle outer starry halo -->
+  <circle cx="50" cy="50" r="41" fill="none" stroke="url(#afOrbit)" stroke-width="1.2" stroke-dasharray="3.5 4.5" opacity="0.72"/>
+
+  <!-- Delicate scalloped lace arc framing the lower half -->
+  <path d="M 12.5,58 Q 16.5,69 24,75 Q 32,84 42,87 Q 50,91 58,87 Q 68,84 76,75 Q 83.5,69 87.5,58"
+        fill="none" stroke="#F6CCE8" stroke-opacity="0.58" stroke-width="1.35" stroke-linecap="round"/>
+
+  <!-- Main luminous pearlescent avatar ring (r=36.5) -->
+  <circle cx="50" cy="50" r="36.5" fill="none" stroke="url(#afRing)" stroke-width="2.6" filter="url(#afGlow)"/>
+
+  <!-- Top-Left: Luminous White Sketchbook Feather hugging outer rim -->
+  <g transform="translate(23, 24) rotate(-44)" filter="url(#afGlow)">
+    <path d="M -14,1.2 C -8,-4.2 1,-5.4 10,-3.0 L 8.2,-1.0 L 14,-1.8 C 17,-0.8 19.5,0.4 21,1.2 C 14.5,4.2 5.5,5.2 -3,4.4 L -5,2.6 L -8,4.0 C -11.5,3.4 -13.5,2.4 -14,1.2 Z"
+          fill="url(#afFeather)" stroke="#FFFFFF" stroke-width="0.65"/>
+    <path d="M -16,1.8 C -6,0.8 5,-0.4 19,0.8" fill="none" stroke="#B680C8" stroke-width="0.85" stroke-linecap="round"/>
+  </g>
+
+  <!-- Tiny Black x Hairpin accent at upper-left -->
+  <g transform="translate(38, 13.5) rotate(-14)" filter="url(#afGlow)">
+    <line x1="-3.6" y1="-3.6" x2="3.6" y2="3.6" stroke="#1E1329" stroke-width="2.6" stroke-linecap="round"/>
+    <line x1="3.6" y1="-3.6" x2="-3.6" y2="3.6" stroke="#1E1329" stroke-width="2.6" stroke-linecap="round"/>
+    <line x1="-3.6" y1="-3.6" x2="3.6" y2="3.6" stroke="#FAD4EE" stroke-width="0.95" stroke-linecap="round"/>
+    <line x1="3.6" y1="-3.6" x2="-3.6" y2="3.6" stroke="#FAD4EE" stroke-width="0.95" stroke-linecap="round"/>
+  </g>
+
+  <!-- Top-Right: Signature Neri Crimson Satin Bow + Twin Black Pom-Poms -->
+  <g transform="translate(76, 24) rotate(36)" filter="url(#afGlow)">
+    <!-- Twin delicate cords & mini black pom-poms -->
+    <path d="M -1.2,2.5 Q -3.8,9.5 -5.2,15.2" fill="none" stroke="#F4CCE8" stroke-opacity="0.82" stroke-width="0.95" stroke-linecap="round"/>
+    <path d="M 1.2,2.5 Q 4.0,9.5 5.4,15.5" fill="none" stroke="#F4CCE8" stroke-opacity="0.82" stroke-width="0.95" stroke-linecap="round"/>
+    <circle cx="-5.4" cy="16.2" r="2.7" fill="url(#afPom)" stroke="#F6CCE8" stroke-opacity="0.85" stroke-width="0.75"/>
+    <circle cx="5.6" cy="16.5" r="2.7" fill="url(#afPom)" stroke="#F6CCE8" stroke-opacity="0.85" stroke-width="0.75"/>
+    <!-- Left & Right bow wings -->
+    <path d="M -0.8,0 C -6.8,-7.4 -14.4,-4.4 -13.2,2.0 C -12.0,7.4 -5.6,6.4 -0.8,1.5 Z"
+          fill="url(#afBow)" stroke="#FFE0EE" stroke-opacity="0.78" stroke-width="0.7"/>
+    <path d="M 0.8,0 C 6.8,-7.4 14.4,-4.4 13.2,2.0 C 12.0,7.4 5.6,6.4 0.8,1.5 Z"
+          fill="url(#afBow)" stroke="#FFE0EE" stroke-opacity="0.78" stroke-width="0.7"/>
+    <!-- Center knot -->
+    <rect x="-2.9" y="-2.7" width="5.8" height="5.5" rx="2" fill="#FF8EAE" stroke="#7A1332" stroke-width="0.65"/>
+    <circle cx="-0.7" cy="-0.7" r="0.9" fill="#FFF2F8" opacity="0.85"/>
+  </g>
+
+  <!-- Bottom-Center: Glowing Neri Eye-Gradient 4-Point Star Crystal -->
+  <g filter="url(#afGlow)">
+    <path d="M 50,79.5 L 52.3,85.2 L 58,87.5 L 52.3,89.8 L 50,95.5 L 47.7,89.8 L 42,87.5 L 47.7,85.2 Z"
+          fill="url(#afGem)" stroke="#FFF8FD" stroke-width="0.8" stroke-linejoin="round"/>
+    <circle cx="50" cy="87.5" r="1.4" fill="#FFFFFF" opacity="0.95"/>
+  </g>
+
+  <!-- Tiny starlight accents -->
+  <circle cx="38" cy="85.5" r="1.4" fill="#FCE2F4" opacity="0.85"/>
+  <circle cx="62" cy="85.5" r="1.4" fill="#FCE2F4" opacity="0.85"/>
+  <path d="M 13,50 L 14.2,52.8 L 17,54 L 14.2,55.2 L 13,58 L 11.8,55.2 L 9,54 L 11.8,52.8 Z"
+        fill="#FFF6FD" opacity="0.9" filter="url(#afGlow)"/>
+</svg>

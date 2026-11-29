@@ -472,3 +472,23 @@ html[data-codex-prism] [data-composer-surface-variant] [data-composer-trailing-c
   background:transparent!important;
   box-shadow:none!important;
 }
+
+/* Static decoration follows the native profile avatar across React remounts. */
+html[data-codex-prism] button:is([aria-label="打开个人资料菜单"],[aria-label="Open profile menu"]),
+html[data-codex-prism] button:is([aria-label="打开个人资料菜单"],[aria-label="Open profile menu"]) span:has(img.rounded-full) {
+  overflow: visible !important;
+}
+html[data-codex-prism] button:is([aria-label="打开个人资料菜单"],[aria-label="Open profile menu"]) span:has(> img.rounded-full) {
+  position: relative;
+  --neri-avatar-frame-scale: 1.38;
+}
+html[data-codex-prism] button:is([aria-label="打开个人资料菜单"],[aria-label="Open profile menu"]) span:has(> img.rounded-full)::after {
+  content: "";
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 138%; height: 138%;
+  transform: translate(-50%, -50%);
+  background: var(--neri-avatar-frame) center / contain no-repeat;
+  pointer-events: none;
+  z-index: 2;
+}

@@ -41,3 +41,5 @@
 
 | 星轨华框必须使用border-starlight四角及原始横/纵SVG平铺，角饰160–240px且比例统一；菜单文字和头像须留空 | node test/frame-starlight.mjs + node test/live-frame.mjs + python test/frame-pixels.py + node test/live-frame-visibility.mjs |
 | 流式回复的正文更新不能触发输入框边框、菜单或额度图标的整页扫描 | `node test/long-chat.mjs` 用长对话和持续更新验证 |
+
+| 头像框须保留原图及原生菜单点击，138% 静态叠加不裁切，禁用清除且 React 重建后恢复 | node test/avatar-frame.mjs + node test/live-avatar.mjs（实机菜单及截图） |

@@ -17,7 +17,10 @@ function installFrame(horizontal,vertical){
     }
     for(const e of document.querySelectorAll('button:is([aria-label="打开个人资料菜单"],[aria-label="Open profile menu"]) img')){
       if(getComputedStyle(e).visibility!=='visible')continue;
-      const r=e.getBoundingClientRect();if(r.width&&r.height)holes.push({x:r.x-2,y:r.y-2,width:r.width+4,height:r.height+4,rx:(r.width+4)/2});
+      const r=e.getBoundingClientRect();
+      const scale=Number(getComputedStyle(e.parentElement).getPropertyValue("--neri-avatar-frame-scale"))||1;
+      const pad=Math.max(2,r.width*(scale-1)/2+2);
+      if(r.width&&r.height)holes.push({x:r.x-pad,y:r.y-pad,width:r.width+pad*2,height:r.height+pad*2,rx:scale>1?2:(r.width+4)/2});
     }
     const key=JSON.stringify([innerWidth,innerHeight,holes]);if(key===maskSignature)return;maskSignature=key;
     const shape=holes.map(r=>`<rect x="${r.x}" y="${r.y}" width="${r.width}" height="${r.height}" rx="${r.rx}" fill="black"/>`).join('');
