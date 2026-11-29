@@ -43,3 +43,5 @@
 | 流式回复的正文更新不能触发输入框边框、菜单或额度图标的整页扫描 | `node test/long-chat.mjs` 用长对话和持续更新验证 |
 
 | 头像框须保留原图及原生菜单点击，138% 静态叠加不裁切，禁用清除且 React 重建后恢复 | node test/avatar-frame.mjs + node test/live-avatar.mjs（实机菜单及截图） |
+
+| ChatGPT 与 Codex 选中会话仅保留外层胶囊，内层按钮背景透明且不重复指示条 | node test/live-thread-selection.mjs（真实会话切换后恢复，深浅色及两类行结构） |

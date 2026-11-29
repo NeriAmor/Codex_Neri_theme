@@ -127,8 +127,8 @@ html[data-codex-prism] #app-shell-sidebar :is([aria-current="page"],[data-app-ac
   border-radius: 3px; background: var(--neri-accent); box-shadow: 0 0 8px #e87da64d; pointer-events: none;
 }
 /* 已选中行仅画一根竖条，避免内部按钮 aria-current 重复叠加。 */
-html[data-codex-prism] #app-shell-sidebar [data-app-action-sidebar-thread-selected="true"] [aria-current="page"] { background: transparent!important; }
-html[data-codex-prism] #app-shell-sidebar [data-app-action-sidebar-thread-selected="true"] [aria-current="page"]::after { content: none; pointer-events: none; }
+html[data-codex-prism] #app-shell-sidebar :is([data-app-action-sidebar-thread-selected="true"],[data-sidebar-cycle-item][aria-current="page"]) [aria-current="page"] { background: transparent!important; }
+html[data-codex-prism] #app-shell-sidebar :is([data-app-action-sidebar-thread-selected="true"],[data-sidebar-cycle-item][aria-current="page"]) [aria-current="page"]::after { content: none; pointer-events: none; }
 html[data-codex-prism] :is([data-testid="send-button"],button[aria-label="发送"],button[aria-label="Send"]) {
   background-color: var(--neri-action)!important; color: #fff9fc!important; border-radius: 10px;
 }
@@ -343,7 +343,7 @@ html[data-codex-prism][data-neri-appearance="light"] #app-shell-sidebar [data-ne
 html[data-codex-prism][data-neri-appearance="light"] #app-shell-sidebar :is([aria-current="page"],[data-app-action-sidebar-thread-selected="true"]) {
   background:linear-gradient(90deg,rgba(163,49,104,.15),rgba(123,75,148,.05))!important;
 }
-html[data-codex-prism][data-neri-appearance="light"] #app-shell-sidebar [data-app-action-sidebar-thread-selected="true"] [aria-current="page"] { background:transparent!important; }
+html[data-codex-prism][data-neri-appearance="light"] #app-shell-sidebar :is([data-app-action-sidebar-thread-selected="true"],[data-sidebar-cycle-item][aria-current="page"]) [aria-current="page"] { background:transparent!important; }
 html[data-codex-prism][data-neri-appearance="light"] :is(button[aria-label="滚动到底部"],button[aria-label="Scroll to bottom"],[data-testid="scroll-to-bottom-button"]) {
   background:rgba(250,243,253,.94)!important; border-color:rgba(163,49,104,.28)!important;
   color:var(--neri-accent)!important; box-shadow:0 3px 12px rgba(66,39,82,.10)!important;
