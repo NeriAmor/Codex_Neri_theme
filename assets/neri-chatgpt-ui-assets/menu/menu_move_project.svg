@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Neri Menu Icon: Move to Project (移至项目 · 移入星夜文件夹) -->
+  <defs>
+    <linearGradient id="mmpStroke" gradientUnits="userSpaceOnUse" x1="5" y1="7" x2="27" y2="25">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#F6CCE8"/>
+      <stop offset="100%" stop-color="#B996DC"/>
+    </linearGradient>
+    <linearGradient id="mmpFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4A365D" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#281D37" stop-opacity="0.94"/>
+    </linearGradient>
+    <filter id="mmpGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="0.85" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Neri folder silhouette -->
+  <path d="M 5.4,10.2 C 5.4,8.6 6.7,7.4 8.2,7.4 L 12.8,7.4 C 13.7,7.4 14.5,7.9 15.0,8.6 L 16.0,10.2 L 23.8,10.2 C 25.4,10.2 26.6,11.4 26.6,13.0 L 26.6,22.2 C 26.6,23.8 25.4,25.0 23.8,25.0 L 8.2,25.0 C 6.6,25.0 5.4,23.8 5.4,22.2 Z"
+        fill="url(#mmpFill)" stroke="url(#mmpStroke)" stroke-width="1.65" stroke-linejoin="round" filter="url(#mmpGlow)"/>
+
+  <!-- Glowing rose-pink right-entry arrow inside folder -->
+  <line x1="11.2" y1="17.8" x2="20.4" y2="17.8" stroke="#FFBAE2" stroke-width="1.85" stroke-linecap="round"/>
+  <path d="M 17.2,14.6 L 20.6,17.8 L 17.2,21.0" fill="none" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Neri Menu Icon: Remove from Project (从项目中移除 · 移出文件夹) -->
+  <defs>
+    <linearGradient id="mrpStroke" gradientUnits="userSpaceOnUse" x1="5" y1="7" x2="27" y2="25">
+      <stop offset="0%" stop-color="#FFE4EE"/>
+      <stop offset="55%" stop-color="#F6B2D2"/>
+      <stop offset="100%" stop-color="#B996DC"/>
+    </linearGradient>
+    <linearGradient id="mrpFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4A324E" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#281B34" stop-opacity="0.94"/>
+    </linearGradient>
+    <filter id="mrpGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="0.85" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Neri folder silhouette -->
+  <path d="M 5.4,10.2 C 5.4,8.6 6.7,7.4 8.2,7.4 L 12.8,7.4 C 13.7,7.4 14.5,7.9 15.0,8.6 L 16.0,10.2 L 23.8,10.2 C 25.4,10.2 26.6,11.4 26.6,13.0 L 26.6,22.2 C 26.6,23.8 25.4,25.0 23.8,25.0 L 8.2,25.0 C 6.6,25.0 5.4,23.8 5.4,22.2 Z"
+        fill="url(#mrpFill)" stroke="url(#mrpStroke)" stroke-width="1.65" stroke-linejoin="round" filter="url(#mrpGlow)"/>
+
+  <!-- Crisp crimson-rose remove bar / exit mark -->
+  <rect x="11.2" y="16.7" width="9.6" height="2.2" rx="1.1" fill="#FF8EB0" filter="url(#mrpGlow)"/>
+</svg>

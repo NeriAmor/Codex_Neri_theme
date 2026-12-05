@@ -48,7 +48,7 @@ export async function ensureService() {
         await delay(150);
       }
     }
-    if (!ownLock) throw new Error('Wallpaper service startup is busy; try again shortly.');
+    if (!ownLock) throw new Error('Theme service startup is busy; try again shortly.');
     const env={...process.env};
     for(const key of ['ELECTRON_RUN_AS_NODE','NODE_OPTIONS','NODE_PATH','NODE_REPL_EXTERNAL_MODULE'])delete env[key];
     const out=openSync(join(dataDir,'server.log'),'a');
@@ -59,7 +59,7 @@ export async function ensureService() {
       child.on('error',error=>{childError=error;}); child.unref();
     } finally { closeSync(out);closeSync(err); }
     while(Date.now()<deadline){if(childError)throw childError;const live=await runningService();if(live)return live;await delay(150);}
-    throw new Error('Wallpaper service did not become ready; see server-error.log.');
+    throw new Error('Theme service did not become ready; see server-error.log.');
   } finally {
     if(ownLock){try{const owner=JSON.parse(readFileSync(lockPath,'utf8'));if(owner.pid===process.pid)rmSync(lockPath);}catch{}}
   }
@@ -67,5 +67,5 @@ export async function ensureService() {
 export async function serviceRequest(path,body) {
   const {info}=await ensureService();
   const response=await fetch(`http://127.0.0.1:${info.port}/api/${path}`,{method:body===undefined?'GET':'POST',headers:{'X-Prism-Token':info.token,'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(20000)});
-  const value=await response.json();if(!response.ok)throw new Error(value.error||`Wallpaper HTTP ${response.status}`);return value;
+  const value=await response.json();if(!response.ok)throw new Error(value.error||`Theme HTTP ${response.status}`);return value;
 }

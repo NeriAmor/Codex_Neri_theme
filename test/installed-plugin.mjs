@@ -25,7 +25,7 @@ createInterface({input:child.stdout,crlfDelay:Infinity}).on('line',line=>{const 
 const request=(method,params={})=>new Promise((resolve,reject)=>{const id=++requestId;const timer=setTimeout(()=>reject(Error('Installed MCP timeout: '+stderr)),20000);pending.set(id,{resolve,reject,timer});child.stdin.write(JSON.stringify({jsonrpc:'2.0',id,method,params})+'\n');});
 try{
   const init=await request('initialize',{protocolVersion:'2024-11-05',capabilities:{},clientInfo:{name:'prism-installed-test',version:'1'}});assert.equal(init.serverInfo.version,expectedVersion);
-  const listed=await request('tools/list');assert.equal(listed.tools.length,6);
+  const listed=await request('tools/list');assert.equal(listed.tools.length,4);
   const result=await request('tools/call',{name:'neri_status'});assert.ok(!result.isError);
   const status=JSON.parse(result.content[0].text);assert.ok(status.servicePid>0);assert.equal(status.host.connected,true);
   const report={pluginId:plugin.pluginId,version:plugin.version,enabled:plugin.enabled,mcpLaunchVerified:true,toolCount:listed.tools.length,connected:status.host.connected,cachePath:record.installedPath,limitation:'Canonical-profile cold start requires fully exiting old instances and reopening the existing application shortcut; current app was not terminated.'};

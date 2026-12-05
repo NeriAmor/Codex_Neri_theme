@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 76" width="96" height="76" fill="none">
+  <defs>
+    <linearGradient id="trRibbon" x1="46" y1="8" x2="88" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFB2CA"/>
+      <stop offset="50%" stop-color="#E04472"/>
+      <stop offset="100%" stop-color="#8F1D42"/>
+    </linearGradient>
+    <linearGradient id="trRibbonHi" x1="50" y1="10" x2="82" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF2FA" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FFB2CA" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="trArc" x1="8" y1="8" x2="86" y2="66" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A882D6" stop-opacity="0.2"/>
+      <stop offset="55%" stop-color="#F9B4DB"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <radialGradient id="trPom" cx="0.35" cy="0.35" r="0.7">
+      <stop offset="0%" stop-color="#4A3566"/>
+      <stop offset="65%" stop-color="#1B122C"/>
+      <stop offset="100%" stop-color="#0D0817"/>
+    </radialGradient>
+  </defs>
+  <!-- Corner metallic starry line -->
+  <path d="M 8 11 L 66 11 C 76.5 11 85 19.5 85 30 L 85 68" stroke="url(#trArc)" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Fine pearl chain trailing left -->
+  <circle cx="34" cy="11" r="1.35" fill="#FFF2FA" fill-opacity="0.85"/>
+  <circle cx="43" cy="11" r="1.05" fill="#F9B4DB" fill-opacity="0.75"/>
+  <!-- Hanging twin black pom-pom cords -->
+  <path d="M 73 24 C 72 34 70 40 67.5 46" stroke="#D2C2E6" stroke-opacity="0.65" stroke-width="1.0" stroke-linecap="round"/>
+  <path d="M 76.5 25 C 79 35 81 42 82.5 49" stroke="#F9B4DB" stroke-opacity="0.72" stroke-width="1.0" stroke-linecap="round"/>
+  <!-- Flowing crimson ribbon tails -->
+  <path d="M 72.5 23 L 61.5 39.5 L 67.8 37.8 L 71.5 41.5 L 75.0 25 Z" fill="url(#trRibbon)" stroke="#FFF2FA" stroke-opacity="0.45" stroke-width="0.7" stroke-linejoin="round"/>
+  <path d="M 76.5 23.5 L 88.5 39.0 L 82.5 38.2 L 79.8 42.2 L 74.5 25 Z" fill="url(#trRibbon)" stroke="#FFF2FA" stroke-opacity="0.45" stroke-width="0.7" stroke-linejoin="round"/>
+  <!-- Neri signature crimson bow loops -->
+  <path d="M 74.5 21.5 C 66.5 10.5 54.0 10.5 52.8 18.0 C 51.6 25.0 62.5 28.5 74.5 23.2 Z" fill="url(#trRibbon)" stroke="url(#trRibbonHi)" stroke-width="1.0"/>
+  <path d="M 74.5 21.5 C 83.0 11.5 92.0 14.5 91.2 21.8 C 90.4 28.5 81.5 28.8 74.5 23.2 Z" fill="url(#trRibbon)" stroke="url(#trRibbonHi)" stroke-width="1.0"/>
+  <!-- Inner bow fold highlights -->
+  <path d="M 70.5 21.2 C 64.5 16.5 58.2 16.8 57.5 19.6" stroke="#FFF2FA" stroke-opacity="0.55" stroke-width="0.9" stroke-linecap="round"/>
+  <path d="M 78.2 21.4 C 83.2 17.5 87.2 18.8 86.8 21.4" stroke="#FFF2FA" stroke-opacity="0.55" stroke-width="0.9" stroke-linecap="round"/>
+  <!-- Bow center knot -->
+  <rect x="71.2" y="18.8" width="6.6" height="6.2" rx="2.6" fill="#FF96B4" stroke="#FFF5FC" stroke-width="0.9"/>
+  <!-- Twin black pom-poms with soft lavender rim -->
+  <circle cx="67.2" cy="48.2" r="4.0" fill="url(#trPom)" stroke="#D2C2E6" stroke-opacity="0.65" stroke-width="0.8"/>
+  <circle cx="82.8" cy="51.2" r="4.2" fill="url(#trPom)" stroke="#F9B4DB" stroke-opacity="0.7" stroke-width="0.8"/>
+  <!-- Starlight sparkles -->
+  <path d="M 88.0 5.0 L 89.0 8.2 L 92.2 9.2 L 89.0 10.2 L 88.0 13.4 L 87.0 10.2 L 83.8 9.2 L 87.0 8.2 Z" fill="#FFF5FC"/>
+  <circle cx="49.5" cy="9.5" r="1.2" fill="#FFB2CA"/>
+</svg>

@@ -37,6 +37,8 @@ async function sample(turns) {
     }), url);
     await page.waitForFunction(() => document.documentElement.hasAttribute('data-codex-prism'));
 
+    const backdropFilterCount = await page.locator('[data-user-message-bubble],[data-markdown-text-style="assistant-message"]')
+      .evaluateAll(nodes => nodes.filter(node => getComputedStyle(node).backdropFilter !== 'none').length);
     const cdp = await page.context().newCDPSession(page);
     await cdp.send('Performance.enable');
     const metrics = async () => Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(m => [m.name, m.value]));
@@ -80,6 +82,7 @@ async function sample(turns) {
     assert.equal(await page.locator('#reply code').count(), workload.mutations / 3);
     return {
       turns,
+      backdropFilterCount,
       ...workload,
       scriptMs: +(1000 * (after.ScriptDuration - before.ScriptDuration)).toFixed(1),
       mainThreadMs: +(1000 * (after.TaskDuration - before.TaskDuration)).toFixed(1),
@@ -97,7 +100,8 @@ try {
   console.log(JSON.stringify(report, null, 2));
   assert.deepEqual(errors, []);
   if (!process.argv[2]) {
-    for (const { scans } of samples) {
+    for (const { scans, backdropFilterCount } of samples) {
+      assert.equal(backdropFilterCount, 0, 'Chat messages must share the backdrop without per-message filters');
       const { replies, ...controls } = scans;
       assert.deepEqual(controls, { composer: 0, provider: 0, quota: 0, effort: 0 });
       assert.ok(replies < 10, 'Reply discovery must not rescan the entire document per update');

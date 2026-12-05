@@ -58,7 +58,10 @@ function installQuotaIcon(artwork,exhaustedArtwork) {
     svg.setAttribute('data-neri-quota','');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');
     svg.dataset.quotaState=state;
     svg.style.cssText='--quota-5h:0;--quota-week:0;pointer-events:none';
-    slot.setAttribute('data-neri-quota-slot','');slot.append(svg);
+    if(!slot.hasAttribute('data-neri-quota-slot')) {
+      slot.setAttribute('data-neri-quota-slot',getComputedStyle(slot).position==='static'?'static':'');
+    }
+    slot.append(svg);
     return svg;
   }
   function sync() {
@@ -69,16 +72,17 @@ function installQuotaIcon(artwork,exhaustedArtwork) {
       if(!button.isConnected||!button.matches(buttonSelector)){buttons.delete(button);continue;}
       for(const id of (button.getAttribute('aria-describedby')||'').split(/\s+/))if(id)tooltipIds.add(id);
       const text=description(button);
-      const exhaustedText=/已用完|已耗尽|额度用尽|已达到(?:使用)?上限|(?:usage|quota)\s+limit\s+(?:reached|exceeded)|reached\s+(?:your\s+)?(?:usage\s+)?limit|quota\s+(?:exhausted|exceeded)/i.test(text);
+      const exhaustedText=/已用完|已耗尽|(?:用量|使用量|额度)(?:已)?(?:用尽|用完|耗尽)|已达到(?:使用)?上限|out\s+of\s+usage|(?:usage|quota)\s+limit\s+(?:reached|exceeded)|reached\s+(?:your\s+)?(?:usage\s+)?limit|quota\s+(?:exhausted|exceeded)/i.test(text);
       const natives=[...button.querySelectorAll('svg:not([data-neri-quota])')]
         .filter(svg=>!svg.closest('[data-neri-quota]')&&!svg.parentElement.closest('svg'));
       for(const native of natives) {
         const paths=[...native.querySelectorAll('path[pathLength][stroke-dashoffset]')];
-        // 原生用尽态没有两条进度弧：允许“虚线圆 + 警示标记”及有语义名称的警示图标。
+        // 旧版用虚线环，新版用同组内的短竖条和圆点绘制感叹号。
         const dashed=native.querySelector('circle[stroke-dasharray],path[stroke-dasharray]:not([pathLength])');
         const mark=native.querySelector('path:not([stroke-dasharray]):not([pathLength]),line,polyline,text')||native.querySelectorAll('circle').length>1;
+        const exclamation=native.matches('[viewBox="0 0 28 28"]')&&native.querySelector(':scope > g > rect + circle:last-child');
         const warning=paths.length!==2&&(
-          Boolean(dashed&&mark)||
+          Boolean(exclamation||dashed&&mark)||
           /(?:circle[-_ ]?(?:alert|exclamation)|quota[-_ ]?exhausted)/i.test([native.getAttribute('data-icon'),native.getAttribute('data-testid'),native.getAttribute('class')].join(' ')));
         if(paths.length!==2&&!warning&&!(exhaustedText&&native===natives[0]))continue;
         const slot=native.parentElement,values=remaining(text,paths);

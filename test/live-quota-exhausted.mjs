@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict';
 import {writeFileSync} from 'node:fs';
 import {CdpSession,listCdpTargets} from '../sidecars/prism_studio/cdp-bridge.mjs';
+import {runningService} from '../codex/service-client.mjs';
 
-const target=(await listCdpTargets(9340)).find(t=>t.url==='app://-/index.html');
+const service=await runningService();
+assert.ok(service?.state.host.connected,'Open Codex with the Neri theme shortcut first');
+const target=(await listCdpTargets(service.state.host.port)).find(t=>t.url==='app://-/index.html');
 assert.ok(target,'No running application debug connection');
 const session=await CdpSession.connect(target.webSocketDebuggerUrl);
 let checks=0,backup;
@@ -30,6 +33,40 @@ try{
  await session.evaluate(`document.querySelector('button[aria-label="用量"],button[aria-label="Usage"]').setAttribute('aria-description','5 小时用量：剩余 80%；每周用量：剩余 0%')`);await wait();check((await read()).state,'exhausted');
  await session.evaluate(`(()=>{const b=document.querySelector('button[aria-label="用量"],button[aria-label="Usage"]');b.setAttribute('aria-description','5 小时用量：剩余 80%；每周用量：剩余 70%');b.setAttribute('title','已达到使用上限')})()`);await wait();check((await read()).state,'exhausted');
  await session.evaluate(`document.querySelector('button[aria-label="用量"],button[aria-label="Usage"]').removeAttribute('title')`);await wait();check((await read()).state,'normal');
+ await session.evaluate(`document.querySelector('button[aria-label="用量"],button[aria-label="Usage"]').setAttribute('aria-description','Out of usage')`);await wait();check((await read()).state,'exhausted');
+ const nativeWarning=await session.evaluate(`(async()=>{
+   const button=document.querySelector('button[aria-label="用量"],button[aria-label="Usage"]');
+   const native=button.querySelector('[data-neri-quota-slot] > svg:not([data-neri-quota])');
+   function findArtworkClass(rules) {
+     for (const rule of rules) {
+       const match=rule.selectorText?.match(/^\\.(artwork-[\\w-]+)$/);
+       if(match&&rule.style.position==='absolute')return match[1];
+       if(rule.cssRules){const found=findArtworkClass(rule.cssRules);if(found)return found;}
+     }
+   }
+   let artworkClass;
+   for(const sheet of document.styleSheets){
+     try {artworkClass=findArtworkClass(sheet.cssRules);} catch {}
+     if(artworkClass)break;
+   }
+   if(!artworkClass)throw Error('Native quota artwork positioning class not found');
+   const slot=document.createElement('span');
+   slot.className=artworkClass;
+   const warning=document.createElementNS('http://www.w3.org/2000/svg','svg');
+   warning.setAttribute('viewBox','0 0 28 28');
+   warning.innerHTML='<g transform="translate(7 7) scale(.875)"><rect x="7" y="2.5" width="2" height="7" rx="1"/><circle cx="8" cy="12.25" r="1.25"/></g>';
+   button.setAttribute('aria-description','5 小时用量：剩余 80%；每周用量：剩余 70%');
+   slot.append(warning);
+   native.replaceWith(slot);
+   try {
+     await new Promise(resolve=>requestAnimationFrame(resolve));
+     const icon=button.querySelector('[data-quota-state="exhausted"]');
+     const r=icon?.getBoundingClientRect(),b=button.getBoundingClientRect();
+     const centered=!!r&&Math.abs(r.x+r.width/2-b.x-b.width/2)<1&&Math.abs(r.y+r.height/2-b.y-b.height/2)<1;
+     return {centered,position:getComputedStyle(slot).position,mark:!!icon?.querySelector('[data-quota-part="exhausted-mark"]'),hidden:getComputedStyle(warning).opacity==='0',count:button.querySelectorAll('[data-neri-quota]').length};
+   } finally { slot.replaceWith(native); }
+ })()`,{awaitPromise:true});
+ check(nativeWarning,{centered:true,position:'absolute',mark:true,hidden:true,count:1});await wait();check((await read()).state,'normal');
  const report={checks,failures:0,menuInExhaustedState:true,zeroLayoutShift:true,realQuotaUnchanged:true,note:'Temporary DOM display attributes only; original attributes restored in finally.'};
  writeFileSync(new URL('../artifacts/live-quota-exhausted-report.json',import.meta.url),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));
 }finally{

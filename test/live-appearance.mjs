@@ -36,7 +36,7 @@ async function chat(){
 const shot=name=>page.screenshot({path:fileURLToPath(new URL('../artifacts/'+name,import.meta.url))});
 async function paint(){return page.evaluate(()=>{
   const get=s=>{const e=[...document.querySelectorAll(s)].filter(e=>e.getBoundingClientRect().width>0).pop();if(!e)return null;const c=getComputedStyle(e);const theme=[...document.querySelectorAll('style')].find(e=>e.textContent.includes('--neri-chrome'));const font=c.fontFamily,background=c.backgroundColor,color=c.color,blur=c.backdropFilter;theme.disabled=true;const nativeFont=getComputedStyle(e).fontFamily;theme.disabled=false;return {background,color,font,nativeFont,blur};};
-  return {mode:document.documentElement.dataset.neriAppearance,ai:get('[data-markdown-text-style="assistant-message"]:not(:empty)'),user:get('[data-user-message-bubble]'),input:get('[data-composer-surface-variant]'),sidebar:get('#app-shell-sidebar'),video:document.getElementById('codex-prism-stage')?.querySelector('video')?.currentSrc};
+  return {mode:document.documentElement.dataset.neriAppearance,ai:get('[data-markdown-text-style="assistant-message"]:not(:empty)'),user:get('[data-user-message-bubble]'),input:get('[data-composer-surface-variant]'),sidebar:get('#app-shell-sidebar'),backdrop:getComputedStyle(document.documentElement).backgroundColor};
 });}
 try{
   await page.bringToFront();await settings();
@@ -48,10 +48,10 @@ try{
     check(Number(report.light[key].background.match(/[\d.]+/)[0])>220,key+' uses light glass');
     check(Number(report.light[key].color.match(/[\d.]+/)[0])<120,key+' uses dark text');
   }
-  check(Boolean(report.light.video),'existing video wallpaper retained');
+  check(report.light.backdrop==='rgb(243, 237, 247)','light uses static theme background');
   check(await page.locator('[data-app-shell-frame]').filter({visible:true}).first().evaluate(e=>getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)'), 'real app frame stays transparent');
   await shot('48-light-chat.png');
-  await page.getByRole('button',{name:'音理主题与壁纸设置',exact:true}).click();
+  await page.getByRole('button',{name:'音理主题设置',exact:true}).click();
   const panel=page.locator('#codex-prism-floating');await panel.waitFor();await page.waitForFunction(()=>document.getElementById('codex-prism-floating').shadowRoot.getElementById('notice').textContent.startsWith('已应用'));
   const panelPaint=await panel.locator('.neri-panel').evaluate(e=>({background:getComputedStyle(e).backgroundColor,color:getComputedStyle(e).color}));
   check(Number(panelPaint.background.match(/[\d.]+/)[0])>220,'real shadow panel light');
@@ -63,7 +63,7 @@ try{
   await mode('深色');await chat();report.dark=await paint();
   check(Number(report.dark.ai.background.match(/[\d.]+/)[0])<60,'native dark switch restores night glass');
   check(report.dark.input.font===report.dark.input.nativeFont && report.light.input.font===report.light.input.nativeFont,'both modes preserve their app-configured font');
-  check(report.dark.video===report.light.video,'wallpaper unchanged across mode switch');
+  check(report.dark.backdrop!==report.light.backdrop,'dark and light use their own static palettes');
   await shot('50-dark-restored.png');
   check(errors.length===0,'no renderer errors');
   Object.assign(report,{checks,failures:0,errors});

@@ -18,15 +18,11 @@ try {
   const windowCount=browser.contexts().flatMap(c=>c.pages()).length;
   await page.locator('#codex-prism-button').click();
   const panel=page.locator('#codex-prism-floating');
-  await panel.locator('.card').first().waitFor({timeout:12000});
+  await panel.getByText('已应用',{exact:true}).waitFor({timeout:12000});
   expect(await panel.isVisible());
   expect(browser.contexts().flatMap(c=>c.pages()).length===windowCount);
-  const count=await panel.locator('.card').count();expect(count>0);
-  await panel.locator('.card img').first().waitFor();
-  await page.waitForFunction(()=>[...document.getElementById('codex-prism-floating').shadowRoot.querySelectorAll('.card img')].some(i=>i.naturalWidth>0));
-  expect(await panel.locator('.card img').first().evaluate(i=>i.naturalWidth>0));
-  await panel.locator('#search').fill('prism-test-no-match-98b3');expect(await panel.locator('.card').count()===0);
-  await panel.locator('#search').fill('');expect(await panel.locator('.card').count()===count);
+  expect(await panel.locator('input[type=file],#scan,#rotation,#grid,video').count()===0);
+  expect(await panel.locator('#blur').isVisible() && await panel.locator('#typingeffects').count()===1);
   const testOpacity=original.config.glassOpacity>=.97?.96:Math.round((original.config.glassOpacity+.01)*100)/100;
   await panel.locator('#opacity').fill(String(testOpacity));await panel.locator('#opacity').dispatchEvent('change');
   for(let i=0;i<50&&(await readState()).config.glassOpacity!==testOpacity;i++)await new Promise(r=>setTimeout(r,100));
@@ -42,15 +38,16 @@ try {
   const sizeAfter=await panel.boundingBox();expect(sizeAfter.width<sizeBefore.width&&sizeAfter.height<sizeBefore.height);
   await page.keyboard.press('Escape');expect(!(await panel.isVisible()));
   await page.keyboard.press('Control+Alt+KeyW');await panel.waitFor({state:'visible'});expect(await panel.isVisible());
-  await panel.getByRole('button',{name:'关闭壁纸设置',exact:true}).click();expect(!(await panel.isVisible()));
+  await panel.getByRole('button',{name:'关闭主题设置',exact:true}).click();expect(!(await panel.isVisible()));
   await page.locator('#codex-prism-button').click();await panel.waitFor({state:'visible'});
   await page.screenshot({path:fileURLToPath(new URL('../artifacts/10-real-floating-settings.png',import.meta.url))});
   expect(await panel.locator('iframe').count()===0);
-  const report={checks,failures:0,wallpapers:count,verified:'Actual Codex: in-app panel, no new browser window, library search, persisted opacity edit and restore, drag, Escape/close button/hotkey reopen.'};
+  const report={checks,failures:0,verified:'Actual Codex: in-app panel, no new browser window, persisted opacity edit and restore, drag, Escape/close button/hotkey reopen.'};
   writeFileSync(new URL('../artifacts/live-floating-report.json',import.meta.url),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));
 }finally{
   if((await readState()).config.glassOpacity!==original.config.glassOpacity){
     await fetch(`http://127.0.0.1:${info.port}/api/config`,{method:'POST',headers:{'X-Prism-Token':info.token,'Content-Type':'application/json'},body:JSON.stringify({glassOpacity:original.config.glassOpacity})});
   }
+  await page.evaluate(()=>window.__codexPrismPanel.close());
   await browser.close();
 }

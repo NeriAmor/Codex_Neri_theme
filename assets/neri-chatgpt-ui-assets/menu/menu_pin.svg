@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Neri Menu Icon: Pin Chat (置顶聊天 · 星芒图钉) -->
+  <defs>
+    <linearGradient id="mpStroke" gradientUnits="userSpaceOnUse" x1="6" y1="26" x2="26" y2="6">
+      <stop offset="0%" stop-color="#C8A8E4"/>
+      <stop offset="50%" stop-color="#F6CCE8"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="mpFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6A4D4" stop-opacity="0.85"/>
+      <stop offset="55%" stop-color="#8A488C" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#312042" stop-opacity="0.92"/>
+    </linearGradient>
+    <filter id="mpGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="0.85" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Needle tip -->
+  <line x1="12.2" y1="19.8" x2="6.4" y2="25.6" stroke="url(#mpStroke)" stroke-width="1.9" stroke-linecap="round" filter="url(#mpGlow)"/>
+  <!-- Starry tilted pin body -->
+  <path d="M 17.6,6.4 L 25.6,14.4 L 22.8,16.4 L 19.6,19.6 L 20.6,23.2 L 18.8,24.8 L 7.2,13.2 L 8.8,11.4 L 12.4,12.4 L 15.6,9.2 Z"
+        fill="url(#mpFill)" stroke="url(#mpStroke)" stroke-width="1.65" stroke-linejoin="round" filter="url(#mpGlow)"/>
+  <!-- Center tiny Neri star gem -->
+  <circle cx="16.4" cy="15.6" r="1.7" fill="#FFF7FD"/>
+  <!-- Sparkle -->
+  <circle cx="24.8" cy="24.2" r="1.2" fill="#FAD2EA" opacity="0.88"/>
+</svg>

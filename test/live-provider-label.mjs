@@ -29,7 +29,7 @@ try {
     writeFileSync(new URL(`../artifacts/provider-label-hidden-${attempt}.png`, import.meta.url), Buffer.from(screenshot.data, 'base64'));
     await page.keyboard.press('Escape');
   }
-  assert.equal(await page.locator('#codex-prism-stage video').evaluate(video => video.readyState >= 2), true);
+  assert.equal(await page.locator('#codex-prism-stage').count(), 0);
   assert.deepEqual(errors, []);
   const report = { menuOpenings: 2, hiddenProviderLabels: 1, otherMenuItemsVisible: true, wallpaperReady: true, errors };
   writeFileSync(new URL('../artifacts/provider-label-report.json', import.meta.url), JSON.stringify(report, null, 2));

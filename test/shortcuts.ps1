@@ -25,8 +25,12 @@ $result = Sync-NeriShortcuts -DataDir $fixture -NativeAlias $alias -NativeProfil
 if (Test-Path -LiteralPath $duplicate) { throw 'Old generated shortcut was not removed.' }
 if (@(Get-ChildItem -LiteralPath $links -Filter '*.lnk').Count -ne 2) { throw 'Unexpected shortcuts were created.' }
 $s = $shell.CreateShortcut($normal)
-if ($s.Arguments -notlike ('*--user-data-dir="' + $profile + '"*')) { throw 'Native profile was not used.' }
-if ($s.Arguments -notmatch '--remote-debugging-port=9340') { throw 'Existing entry lost theme access.' }
+if ($s.TargetPath -notlike '*\powershell.exe' -or $s.Arguments -notlike ('*-File "' + (Join-Path $fixture 'start-theme.ps1') + '"*')) { throw 'Existing entry bypasses serialized launcher.' }
+if ($s.Arguments -notmatch '-DebugPort 9340') { throw 'Existing entry lost theme access.' }
+if ((Get-FileHash (Join-Path $fixture 'start-theme.ps1')).Hash -ne (Get-FileHash (Join-Path $PSScriptRoot '..\codex\start-theme.ps1')).Hash) { throw 'Launcher copy is stale.' }
+$parseErrors = $null; $tokens = $null
+[Management.Automation.Language.Parser]::ParseFile((Join-Path $fixture 'start-theme.ps1'), [ref]$tokens, [ref]$parseErrors) | Out-Null
+if ($parseErrors.Count) { throw ('Windows PowerShell cannot parse launcher: ' + $parseErrors[0].Message) }
 if ((Get-FileHash -LiteralPath $unrelated).Hash -ne $otherHash) { throw 'Unrelated shortcut changed.' }
 if (@($result.shortcuts).Count -ne 1 -or $result.shortcuts[0].backup -ne $normalBackup) { throw 'Original restore record lost.' }
 $again = Sync-NeriShortcuts -DataDir $fixture -NativeAlias $alias -NativeProfile $profile -ShortcutRoots @($links) -Previous $result -Legacy $legacy
@@ -34,4 +38,4 @@ if (@($again.shortcuts).Count -ne 1 -or (Test-Path -LiteralPath $duplicate)) { t
 $empty = Join-Path $fixture 'empty'; New-Item -ItemType Directory -Path $empty | Out-Null
 $none = Sync-NeriShortcuts -DataDir $fixture -NativeAlias $alias -NativeProfile $profile -ShortcutRoots @($empty)
 if (@($none.shortcuts).Count -ne 0 -or @(Get-ChildItem -LiteralPath $empty).Count -ne 0) { throw 'Fresh install created shortcuts.' }
-Write-Host '8 passed: remove legacy duplicate, no new entries, canonical profile, debug access, preserve unrelated link, original backup, repeat upgrade, empty install.'
+Write-Host '10 passed: legacy duplicate removal, no new entries, serialized launcher, debug port, current launcher copy, Windows PowerShell parsing, unrelated link unchanged, original backup, repeat upgrade, empty install.'

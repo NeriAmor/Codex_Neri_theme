@@ -20,10 +20,13 @@
      等效写法：mix-blend-mode: screen。无需改壁纸路径。 */
 }
 
-/* 中央文字区略深、两侧通透；装饰不接收点击或选中文字。 */
-html[data-codex-prism] #codex-prism-stage::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(90deg, rgba(16,15,28,.15) 0%, rgba(16,15,28,.42) 50%, rgba(16,15,28,.15) 100%);
+/* One preprocessed image fills the dark app canvas behind the glass surfaces. */
+html[data-codex-prism] {
+  background: var(--neri-chat-backdrop-art, radial-gradient(ellipse at 15% 95%, #302441, transparent 58%))
+    center / cover no-repeat fixed #161420 !important;
+}
+html[data-codex-prism][data-neri-appearance="light"] {
+  background: radial-gradient(ellipse at 15% 95%, #e9d9f0, transparent 58%), #f3edf7 !important;
 }
 html[data-codex-prism] body::after {
   /* 新 SVG 边缘取代旧的全屏卷草 PNG，避免两层花框叠加。 */
@@ -82,27 +85,124 @@ html[data-codex-prism] :is([data-user-message-bubble],[data-markdown-text-style=
 }
 html[data-codex-prism] :is([data-user-message-bubble],[data-markdown-text-style="assistant-message"]:not(:empty),[data-composer-surface-variant]) {
   color: var(--neri-text)!important;
-  backdrop-filter: blur(var(--cp-blur,18px)) saturate(135%)!important;
-  -webkit-backdrop-filter: blur(var(--cp-blur,18px)) saturate(135%)!important;
   border: 1px solid var(--neri-edge)!important; border-radius: 16px!important;
   box-shadow: inset 0 1px 0 rgba(255,249,252,.08), 0 6px 20px rgba(10,9,20,.10)!important;
 }
+/* The static canvas is already filtered by the shared chat surface. */
+html[data-codex-prism] :is([data-user-message-bubble], [data-markdown-text-style="assistant-message"]) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
 html[data-codex-prism] [data-markdown-text-style="assistant-message"]:not(:empty) {
-  background: var(--neri-ai)!important; padding: 14px 18px;
+  position: relative;
+  overflow: visible !important;
+  background: var(--neri-ai) !important;
+  padding: 14px 18px;
+  border-radius: 16px !important;
+  border-color: var(--neri-gpt-edge, #e8cef63d) !important;
+  box-shadow: inset 3px 0 0 var(--neri-gpt-spine, #f5a6d66b),
+    inset 0 1px 0 var(--neri-gpt-inner, #fff0fc24),
+    0 8px 28px var(--neri-gpt-shadow, #06041055) !important;
 }
-html[data-codex-prism] [data-user-message-bubble] {
-  background: var(--neri-user)!important; border-color: rgba(232,125,166,.12)!important;
+html[data-codex-prism] [data-markdown-text-style="assistant-message"]:not(:empty):hover {
+  --neri-gpt-edge: #f6c0e866;
+  --neri-gpt-spine: #f8b2e0ad;
 }
-html[data-codex-prism] [data-composer-surface-variant][data-composer-surface-variant] {
-  position: relative!important; overflow:visible!important; isolation: isolate; background: var(--neri-input)!important;
-  color: var(--neri-text)!important; border-color: rgba(255,249,252,.12)!important;
-  border-radius: 24px!important; caret-color: var(--neri-accent);
+html[data-codex-prism] [data-markdown-text-style="assistant-message"]:not(:empty)::before,
+html[data-codex-prism] [data-markdown-text-style="assistant-message"]:not(:empty)::after {
+  content: "";
+  position: absolute;
+  width: var(--neri-gpt-corner-width, 68px);
+  height: var(--neri-gpt-corner-height, 44px);
+  background: var(--neri-gpt-corner, none) center / contain no-repeat;
+  opacity: .9;
+  pointer-events: none;
+  z-index: 2;
 }
-/* 新的六片 SVG 边框取代旧 CSS 外圈和 PNG 微光条，避免重复描边。 */
-html[data-codex-prism] [data-composer-surface-variant]::before,
-html[data-codex-prism] [data-composer-surface-variant]::after { content:none!important; pointer-events:none; }
-html[data-codex-prism] [data-composer-surface-variant]:focus-within {
-  box-shadow: 0 0 0 1px rgba(232,125,166,.20), 0 0 12px rgba(232,125,166,.08)!important;
+html[data-codex-prism] [data-markdown-text-style="assistant-message"]:not(:empty)::before {
+  top: -8px;
+  right: -8px;
+  --neri-gpt-corner: var(--neri-gpt-bubble-tr);
+}
+html[data-codex-prism] [data-markdown-text-style="assistant-message"]:not(:empty)::after {
+  bottom: -8px;
+  left: -8px;
+  --neri-gpt-corner: var(--neri-gpt-bubble-bl);
+}
+html[data-codex-prism] [data-markdown-text-style="assistant-message"]:not(:empty):hover::before,
+html[data-codex-prism] [data-markdown-text-style="assistant-message"]:not(:empty):hover::after {
+  opacity: 1;
+  filter: drop-shadow(0 0 5px #f6aede7a);
+}
+/* Dot embeds its own opaque surfaces inside the shell glass. */
+html[data-codex-prism] [data-app-shell-main-surface] :is(
+  .messaging-root:has(> .workspace > main.thread-pane),
+  main.thread-pane:has(> .messaging-root),
+  main.thread-pane > .messaging-root,
+  main.thread-pane > .messaging-root > .thread-pane
+) { background-color:transparent!important; }
+
+/* Keep the corners on the outer text bubble and keep the fitted text unframed. */
+html[data-codex-prism] .messaging-root.messaging-embedded .message-row .message-bubble:has([data-markdown-text-style="assistant-message"]:not(:empty)) {
+  background-color:transparent!important;
+  padding:0;
+}
+html[data-codex-prism] .messaging-root.messaging-embedded [data-markdown-text-style="assistant-message"] [data-fitted-message-text][data-markdown-text-style="assistant-message"] {
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  padding:0;
+  position:static;
+}
+html[data-codex-prism] .messaging-root.messaging-embedded [data-markdown-text-style="assistant-message"] [data-fitted-message-text][data-markdown-text-style="assistant-message"]::before,
+html[data-codex-prism] .messaging-root.messaging-embedded [data-markdown-text-style="assistant-message"] [data-fitted-message-text][data-markdown-text-style="assistant-message"]::after {
+  content:none;
+}
+html[data-codex-prism] .messaging-root.messaging-embedded .message-row.self [data-markdown-text-style="assistant-message"] {
+  --neri-ai:var(--neri-user);
+  --neri-gpt-bubble-tr:var(--neri-user-bubble-tr);
+  --neri-gpt-bubble-bl:var(--neri-user-bubble-bl);
+  --neri-gpt-corner-width:44px;
+  --neri-gpt-corner-height:34px;
+  border-radius:18px!important;
+}
+html[data-codex-prism] [data-user-message-bubble]:not(:empty) {
+  position: relative;
+  overflow: visible !important;
+  border-radius: 18px !important;
+  background: var(--neri-user) !important;
+  border-color: #f6b2da52 !important;
+  box-shadow: 0 6px 20px #08041235, inset 0 1px 0 #ffeefa2e, inset 0 0 16px #ec80c014 !important;
+}
+html[data-codex-prism] [data-user-message-bubble]:hover {
+  border-color: #f8b8e085 !important;
+  box-shadow: 0 6px 20px #08041235, 0 0 16px #e062a833, inset 0 1px 0 #fff2fc3d !important;
+}
+html[data-codex-prism] [data-user-message-bubble]:not(:empty)::before,
+html[data-codex-prism] [data-user-message-bubble]:not(:empty)::after {
+  content: "";
+  position: absolute;
+  width: 44px;
+  height: 34px;
+  background: var(--neri-bubble-corner, none) center / contain no-repeat;
+  opacity: .92;
+  pointer-events: none;
+  z-index: 2;
+}
+html[data-codex-prism] [data-user-message-bubble]:not(:empty)::before {
+  top: -8px;
+  right: -8px;
+  --neri-bubble-corner: var(--neri-user-bubble-tr);
+}
+html[data-codex-prism] [data-user-message-bubble]:not(:empty)::after {
+  bottom: -8px;
+  left: -8px;
+  --neri-bubble-corner: var(--neri-user-bubble-bl);
+}
+html[data-codex-prism] [data-user-message-bubble]:not(:empty):hover::before,
+html[data-codex-prism] [data-user-message-bubble]:not(:empty):hover::after {
+  opacity: 1;
+  filter: drop-shadow(0 0 5px #f6a6d680);
 }
 html[data-codex-prism] :is(#prompt-textarea,[data-codex-composer],[data-composer-surface-variant] button) { color: var(--neri-text)!important; }
 html[data-codex-prism] :is(input,textarea)::placeholder,
@@ -126,7 +226,19 @@ html[data-codex-prism] #app-shell-sidebar :is([aria-current="page"],[data-app-ac
   content: ""; position: absolute; left: 0; top: 7px; bottom: 7px; width: 3px;
   border-radius: 3px; background: var(--neri-accent); box-shadow: 0 0 8px #e87da64d; pointer-events: none;
 }
-/* 已选中行仅画一根竖条，避免内部按钮 aria-current 重复叠加。 */
+/* Use the native leading gutter for the selected thread's feather. */
+html[data-codex-prism] #app-shell-sidebar :is([data-app-action-sidebar-thread-selected="true"],[data-sidebar-cycle-item][aria-current="page"]:has([data-thread-title]))::after {
+  inset: 0 auto 0 calc(var(--padding-row-cell-x, var(--padding-row-x, 8px)) - 1px);
+  margin-block: auto;
+  width: 18px;
+  height: 18px;
+  background: var(--neri-active-thread, none) center / contain no-repeat;
+  box-shadow: none;
+}
+html[data-codex-prism][data-neri-appearance="light"] #app-shell-sidebar :is([data-app-action-sidebar-thread-selected="true"],[data-sidebar-cycle-item][aria-current="page"]:has([data-thread-title]))::after {
+  filter: brightness(.6) saturate(1.2);
+}
+/* The row owns the selection decoration; its inner button must not duplicate it. */
 html[data-codex-prism] #app-shell-sidebar :is([data-app-action-sidebar-thread-selected="true"],[data-sidebar-cycle-item][aria-current="page"]) [aria-current="page"] { background: transparent!important; }
 html[data-codex-prism] #app-shell-sidebar :is([data-app-action-sidebar-thread-selected="true"],[data-sidebar-cycle-item][aria-current="page"]) [aria-current="page"]::after { content: none; pointer-events: none; }
 html[data-codex-prism] :is([data-testid="send-button"],button[aria-label="发送"],button[aria-label="Send"]) {
@@ -134,12 +246,15 @@ html[data-codex-prism] :is([data-testid="send-button"],button[aria-label="发送
 }
 html[data-codex-prism] :is([data-testid="send-button"],button[aria-label="发送"],button[aria-label="Send"]):hover { background-color: var(--neri-action-hover)!important; }
 /* 输入栏末端共用主操作图标标记，覆盖发送、语音和生成中的停止按钮。 */
-html[data-codex-prism] [data-composer-surface-variant] button:has(> .icon-primary-action) {
-  background:var(--neri-action)!important; color:#FFF9FC!important;
-  border-color:transparent!important; border-radius:50%!important;
+html[data-codex-prism] [data-composer-surface-variant] button:is([data-testid="send-button"],:has(> .icon-primary-action)) {
+  background:linear-gradient(145deg,#ffb2ca,#e04472 55%,#8f1d42) var(--neri-action)!important;
+  color:#fff5fc!important;
+  border:1px solid #fff2fa94!important;
+  border-radius:50%!important;
+  box-shadow:0 0 14px #e044724f;
 }
-html[data-codex-prism] [data-composer-surface-variant] button:has(> .icon-primary-action):hover {
-  background:var(--neri-action-hover)!important;
+html[data-codex-prism] [data-composer-surface-variant] button:is([data-testid="send-button"],:has(> .icon-primary-action)):hover:enabled {
+  background:linear-gradient(145deg,#ffc4d7,#ec5380 55%,#a02b50) var(--neri-action-hover)!important;
 }
 html[data-codex-prism] [data-composer-surface-variant] button:has(> .icon-primary-action) > svg {
   color:inherit!important;
@@ -177,6 +292,28 @@ html[data-codex-prism] button:is([data-sidebar-destination="builtin:home"],[data
 html[data-codex-prism] button[data-sidebar-destination]:is(:hover,:focus-visible,[aria-current="page"],[data-selected]) > span::before {
   opacity:1; filter:brightness(1.08);
 }
+/* Dot 的原生入口和资料按钮仍然负责交互。 */
+html[data-codex-prism] :is(
+  #app-shell-sidebar button[data-sidebar-destination^="builtin:orbit:"] > div > .icon-leading-slot,
+  [data-app-shell-main-content-layout] [data-orbit-profile-trigger] + div > div > [role="presentation"]
+) {
+  position:relative;
+}
+html[data-codex-prism] :is(
+  #app-shell-sidebar button[data-sidebar-destination^="builtin:orbit:"] > div > .icon-leading-slot,
+  [data-app-shell-main-content-layout] [data-orbit-profile-trigger] + div > div > [role="presentation"]
+) > * { opacity:0; }
+html[data-codex-prism] :is(
+  #app-shell-sidebar button[data-sidebar-destination^="builtin:orbit:"] > div > .icon-leading-slot,
+  [data-app-shell-main-content-layout] [data-orbit-profile-trigger] + div > div > [role="presentation"]
+)::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:var(--neri-dot-art,var(--neri-dot-orbit)) center / var(--neri-dot-size,18px) no-repeat;
+}
+html[data-codex-prism] [data-app-shell-main-content-layout] [data-orbit-profile-trigger] + div > div > [role="presentation"] {
+  --neri-dot-art:var(--neri-dot-icon);
+  --neri-dot-size:44px;
+}
 /* 文件夹直接跟随宿主展开状态，无额外事件或状态副本；仅替换图标槽内 SVG。 */
 html[data-codex-prism] #app-shell-sidebar [data-app-action-sidebar-project-row] [data-sidebar-project-container-id]:has(svg) { position:relative; }
 html[data-codex-prism] #app-shell-sidebar [data-app-action-sidebar-project-row] [data-sidebar-project-container-id] svg { opacity:0!important; }
@@ -189,7 +326,7 @@ html[data-codex-prism] #app-shell-sidebar [data-app-action-sidebar-project-row][
 }
 /* 额度原生节点保留供 React 和提示框使用；自定义内联 SVG 不拦截点击。 */
 [data-neri-quota] { display:none; }
-html[data-codex-prism] [data-neri-quota-slot] { position:relative; }
+html[data-codex-prism] [data-neri-quota-slot="static"] { position:relative; }
 html[data-codex-prism] [data-neri-quota-slot] > :not([data-neri-quota]) { opacity:0!important; pointer-events:none!important; }
 html[data-codex-prism] svg[data-neri-quota] { display:block; position:absolute; inset:0; margin:auto; width:28px; height:28px; overflow:visible; pointer-events:none; }
 /* 模式字标使用随插件打包的原始 SVG；只隐藏字标，保留菜单箭头与读屏文字。
@@ -270,9 +407,9 @@ html[data-codex-prism] :is(button[aria-label="关闭"],button[aria-label="Close"
   background: var(--neri-hairpin) center / contain no-repeat; pointer-events: none;
 }
 /* 流式态猫只作微装饰，不替换停止按钮、不改变可访问名称。 */
-html[data-codex-prism][data-neri-streaming] [data-thread-composer-backdrop]::before {
+html[data-codex-prism] [data-thread-composer-backdrop]:has([data-composer-surface-variant] button:is([aria-label="停止"],[aria-label="Stop"],[data-testid="stop-button"]))::before {
   content: ""; position: absolute; top: -30px; left: 20px; width: 32px; height: 28px;
-  background: var(--neri-cat) center / contain no-repeat; pointer-events: none; animation: neri-breathe 2.4s ease-in-out infinite;
+  background: var(--neri-cat) center / contain no-repeat; pointer-events: none; animation: neri-breathe 2.4s ease-in-out;
 }
 @keyframes neri-breathe { 50% { opacity: .55; } }
 @media (prefers-reduced-motion: reduce) { html[data-codex-prism] [data-thread-composer-backdrop]::before { animation: none!important; } }
@@ -319,23 +456,30 @@ html[data-codex-prism][data-neri-appearance="light"] {
   background:#F3EDF7!important;
   --cp-card:rgba(252,248,255,.98)!important;
 }
-html[data-codex-prism][data-neri-appearance="light"] #codex-prism-stage { background:#F3EDF7; }
-html[data-codex-prism][data-neri-appearance="light"] #codex-prism-stage::after {
-  /* 两侧通透、中间柔白，保留相同的壁纸与全屏布局。 */
-  background:linear-gradient(90deg,rgba(249,244,252,.16),rgba(249,244,252,.48) 50%,rgba(249,244,252,.16));
-}
 html[data-codex-prism][data-neri-appearance="light"] :is([data-user-message-bubble],[data-markdown-text-style="assistant-message"]) { text-shadow:none; }
 html[data-codex-prism][data-neri-appearance="light"] :is([data-user-message-bubble],[data-markdown-text-style="assistant-message"]:not(:empty),[data-composer-surface-variant]) {
   box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 5px 18px rgba(66,39,82,.07)!important;
 }
-html[data-codex-prism][data-neri-appearance="light"] [data-user-message-bubble] { border-color:rgba(163,49,104,.12)!important; }
-html[data-codex-prism][data-neri-appearance="light"] [data-composer-surface-variant][data-composer-surface-variant] { border-color:var(--neri-edge)!important; }
-html[data-codex-prism][data-neri-appearance="light"] [data-composer-surface-variant]::before {
-  border-color:rgba(133,80,146,.12)!important; box-shadow:0 0 8px rgba(163,49,104,.04)!important;
+html[data-codex-prism][data-neri-appearance="light"] [data-markdown-text-style="assistant-message"]:not(:empty) {
+  --neri-gpt-edge: #8b579d50;
+  --neri-gpt-spine: #9c56ac6b;
+  --neri-gpt-inner: #ffffffa6;
+  --neri-gpt-shadow: #42275212;
+  box-shadow: inset 3px 0 0 var(--neri-gpt-spine), inset 0 1px 0 var(--neri-gpt-inner),
+    0 8px 28px var(--neri-gpt-shadow) !important;
 }
-html[data-codex-prism][data-neri-appearance="light"] [data-composer-surface-variant]:focus-within {
-  box-shadow:0 0 0 1px rgba(163,49,104,.28),0 0 12px rgba(163,49,104,.10)!important;
+html[data-codex-prism][data-neri-appearance="light"] [data-markdown-text-style="assistant-message"]:not(:empty):hover {
+  --neri-gpt-edge: #8b579d81;
+  --neri-gpt-spine: #9c56ac9c;
 }
+html[data-codex-prism][data-neri-appearance="light"] [data-markdown-text-style="assistant-message"]:not(:empty)::before,
+html[data-codex-prism][data-neri-appearance="light"] [data-markdown-text-style="assistant-message"]:not(:empty)::after {
+  filter: brightness(.78) saturate(1.1);
+}
+html[data-codex-prism][data-neri-appearance="light"] [data-user-message-bubble] { border-color:#a3316833!important; }
+html[data-codex-prism][data-neri-appearance="light"] [data-user-message-bubble]:hover { border-color:#a3316861!important; }
+html[data-codex-prism][data-neri-appearance="light"] [data-user-message-bubble]:not(:empty)::before,
+html[data-codex-prism][data-neri-appearance="light"] [data-user-message-bubble]:not(:empty)::after { filter: brightness(.78) saturate(1.1); }
 html[data-codex-prism][data-neri-appearance="light"] #app-shell-sidebar [data-neri-new-chat] {
   background:rgba(241,229,248,.88)!important; border-color:rgba(163,49,104,.20)!important;
 }
@@ -359,112 +503,78 @@ html[data-codex-prism][data-neri-appearance="light"] :is([data-app-shell-titleba
 html[data-codex-prism][data-neri-appearance="light"] #app-shell-sidebar [data-app-action-sidebar-section-heading="Recents"] [data-app-action-sidebar-section-toggle]::before { filter:drop-shadow(0 1px 1px rgba(88,57,106,.55)); }
 html[data-codex-prism][data-neri-appearance="light"] #codex-prism-button { color:var(--neri-text); border-color:var(--neri-edge); }
 
-/* ==========================================================================
-   Neri Starry-Lace Composer (Chat Input Box) Border Theme — v1
-   Responsive & height-adaptive (works for both single-line pill & multi-line)
-   ========================================================================== */
-
-html[data-codex-prism] [data-composer-surface-variant].neri-composer-wrap {
-  position: relative!important;
-  border-radius: 24px!important;
-  /* 底色与模糊跟随主题滑块，不能使用素材预览中的固定值。 */
-  background: var(--neri-input)!important;
-  backdrop-filter: blur(var(--cp-blur,18px)) saturate(135%)!important;
-  -webkit-backdrop-filter: blur(var(--cp-blur,18px)) saturate(135%)!important;
-  border: 1px solid rgba(236, 212, 248, 0.24)!important;
-  box-shadow:
-    0 10px 30px rgba(7, 4, 18, 0.56),
-    inset 0 1px 0 rgba(255, 240, 252, 0.16),
-    inset 0 0 18px rgba(214, 120, 186, 0.06)!important;
-  transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
-  overflow: visible!important;
+/* Static v4 composer. The native rails and editor retain their own layout and events. */
+html[data-codex-prism] [data-codex-composer-root] > [data-composer-rail][data-composer-rail-placement="above"]:has(> [data-composer-utility-rail]) {
+  margin-inline:22px;
+  border:1px solid var(--neri-composer-edge,#f9b4db57);
+  border-bottom:0;
+  border-radius:14px 14px 0 0;
+  background:radial-gradient(120% 180% at 15% 0%, #f9b4db24, transparent 55%), var(--neri-input);
+  box-shadow:inset 0 1px 0 #fff5fc38, 0 -4px 18px #100a3038;
+  backdrop-filter:none!important;
 }
-
-html[data-codex-prism] [data-composer-surface-variant].neri-composer-wrap:hover {
-  border-color: rgba(244, 192, 228, 0.42)!important;
+html[data-codex-prism] [data-composer-rail][data-composer-rail-placement="above"] > [data-composer-utility-rail] {
+  background:transparent!important;
+  backdrop-filter:none!important;
 }
-
-html[data-codex-prism] [data-composer-surface-variant].neri-composer-wrap:focus-within {
-  border-color: rgba(246, 166, 214, 0.65)!important;
-  box-shadow:
-    0 0 0 1px rgba(246, 166, 214, 0.26),
-    0 0 22px rgba(216, 94, 166, 0.26),
-    0 12px 34px rgba(7, 4, 18, 0.62),
-    inset 0 1px 0 rgba(255, 244, 252, 0.24),
-    inset 0 0 22px rgba(243, 139, 194, 0.10)!important;
+html[data-codex-prism] [data-composer-utility-rail][data-composer-rail-placement="above"] button:is([aria-haspopup],[data-composer-navigation-target="workspace-project"]) {
+  border-radius:999px;
+  background-color:var(--neri-composer-pill,#fff2fa0d);
+  box-shadow:inset 0 0 0 1px var(--neri-composer-edge,#d2c2e624);
 }
-
-/* Decorative overlay layer (zero pointer interception) */
-.neri-composer-decor {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 2;
+html[data-codex-prism] [data-composer-utility-rail][data-composer-rail-placement="above"] button:is([aria-haspopup],[data-composer-navigation-target="workspace-project"]):is(:hover,:focus-visible) {
+  background-color:var(--neri-composer-pill-hover,#f9b4db26);
 }
-
-.neri-c-corner {
-  position: absolute;
-  width: 48px;
-  height: 48px;
-  pointer-events: none;
-  opacity: 0.86;
-  transition: opacity 0.22s ease, filter 0.22s ease;
+html[data-codex-prism] [data-composer-surface-variant][data-composer-surface-variant] {
+  position:relative!important;
+  isolation:isolate;
+  overflow:visible!important;
+  border-radius:20px!important;
+  border:1px solid var(--neri-composer-edge,#f9b4db57)!important;
+  caret-color:var(--neri-accent);
+  background:
+    var(--neri-composer-v4-stardust,none) center / 100% 100% no-repeat,
+    radial-gradient(65% 110% at 10% 8%, #f9b4db24, transparent 62%),
+    radial-gradient(55% 110% at 92% 92%, #e0447226, transparent 60%),
+    var(--neri-input)!important;
+  backdrop-filter:none!important;
+  box-shadow:inset 0 1px 0 #fff5fc3d, inset 0 -1px 0 #a882d62e, 0 12px 32px #0a061a66!important;
 }
-
-html[data-codex-prism] [data-composer-surface-variant].neri-composer-wrap:focus-within .neri-c-corner {
-  opacity: 1;
-  filter: drop-shadow(0 0 6px rgba(246, 166, 214, 0.45));
+html[data-codex-prism] [data-composer-surface-variant] > [data-composer-body] {
+  background:transparent!important;
+  backdrop-filter:none!important;
 }
-
-/* Aligned so the r=22px arc inside each 48x48 SVG sits right on the 24px border */
-.neri-c-tl { top: -8px; left: -8px; }
-.neri-c-tr { top: -8px; right: -8px; }
-.neri-c-bl { bottom: -8px; left: -8px; }
-.neri-c-br { bottom: -8px; right: -8px; }
-
-.neri-c-top {
-  position: absolute;
-  top: -9px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(260px, 52%);
-  height: 18px;
-  pointer-events: none;
-  opacity: 0.85;
-  transition: opacity 0.22s ease;
+html[data-codex-prism] [data-composer-surface-variant][data-composer-surface-variant]:focus-within {
+  border-color:var(--neri-composer-focus,#ffb2ca9e)!important;
+  box-shadow:inset 0 1px 0 #fff5fc52, 0 12px 34px #0a061a66, 0 0 28px #e044723d!important;
 }
-
-.neri-c-bottom {
-  position: absolute;
-  bottom: -7px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(220px, 44%);
-  height: 14px;
-  pointer-events: none;
-  opacity: 0.78;
-  transition: opacity 0.22s ease;
+html[data-codex-prism] [data-composer-surface-variant]::after {
+  content:none!important;
 }
-
-html[data-codex-prism] [data-composer-surface-variant].neri-composer-wrap:focus-within .neri-c-top,
-html[data-codex-prism] [data-composer-surface-variant].neri-composer-wrap:focus-within .neri-c-bottom {
-  opacity: 1;
+html[data-codex-prism] [data-composer-surface-variant][data-composer-surface-variant]::before {
+  content:""!important;
+  position:absolute;
+  inset:-12px;
+  z-index:4;
+  pointer-events:none;
+  background:
+    var(--neri-composer-v4-crown,none) center top / min(220px,48%) auto no-repeat,
+    var(--neri-composer-v4-lace,none) center bottom / min(220px,48%) auto no-repeat,
+    var(--neri-composer-v4-tl,none) left 4px top 7px / auto min(64px,56%) no-repeat,
+    var(--neri-composer-v4-tr,none) right 1px top 1px / auto min(76px,58%) no-repeat,
+    var(--neri-composer-v4-bl,none) left 4px bottom 5px / auto min(68px,56%) no-repeat,
+    var(--neri-composer-v4-br,none) right 4px bottom 5px / auto min(68px,56%) no-repeat;
 }
-
-/* v1 只保留轻盈外缘：清除旧版内层缝边和 PNG 伪元素。 */
-html[data-codex-prism] [data-composer-surface-variant].neri-composer-wrap::before,
-html[data-codex-prism] [data-composer-surface-variant].neri-composer-wrap::after {
-  content:none!important; pointer-events:none;
+html[data-codex-prism][data-neri-appearance="light"] {
+  --neri-composer-edge:#8550924d;
+  --neri-composer-focus:#a3316873;
+  --neri-composer-pill:#8550920d;
+  --neri-composer-pill-hover:#a331681f;
 }
-/* 素材路径由 inject.js 的 neriAssetBase 集中配置，六片 SVG 在 composer/ 下。 */
-html[data-codex-prism] .neri-composer-decor { overflow:visible; }
-html[data-codex-prism] .neri-composer-decor img { display:block; object-fit:contain; user-select:none; pointer-events:none; }
+html[data-codex-prism][data-neri-appearance="light"] [data-composer-surface-variant]::before {
+  opacity:.78;
+}
 html[data-codex-prism] [data-thread-composer-backdrop] { padding-bottom:32px!important; }
-/* 浅色模式压深银白花纹，透明度和模糊仍跟随用户设置。 */
-html[data-codex-prism][data-neri-appearance="light"] .neri-composer-decor { filter:brightness(.65) saturate(.8); }
-html[data-codex-prism][data-neri-appearance="light"] [data-composer-surface-variant].neri-composer-wrap { border-color:rgba(133,80,146,.22)!important; box-shadow:0 5px 18px rgba(66,39,82,.09),inset 0 1px 0 rgba(255,255,255,.65)!important; }
-html[data-codex-prism][data-neri-appearance="light"] [data-composer-surface-variant].neri-composer-wrap:focus-within { border-color:rgba(163,49,104,.45)!important; box-shadow:0 0 0 1px rgba(163,49,104,.2),0 0 22px rgba(163,49,104,.16)!important; }
-@media(prefers-reduced-motion:reduce){ html[data-codex-prism] .neri-composer-wrap,html[data-codex-prism] .neri-composer-decor * { transition:none!important; } }
 
 /* 原生底部控制区会用独立的灰色布局底。只清除这一层，保留内部模型/语音/发送按钮。 */
 html[data-codex-prism] [data-composer-surface-variant] [data-composer-trailing-controls] {
@@ -490,4 +600,94 @@ html[data-codex-prism] button:is([aria-label="打开个人资料菜单"],[aria-l
   background: var(--neri-avatar-frame) center / contain no-repeat;
   pointer-events: none;
   z-index: 2;
+}
+
+/* Replace the leading glyph only; the label, shortcut and submenu arrow are native. */
+html[data-codex-prism] [data-leading-icon-slot="menu"]:has(> .neri-chat-menu-icon) {
+  width: 18px;
+  height: 18px;
+}
+html[data-codex-prism] [data-leading-icon-slot="menu"] > .neri-chat-menu-icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  pointer-events: none;
+}
+html[data-codex-prism] [data-leading-icon-slot="menu"]:has(> .neri-chat-menu-icon) > :not(.neri-chat-menu-icon) {
+  display: none;
+}
+
+/* Play once on a state change. The static highlights remain visible after the animation. */
+html[data-codex-prism] #app-shell-sidebar [data-sidebar-cycle-item]:has([data-thread-title]):not([aria-current="page"],[data-app-action-sidebar-thread-selected="true"]):hover {
+  background: linear-gradient(90deg, #f58ec81a, #a97ae814 60%, #a97ae805) !important;
+  box-shadow: inset 0 0 0 1px #f6bae02e;
+}
+html[data-codex-prism] #app-shell-sidebar :is([data-app-action-sidebar-thread-selected="true"], [data-sidebar-cycle-item]:has([data-thread-title]):is([aria-current="page"], [data-sidebar-indicator="working"])) {
+  box-shadow: inset 0 0 0 1px #f6b2da45, 0 0 16px #da5ea61a;
+}
+html[data-codex-prism] #app-shell-sidebar :is([data-app-action-sidebar-thread-selected="true"], [data-sidebar-cycle-item]:has([data-thread-title]):is([aria-current="page"], [data-sidebar-indicator="working"]))::before {
+  content: "";
+  position: absolute;
+  inset: 1px auto 1px 0;
+  width: 42%;
+  border-radius: inherit;
+  background: linear-gradient(105deg, transparent 12%, #ffe8f82e 50%, transparent 88%);
+  transform-origin: left center;
+  pointer-events: none;
+  opacity: 0;
+  animation: neriSheenSweep 4.8s cubic-bezier(.25,.8,.25,1);
+}
+html[data-codex-prism] #app-shell-sidebar [data-sidebar-cycle-item][data-sidebar-indicator="working"]:has([data-thread-title]) {
+  box-shadow: inset 0 0 0 1px #f8a8d88a;
+}
+html[data-codex-prism] #app-shell-sidebar [data-sidebar-cycle-item][data-sidebar-indicator="working"]:has([data-thread-title])::before {
+  background: linear-gradient(105deg, transparent 10%, #fff2fc3d 50%, transparent 90%);
+  animation-duration: 2.2s;
+}
+html[data-codex-prism] #app-shell-sidebar :is([data-app-action-sidebar-thread-selected="true"], [data-sidebar-cycle-item][aria-current="page"]:has([data-thread-title]))::after {
+  animation: neriFeatherTwinkle 3.2s ease-in-out;
+}
+html[data-codex-prism] #app-shell-sidebar :is([data-app-action-sidebar-thread-selected="true"], [data-sidebar-cycle-item][aria-current="page"]) > :first-child:has([data-thread-title])::before {
+  content: "";
+  position: absolute;
+  inset: 5px auto 5px 0;
+  width: 3px;
+  border-radius: 99px;
+  background: linear-gradient(#fff2fa, #f58ec8 50%, #b87ae6);
+  box-shadow: 0 0 8px #f58ec899;
+  pointer-events: none;
+  animation: neriRibbonBreath 3.2s ease-in-out;
+}
+
+html[data-codex-prism] :is([role="menu"][data-radix-menu-content] [role="menuitem"]:not([aria-disabled="true"], [data-disabled]), [data-app-shell-titlebar] button[data-neri-top-icon]:not(:disabled)):is(:hover, :focus-visible, [data-highlighted]) {
+  background: linear-gradient(90deg, #f58ec829, #a97ae81a) !important;
+  box-shadow: inset 0 0 0 1px #f6b2da52;
+}
+html[data-codex-prism][data-neri-appearance="light"] :is([role="menu"][data-radix-menu-content] [role="menuitem"]:not([aria-disabled="true"], [data-disabled]), [data-app-shell-titlebar] button[data-neri-top-icon]:not(:disabled)):is(:hover, :focus-visible, [data-highlighted]) {
+  background: linear-gradient(90deg, #b051982b, #7c50aa1f) !important;
+}
+
+@keyframes neriSheenSweep {
+  0%, 100% { opacity: 0; }
+  0% { transform: translateX(0) scaleX(.75); }
+  12%, 45% { opacity: 1; }
+  50%, 100% { transform: translateX(138%) scaleX(1); }
+  52% { opacity: 0; }
+}
+@keyframes neriFeatherTwinkle {
+  0%, 100% { opacity: .88; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+@keyframes neriRibbonBreath {
+  0%, 100% { opacity: .7; transform: scaleY(.92); }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-codex-prism] #app-shell-sidebar [data-sidebar-cycle-item]::before,
+  html[data-codex-prism] #app-shell-sidebar [data-sidebar-cycle-item]::after,
+  html[data-codex-prism] #app-shell-sidebar [data-sidebar-cycle-item] > :first-child::before {
+    animation: none !important;
+    transition: none !important;
+  }
 }

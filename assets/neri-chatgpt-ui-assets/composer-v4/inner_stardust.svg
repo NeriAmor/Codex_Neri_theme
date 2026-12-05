@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 120" width="680" height="120" fill="none">
+  <defs>
+    <linearGradient id="inTrack" x1="0" y1="60" x2="680" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F9B4DB" stop-opacity="0.16"/>
+      <stop offset="30%" stop-color="#D2C2E6" stop-opacity="0.06"/>
+      <stop offset="70%" stop-color="#D2C2E6" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FFB2CA" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <!-- Ultra-subtle starry orbit arcs inside composer background -->
+  <path d="M -20 96 C 140 42 520 38 700 92" stroke="url(#inTrack)" stroke-width="1.0"/>
+  <path d="M -10 108 C 160 56 510 52 690 104" stroke="url(#inTrack)" stroke-width="0.8" stroke-dasharray="3 6"/>
+  <!-- Sparse tiny stardust specks -->
+  <circle cx="122" cy="34" r="1.1" fill="#FFF2FA" fill-opacity="0.22"/>
+  <circle cx="248" cy="24" r="0.9" fill="#F9B4DB" fill-opacity="0.2"/>
+  <circle cx="432" cy="28" r="1.1" fill="#FFF2FA" fill-opacity="0.2"/>
+  <circle cx="556" cy="40" r="1.2" fill="#FFB2CA" fill-opacity="0.24"/>
+  <circle cx="340" cy="64" r="0.85" fill="#D2C2E6" fill-opacity="0.16"/>
+</svg>

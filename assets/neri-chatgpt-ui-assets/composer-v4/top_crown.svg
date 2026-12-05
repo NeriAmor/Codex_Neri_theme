@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 28" width="220" height="28" fill="none">
+  <defs>
+    <linearGradient id="tcLine" x1="8" y1="14" x2="212" y2="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A882D6" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#F9B4DB" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#FFFFFF"/>
+      <stop offset="72%" stop-color="#F9B4DB" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#A882D6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="tcGem" x1="103" y1="4" x2="117" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#FFB2CA"/>
+      <stop offset="100%" stop-color="#E04472"/>
+    </linearGradient>
+  </defs>
+  <!-- Symmetrical celestial filigree wings bridging top bar and composer -->
+  <path d="M 12 14 L 84 14 C 92 14 97 9 110 9 C 123 9 128 14 136 14 L 208 14" stroke="url(#tcLine)" stroke-width="1.35" stroke-linecap="round"/>
+  <path d="M 52 14 C 66 14 74 18.5 88 18.5 C 96 18.5 101 16 110 16 C 119 16 124 18.5 132 18.5 C 146 18.5 154 14 168 14" stroke="url(#tcLine)" stroke-opacity="0.55" stroke-width="0.95" stroke-linecap="round"/>
+  <!-- Side mini diamonds & pearls -->
+  <circle cx="76" cy="14" r="1.5" fill="#FFF2FA"/>
+  <circle cx="144" cy="14" r="1.5" fill="#FFF2FA"/>
+  <circle cx="58" cy="14" r="1.05" fill="#F9B4DB" fill-opacity="0.8"/>
+  <circle cx="162" cy="14" r="1.05" fill="#F9B4DB" fill-opacity="0.8"/>
+  <!-- Central 4-point starlight clasp -->
+  <path d="M 110 3.2 L 112.4 11.2 L 120.4 13.6 L 112.4 16.0 L 110 24.0 L 107.6 16.0 L 99.6 13.6 L 107.6 11.2 Z" fill="url(#tcGem)"/>
+  <circle cx="110" cy="13.6" r="1.8" fill="#FFFFFF"/>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none">
+  <defs>
+    <radialGradient id="orbAura" cx="16" cy="16" r="15" gradientUnits="userSpaceOnUse">
+      <stop offset="52%" stop-color="#E6B8F2" stop-opacity="0.22"/>
+      <stop offset="85%" stop-color="#B968B2" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#141022" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="orbRingGrad" x1="6" y1="6" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="32%" stop-color="#F9B4DB"/>
+      <stop offset="70%" stop-color="#C44E92"/>
+      <stop offset="100%" stop-color="#6E2E7A"/>
+    </linearGradient>
+    <linearGradient id="orbitStroke" x1="2" y1="22" x2="30" y2="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F9B4DB" stop-opacity="0.90"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#D2C2E6" stop-opacity="0.72"/>
+    </linearGradient>
+    <radialGradient id="orbCoreGrad" cx="15" cy="14.5" r="7.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#311D4C"/>
+      <stop offset="70%" stop-color="#170F26"/>
+      <stop offset="100%" stop-color="#0D0817"/>
+    </radialGradient>
+  </defs>
+
+  <circle cx="16" cy="16" r="15" fill="url(#orbAura)"/>
+
+  <!-- Back half of tilted starry-railway orbital ring -->
+  <ellipse cx="16" cy="16" rx="14.2" ry="5.4" transform="rotate(-26 16 16)" stroke="#D2C2E6" stroke-opacity="0.34" stroke-width="1.05"/>
+
+  <!-- Main Dot ring -->
+  <circle cx="16" cy="16" r="10.2" fill="url(#orbRingGrad)"/>
+  <path d="M 9.0 11.2 A 8.8 8.8 0 0 1 19.2 7.8" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.15" stroke-linecap="round"/>
+
+  <!-- Deep starry core -->
+  <circle cx="16" cy="16" r="5.3" fill="url(#orbCoreGrad)" stroke="#FFF2FA" stroke-opacity="0.34" stroke-width="0.75"/>
+  <!-- 4-point starlight core -->
+  <path d="M 16 12.2 L 16.95 15.05 L 19.8 16 L 16.95 16.95 L 16 19.8 L 15.05 16.95 L 12.2 16 L 15.05 15.05 Z" fill="#FFF7FC"/>
+  <circle cx="16" cy="16" r="1.05" fill="#FFFFFF"/>
+
+  <!-- Front sweeping orbital arc -->
+  <path d="M 3.3 22.1 C 7.6 23.6 15.2 21.8 21.8 18.4 C 26.6 15.9 29.3 12.7 28.7 10.1" stroke="url(#orbitStroke)" stroke-width="1.25" stroke-linecap="round"/>
+
+  <!-- Starlight pearls on orbit -->
+  <path d="M 26.4 6.2 L 27.1 8.1 L 29.0 8.8 L 27.1 9.5 L 26.4 11.4 L 25.7 9.5 L 23.8 8.8 L 25.7 8.1 Z" fill="#FFF5FC"/>
+  <circle cx="5.2" cy="22.4" r="1.45" fill="#FF96B4"/>
+</svg>

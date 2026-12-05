@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 44" width="68" height="44">
+  <!-- Neri GPT Reply Alt Corner BL (68x44): Scalloped Cape Lace + Mini Peeking Black Cat + Star -->
+  <!-- Card outer rim sits at x=8, y=36 with r=16 -->
+  <defs>
+    <linearGradient id="gaBlArc" gradientUnits="userSpaceOnUse" x1="8" y1="2" x2="64" y2="36">
+      <stop offset="0%" stop-color="#C8B2E6" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#F2CBE8" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="85%" stop-color="#F2CBE8" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#C8B2E6" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="gaCat" cx="42%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#3E2B52"/>
+      <stop offset="60%" stop-color="#221630"/>
+      <stop offset="100%" stop-color="#130B1D"/>
+    </radialGradient>
+    <radialGradient id="gaBlGem" cx="45%" cy="38%" r="62%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#F9B4DB"/>
+      <stop offset="100%" stop-color="#C44E92"/>
+    </radialGradient>
+    <filter id="gaBlGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.05" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Corner arc hugging r=16px GPT card bottom-left rim -->
+  <path d="M 8,4 L 8,20 A 16,16 0 0,0 24,36 L 64,36"
+        fill="none" stroke="url(#gaBlArc)" stroke-width="1.45" stroke-linecap="round" filter="url(#gaBlGlow)"/>
+
+  <!-- Scalloped cape-lace under-frill along bottom-left -->
+  <path d="M 24,36 Q 30,41 36,36 Q 42,41 48,36 Q 54,41 60,36"
+        fill="#F8D8F0" fill-opacity="0.08" stroke="#F4CCE8" stroke-opacity="0.52" stroke-width="0.95"/>
+
+  <!-- Adorable mini black cat peeking from the lower-left curve -->
+  <g transform="translate(15.5, 30.5) rotate(14)" filter="url(#gaBlGlow)">
+    <path d="M -5.8,2.2 C -6.6,-0.8 -5.6,-3.8 -4.4,-6.4 L -1.6,-3.6 C -0.4,-4.0 0.8,-4.0 2.0,-3.6 L 4.8,-6.4 C 6.0,-3.8 6.8,-0.8 6.0,2.2 C 4.8,5.2 -4.8,5.2 -5.8,2.2 Z"
+          fill="url(#gaCat)" stroke="#F6D0EA" stroke-opacity="0.9" stroke-width="0.8" stroke-linejoin="round"/>
+    <path d="M -4.2,-4.6 L -2.6,-3.0 L -4.5,-2.2 Z" fill="#DF72AC" opacity="0.72"/>
+    <path d="M 4.4,-4.6 L 2.8,-3.0 L 4.7,-2.2 Z" fill="#DF72AC" opacity="0.72"/>
+    <ellipse cx="-2.0" cy="0.1" rx="1.0" ry="1.2" fill="#FFD8F0"/>
+    <ellipse cx="2.2" cy="0.1" rx="1.0" ry="1.2" fill="#FFD8F0"/>
+    <circle cx="0.1" cy="4.6" r="1.1" fill="#E64A76"/>
+  </g>
+
+  <!-- Glowing 4-point star above cat -->
+  <path d="M 8,12.2 L 9.1,15.1 L 12,16.2 L 9.1,17.3 L 8,20.2 L 6.9,17.3 L 4,16.2 L 6.9,15.1 Z"
+        fill="url(#gaBlGem)" stroke="#FFF8FD" stroke-width="0.55" filter="url(#gaBlGlow)"/>
+</svg>

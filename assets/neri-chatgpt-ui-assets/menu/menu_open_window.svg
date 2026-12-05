@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Neri Menu Icon: Open in New Window (在新窗口中打开 · 星窗跃迁) -->
+  <defs>
+    <linearGradient id="mwStroke" gradientUnits="userSpaceOnUse" x1="5" y1="27" x2="27" y2="5">
+      <stop offset="0%" stop-color="#B996DC"/>
+      <stop offset="55%" stop-color="#F6CCE8"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="mwFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4A365D" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#271C36" stop-opacity="0.92"/>
+    </linearGradient>
+    <filter id="mwGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="0.85" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Starry window frame with open top-right corner -->
+  <path d="M 16.5,7.2 L 10,7.2 C 8.0,7.2 6.4,8.8 6.4,10.8 L 6.4,22.0 C 6.4,24.0 8.0,25.6 10,25.6 L 21.2,25.6 C 23.2,25.6 24.8,24.0 24.8,22.0 L 24.8,15.5"
+        fill="url(#mwFill)" stroke="url(#mwStroke)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" filter="url(#mwGlow)"/>
+
+  <!-- Luminous outward arrow -->
+  <path d="M 14.8,17.2 L 25.4,6.6" stroke="#FFBAE2" stroke-width="1.9" stroke-linecap="round" filter="url(#mwGlow)"/>
+  <path d="M 19.6,6.6 L 25.4,6.6 L 25.4,12.4" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#mwGlow)"/>
+
+  <!-- Tiny star dot inside window -->
+  <circle cx="11.4" cy="20.6" r="1.25" fill="#FAD2EA" opacity="0.88"/>
+</svg>

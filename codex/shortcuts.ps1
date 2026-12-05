@@ -1,4 +1,4 @@
-﻿# 只维护已有的应用入口；插件不生成桌面/开始菜单快捷方式。
+# 只维护已有的应用入口；插件不生成桌面/开始菜单快捷方式。
 function Sync-NeriShortcuts {
   param(
     [string]$DataDir, [string]$NativeAlias, [string]$NativeProfile,
@@ -8,6 +8,8 @@ function Sync-NeriShortcuts {
   $shell = New-Object -ComObject WScript.Shell
   $backupDir = Join-Path $DataDir 'plugin-shortcut-backup'
   New-Item -ItemType Directory -Path $backupDir -Force | Out-Null
+  $launcher = Join-Path $DataDir 'start-theme.ps1'
+  Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'start-theme.ps1') -Destination $launcher -Force
   $records = @(); $removed = @()
   $candidates = @(
     foreach ($root in $ShortcutRoots) {
@@ -36,10 +38,9 @@ function Sync-NeriShortcuts {
       $backup = Join-Path $backupDir ('shortcut-' + [guid]::NewGuid().ToString('N') + '.lnk')
       Copy-Item -LiteralPath $path -Destination $backup
     }
-    $link.TargetPath = $NativeAlias
-    # 执行别名默认使用 chatgpt-desktop 目录；显式使用原生 Codex 目录，避免双实例。
-    $link.Arguments = '--user-data-dir="{0}" --remote-debugging-address=127.0.0.1 --remote-debugging-port={1}' -f $NativeProfile, $DebugPort
-    $link.WorkingDirectory = Split-Path -Parent $NativeAlias
+    $link.TargetPath = Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe'
+    $link.Arguments = '-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "{0}" -DebugPort {1}' -f $launcher, $DebugPort
+    $link.WorkingDirectory = $DataDir
     if ($IconPath) { $link.IconLocation = $IconPath }
     $link.Description = 'Codex desktop - Neri Desktop Theme enabled'
     $link.Save()

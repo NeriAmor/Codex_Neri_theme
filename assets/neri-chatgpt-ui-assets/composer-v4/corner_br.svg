@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 68" width="96" height="68" fill="none">
+  <defs>
+    <linearGradient id="brArc" x1="8" y1="60" x2="88" y2="8" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A882D6" stop-opacity="0.22"/>
+      <stop offset="52%" stop-color="#F9B4DB"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="brFeather" x1="48" y1="54" x2="84" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#F9B4DB" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#A882D6" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+  <!-- Bottom-right starry border curve -->
+  <path d="M 88 8 L 88 42 C 88 52.5 79.5 61 69 61 L 8 61" stroke="url(#brArc)" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Starry railway twin delicate track arc -->
+  <path d="M 30 56 C 55 56 76 46 83 25" stroke="#D2C2E6" stroke-opacity="0.38" stroke-width="1.0" stroke-linecap="round"/>
+  <path d="M 38 52.5 C 58 52.5 74 44 80 28" stroke="#F9B4DB" stroke-opacity="0.3" stroke-width="0.85" stroke-dasharray="2.5 3.5" stroke-linecap="round"/>
+  <!-- Delicate white sketchbook feather curve -->
+  <path d="M 54 55 C 66 53 76 46 81 36 C 75 41 66 47 54 55 Z" fill="url(#brFeather)" fill-opacity="0.45" stroke="#FFF2FA" stroke-opacity="0.65" stroke-width="0.8"/>
+  <!-- Starlight crystals wrapping the send button -->
+  <path d="M 84.5 51.0 L 85.7 54.6 L 89.3 55.8 L 85.7 57.0 L 84.5 60.6 L 83.3 57.0 L 79.7 55.8 L 83.3 54.6 Z" fill="#FF96B4"/>
+  <path d="M 75.0 58.0 L 75.7 60.2 L 77.9 60.9 L 75.7 61.6 L 75.0 63.8 L 74.3 61.6 L 72.1 60.9 L 74.3 60.2 Z" fill="#FFF5FC"/>
+  <circle cx="88" cy="24" r="1.25" fill="#FFF2FA" fill-opacity="0.85"/>
+  <circle cx="24" cy="61" r="1.15" fill="#F9B4DB" fill-opacity="0.7"/>
+</svg>

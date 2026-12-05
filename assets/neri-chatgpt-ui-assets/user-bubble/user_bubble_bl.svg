@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 34" width="44" height="34">
+  <!-- Neri User Bubble Corner BL (44x34): Starry Filigree Arc + Glowing 4-Point Neri Star -->
+  <!-- Bubble outer rim sits at x=8, y=26 with r=18 -->
+  <defs>
+    <linearGradient id="ubBlArc" gradientUnits="userSpaceOnUse" x1="8" y1="2" x2="40" y2="26">
+      <stop offset="0%" stop-color="#D8C2EC" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#F6C4E4" stop-opacity="0.72"/>
+      <stop offset="56%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="84%" stop-color="#F6C4E4" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#D8C2EC" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="ubBlGem" cx="45%" cy="38%" r="62%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#F9B4DB"/>
+      <stop offset="100%" stop-color="#C44E92"/>
+    </radialGradient>
+    <filter id="ubBlGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.0" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Corner arc hugging r=18px bubble bottom-left rim -->
+  <path d="M 8,3 L 8,8 A 18,18 0 0,0 26,26 L 40,26"
+        fill="none" stroke="url(#ubBlArc)" stroke-width="1.45" stroke-linecap="round" filter="url(#ubBlGlow)"/>
+
+  <!-- Glowing 4-point Neri eye-star on bottom-left bend -->
+  <g filter="url(#ubBlGlow)">
+    <path d="M 12.8,17.2 L 14.3,21.0 L 18.1,22.5 L 14.3,24.0 L 12.8,27.8 L 11.3,24.0 L 7.5,22.5 L 11.3,21.0 Z"
+          fill="url(#ubBlGem)" stroke="#FFF8FD" stroke-width="0.6"/>
+  </g>
+
+  <!-- Tiny pearl starlight dots -->
+  <circle cx="24" cy="26" r="1.15" fill="#FCE2F4" opacity="0.85"/>
+  <circle cx="8" cy="12.5" r="1.0" fill="#FFF6FD" opacity="0.8"/>
+</svg>

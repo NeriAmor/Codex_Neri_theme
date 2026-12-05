@@ -15,7 +15,7 @@ const paint=()=>page.evaluate(()=>{
   const read=(e)=>{const c=getComputedStyle(e);return {background:c.backgroundColor,color:c.color,shadow:c.textShadow,blur:c.backdropFilter,font:c.fontFamily};};
   const root=document.documentElement;
   const panel=document.getElementById('codex-prism-floating').shadowRoot;
-  return {mode:root.dataset.neriAppearance,ai:read(document.querySelector('[data-markdown-text-style]')),user:read(document.querySelector('[data-user-message-bubble]')),input:read(document.querySelector('[data-composer-surface-variant]')),sidebar:read(document.getElementById('app-shell-sidebar')),menu:read(document.querySelector('[role=menu]')),panel:read(panel.querySelector('.neri-panel')),muted:read(panel.querySelector('.neri-subtitle')),selectScheme:getComputedStyle(panel.querySelector('select')).colorScheme,send:read(document.querySelector('[data-testid=send-button]')),stage:getComputedStyle(document.getElementById('codex-prism-stage'),'::after').backgroundImage};
+  return {mode:root.dataset.neriAppearance,ai:read(document.querySelector('[data-markdown-text-style]')),user:read(document.querySelector('[data-user-message-bubble]')),input:read(document.querySelector('[data-composer-surface-variant]')),sidebar:read(document.getElementById('app-shell-sidebar')),menu:read(document.querySelector('[role=menu]')),panel:read(panel.querySelector('.neri-panel')),muted:read(panel.querySelector('.neri-subtitle')),send:read(document.querySelector('[data-testid=send-button]')),stage:getComputedStyle(root).backgroundColor};
 });
 const rgb=s=>s.match(/[\d.]+/g).map(Number);
 const luminance=values=>values.slice(0,3).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;}).reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);
@@ -46,11 +46,11 @@ try{
     check(contrast(c.color,c.background,0)>=4.5,`${name} text passes AA over black wallpaper`);
   }
   check(contrast(report.light.muted.color,report.light.panel.background,0)>=4.5,'panel secondary text passes AA');
-  check(report.light.selectScheme==='light','native select uses light menu');
+  check(await page.locator('#codex-prism-floating input[type=file]').count()===0,'theme panel has no wallpaper importer');
   check(report.light.ai.shadow==='none','light text has no dark halo');
-  check(report.light.input.blur.includes('11px'),'user blur retained');
+  check(report.light.input.blur==='none','v4 composer stays static');
   check(report.light.send.background==='rgb(201, 74, 97)','send stays crimson');
-  check(report.light.stage.includes('249, 244, 252'),'wallpaper veil turns soft white');
+  check(report.light.stage === 'rgb(243, 237, 247)','static background turns soft purple');
   check(report.light.ai.font===report.dark.ai.font,'app font preserved');
   await page.locator('textarea').fill('浅色模式可以输入');
   check(await page.locator('textarea').inputValue()==='浅色模式可以输入','decorations permit input');

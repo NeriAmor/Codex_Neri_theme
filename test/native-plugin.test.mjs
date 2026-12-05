@@ -30,7 +30,8 @@ test('plugin initialization automatically starts one shared service and tools pe
     const statuses=await Promise.all(clients.map(c=>c.request('tools/call',{name:'neri_status'}).then(value)));
     assert.ok(statuses[0].servicePid>0);assert.equal(statuses[0].servicePid,statuses[1].servicePid);
     const listed=await clients[0].request('tools/list');assert.ok(listed.tools.some(t=>t.name==='neri_open_settings'));
-    const lib=value(await clients[0].request('tools/call',{name:'neri_list_wallpapers'}));assert.ok(lib.items.length>0);
+    assert.deepEqual(listed.tools.map(tool=>tool.name),['neri_status','neri_open_settings','neri_set_enabled','neri_set_glass']);
+    assert.equal((await clients[0].request('tools/call',{name:'neri_apply_wallpaper'})).isError,true);
     await clients[0].request('tools/call',{name:'neri_set_glass',arguments:{opacity:.42,blur:12}});
     let state=value(await clients[1].request('tools/call',{name:'neri_status'}));assert.equal(state.glassOpacity,.42);assert.equal(state.glassBlur,12);
     const invalid=await clients[0].request('tools/call',{name:'neri_set_glass',arguments:{opacity:.01}});assert.equal(invalid.isError,true);

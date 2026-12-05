@@ -12,8 +12,9 @@ let checks=0;
 const check=(actual,expected)=>{assert.deepEqual(actual,expected);checks++;};
 const progress='<svg viewBox="0 0 32 32"><g><path pathLength="100" stroke-dashoffset="5" d="M5 9A12 12 0 0 1 27 9"/></g><g><path pathLength="100" stroke-dashoffset="30" d="M5 20A12 12 0 0 0 27 20"/></g></svg>';
 const warning='<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" stroke-dasharray="1 3"/><path d="M16 9v9m0 3v1"/></svg>';
+const nativeWarning='<svg viewBox="0 0 28 28" fill="currentColor"><g transform="translate(7 7) scale(.875)"><rect x="7" y="2.5" width="2" height="7" rx="1"/><circle cx="8" cy="12.25" r="1.25"/></g></svg>';
 const state=()=>page.locator('#usage [data-neri-quota]').getAttribute('data-quota-state');
-const waitState=expected=>page.waitForFunction(expected=>document.querySelector('#usage [data-neri-quota]')?.dataset.quotaState===expected,expected);
+const waitState=expected=>page.waitForFunction(expected=>document.querySelector('#usage [data-neri-quota]')?.dataset.quotaState===expected,expected,{timeout:4000});
 async function shot(name){await page.screenshot({path:fileURLToPath(new URL(name,shots))});}
 try{
  await page.setContent(`<html data-codex-prism><style>body{background:#171423;color:#ede6f0;font:16px 'Segoe UI';padding:35px}button{background:#241e34;border:1px solid #ffffff18;border-radius:12px;padding:20px}#slot{position:relative;display:inline-flex;width:28px;height:28px}svg{width:28px;height:28px}p{display:inline-block;margin-left:20px}</style><button id="usage" aria-label="Usage" aria-description="5 hours remaining 95%; weekly remaining 70%"><span id="slot">${progress}</span></button><p>Neri · quota status</p></html>`);
@@ -38,10 +39,23 @@ try{
  check(await page.evaluate(()=>{const ids=[...document.querySelectorAll('[data-neri-quota] [id]')].map(e=>e.id);return ids.length===new Set(ids).size;}),true);
  check(await page.evaluate(()=>[...document.querySelectorAll('[data-neri-quota] [fill],[data-neri-quota] [stroke],[data-neri-quota] [filter]')].every(n=>[...n.attributes].every(a=>[...a.value.matchAll(/url\(#([^)]+)\)/g)].every(m=>document.getElementById(m[1])?.closest('[data-neri-quota]')===n.closest('[data-neri-quota]'))))),true);
  await page.locator('#usage').evaluate((b,progress)=>{b.querySelector('svg:not([data-neri-quota])').outerHTML=progress;},progress);await waitState('normal');check(await state(),'normal');
+ await page.locator('#usage').evaluate(b=>b.setAttribute('aria-description','Out of usage'));await waitState('exhausted');check(await state(),'exhausted');
+ await page.locator('#usage').evaluate((b,markup)=>{b.setAttribute('aria-description','5 hours remaining 50%; weekly remaining 50%');b.querySelector('svg:not([data-neri-quota])').outerHTML=markup;},nativeWarning);await waitState('exhausted');
+ check(await page.locator('#slot [data-quota-part="exhausted-mark"]').count(),1);
+ await page.locator('#usage').evaluate((b,markup)=>{b.querySelector('svg:not([data-neri-quota])').outerHTML=markup;},progress);await waitState('normal');check(await state(),'normal');
  await page.evaluate(()=>{document.querySelector('#usage').onclick=()=>window.quotaClicked=true;});await page.locator('#usage').click();check(await page.evaluate(()=>window.quotaClicked),true);
  check(await page.locator('#usage [data-neri-quota]').evaluate(svg=>getComputedStyle(svg).pointerEvents),'none');
  await page.locator('#usage').evaluate(b=>{b.removeAttribute('aria-description');b.querySelector('svg:not([data-neri-quota])').outerHTML='<svg><circle cx="16" cy="16" r="12" stroke-dasharray="1 3"/></svg>';});
  await page.waitForFunction(()=>!document.querySelector('#usage [data-neri-quota]'));check(await page.locator('#usage [data-neri-quota]').count(),0);
+ await page.addStyleTag({content:'@layer host { #warning-button { position:relative } #warning-slot { display:grid; place-items:center; position:absolute; width:28px; height:28px; top:50%; left:50%; transform:translate(-50%,-50%) } }'});
+ await page.evaluate(markup=>{document.body.insertAdjacentHTML('beforeend','<button id="warning-button" aria-label="Usage" aria-description="Out of usage"><span id="warning-slot">'+markup+'</span></button>');},nativeWarning);
+ const positionedWarning=page.locator('#warning-slot > [data-neri-quota]');
+ await positionedWarning.waitFor({timeout:4000});
+ check(await positionedWarning.evaluate(icon=>{
+   const slot=icon.parentElement;
+   const r=icon.getBoundingClientRect(),b=slot.parentElement.getBoundingClientRect();
+   return {position:getComputedStyle(slot).position,x:r.x+r.width/2-b.x-b.width/2,y:r.y+r.height/2-b.y-b.height/2};
+ }),{position:'absolute',x:0,y:0});
  await page.evaluate(()=>window.__codexPrismQuota.destroy());check(await page.locator('[data-neri-quota]').count(),0);check(await page.locator('[data-neri-quota-slot]').count(),0);
  check(errors,[]);writeFileSync(new URL('quota-exhausted-report.json',shots),JSON.stringify({checks,failures:0,errors},null,2));console.log(JSON.stringify({checks,failures:0,errors}));
 }finally{await browser.close();}

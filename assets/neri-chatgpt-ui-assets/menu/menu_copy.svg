@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Neri Menu Icon: Copy (复制 · 星夜双页卡片) -->
+  <defs>
+    <linearGradient id="mcStroke" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="26" y2="26">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#F6CCE8"/>
+      <stop offset="100%" stop-color="#B996DC"/>
+    </linearGradient>
+    <linearGradient id="mcFront" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4A365D" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#281D37" stop-opacity="0.94"/>
+    </linearGradient>
+    <filter id="mcGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="0.85" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Back card -->
+  <rect x="11.2" y="6.2" width="14.2" height="15.2" rx="3.2"
+        fill="#3B2A4E" fill-opacity="0.58" stroke="#D2BCE8" stroke-opacity="0.72" stroke-width="1.6"/>
+
+  <!-- Front card -->
+  <rect x="6.6" y="10.6" width="14.2" height="15.2" rx="3.2"
+        fill="url(#mcFront)" stroke="url(#mcStroke)" stroke-width="1.7" filter="url(#mcGlow)"/>
+
+  <!-- Delicate 4-point starlight emblem inside front card -->
+  <path d="M 13.7,14.8 L 14.6,17.3 L 17.1,18.2 L 14.6,19.1 L 13.7,21.6 L 12.8,19.1 L 10.3,18.2 L 12.8,17.3 Z"
+        fill="#FAD4EC" opacity="0.95"/>
+</svg>
