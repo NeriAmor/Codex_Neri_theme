@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 8" width="20" height="8" fill="none">
+  <defs>
+    <linearGradient id="tiBar" x1="4" y1="4" x2="16" y2="4" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A882D6" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#D2C2E6" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#A882D6" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+  <!-- Subtle starry railway sleeper tick -->
+  <rect x="4.5" y="3.1" width="11" height="1.8" rx="0.9" fill="url(#tiBar)"/>
+  <!-- Tiny center stardust dot -->
+  <circle cx="10" cy="4" r="1.1" fill="#F9B4DB" fill-opacity="0.52"/>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="cs_track" x1="4" y1="10" x2="28" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D9C6F2"/>
+      <stop offset="50%" stop-color="#F6BEE2"/>
+      <stop offset="100%" stop-color="#A682D8"/>
+    </linearGradient>
+    <linearGradient id="cs_knob_pink" x1="16" y1="6" x2="24" y2="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE6F4"/>
+      <stop offset="50%" stop-color="#EF74B4"/>
+      <stop offset="100%" stop-color="#9E3170"/>
+    </linearGradient>
+    <linearGradient id="cs_knob_silver" x1="8" y1="18" x2="16" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#DFCCF6"/>
+      <stop offset="100%" stop-color="#8A66BE"/>
+    </linearGradient>
+  </defs>
+  <!-- Top slider track -->
+  <path d="M5 10.5H16.2" stroke="url(#cs_track)" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M23.8 10.5H27" stroke="#A882D6" stroke-width="2.1" stroke-linecap="round"/>
+  <!-- Top rose crystal knob -->
+  <circle cx="20" cy="10.5" r="4" fill="url(#cs_knob_pink)" stroke="#FFF4FC" stroke-width="1.55"/>
+  <circle cx="18.9" cy="9.4" r="1.05" fill="#FFFFFF"/>
+  <!-- Bottom slider track -->
+  <path d="M5 21.5H8.2" stroke="#A882D6" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M15.8 21.5H27" stroke="url(#cs_track)" stroke-width="2.1" stroke-linecap="round"/>
+  <!-- Bottom pearl-lavender knob -->
+  <circle cx="12" cy="21.5" r="4" fill="url(#cs_knob_silver)" stroke="#FFFFFF" stroke-width="1.55"/>
+  <circle cx="10.9" cy="20.4" r="1.05" fill="#FFFFFF"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <defs>
+    <linearGradient id="fb_stroke" x1="5" y1="3" x2="19" y2="21" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#F8BCE2"/>
+      <stop offset="100%" stop-color="#B084DC"/>
+    </linearGradient>
+    <linearGradient id="fb_fill" x1="7" y1="4" x2="17" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE6F6" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#9A4896" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <path d="M13.2 3.2L5.8 13.1H11.6L10.6 20.8L18.2 10.9H12.4L13.2 3.2Z" fill="url(#fb_fill)" stroke="url(#fb_stroke)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M18.4 4.2L18.9 5.5L20.2 6L18.9 6.5L18.4 7.8L17.9 6.5L16.6 6L17.9 5.5Z" fill="#FFF2FA"/>
+</svg>

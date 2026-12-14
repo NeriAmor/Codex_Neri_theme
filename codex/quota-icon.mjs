@@ -34,6 +34,8 @@ function installQuotaIcon(artwork,exhaustedArtwork) {
   }
   function create(slot,state) {
     const svg=document.importNode(new DOMParser().parseFromString(state==='exhausted'?exhaustedArtwork:artwork,'image/svg+xml').documentElement,true);
+    // Both artworks centre the meter at (32,29). Include the pendant through y=63.
+    svg.setAttribute('viewBox','-3 -6 70 70');
     const suffix='-neri-quota-'+(++serial);
     // 所有 ID（包括进度弧）均唯一，引用同步改写；通过 data 属性查找弧线。
     for(const node of svg.querySelectorAll('[id]')) {
@@ -75,6 +77,9 @@ function installQuotaIcon(artwork,exhaustedArtwork) {
       const exhaustedText=/已用完|已耗尽|(?:用量|使用量|额度)(?:已)?(?:用尽|用完|耗尽)|已达到(?:使用)?上限|out\s+of\s+usage|(?:usage|quota)\s+limit\s+(?:reached|exceeded)|reached\s+(?:your\s+)?(?:usage\s+)?limit|quota\s+(?:exhausted|exceeded)/i.test(text);
       const natives=[...button.querySelectorAll('svg:not([data-neri-quota])')]
         .filter(svg=>!svg.closest('[data-neri-quota]')&&!svg.parentElement.closest('svg'));
+      // The host may render a separate outer track and an absolute warning layer.
+      // Replace the pair once, with the warning taking precedence over progress.
+      const candidates=[];
       for(const native of natives) {
         const paths=[...native.querySelectorAll('path[pathLength][stroke-dashoffset]')];
         // 旧版用虚线环，新版用同组内的短竖条和圆点绘制感叹号。
@@ -85,9 +90,17 @@ function installQuotaIcon(artwork,exhaustedArtwork) {
           Boolean(exclamation||dashed&&mark)||
           /(?:circle[-_ ]?(?:alert|exclamation)|quota[-_ ]?exhausted)/i.test([native.getAttribute('data-icon'),native.getAttribute('data-testid'),native.getAttribute('class')].join(' ')));
         if(paths.length!==2&&!warning&&!(exhaustedText&&native===natives[0]))continue;
-        const slot=native.parentElement,values=remaining(text,paths);
+        const values=remaining(text,paths);
         const state=warning||exhaustedText||values.some(v=>v!==null&&v<=0)?'exhausted':'normal';
         if(state==='normal'&&values.some(v=>v===null))continue;
+        candidates.push({native,paths,state,values,warning});
+      }
+      const choice=candidates.find(c=>c.warning)??candidates.find(c=>c.paths.length===2)??candidates[0];
+      if(choice) {
+        const {native,paths,state,values}=choice;
+        const layer=native.parentElement;
+        const slot=layer.tagName==='SPAN'&&layer.parentElement?.tagName==='SPAN'&&
+          getComputedStyle(layer).position==='absolute' ? layer.parentElement : layer;
         seen.add(slot);
         let svg=mounted.get(slot);
         if(!svg?.isConnected||svg.dataset.quotaState!==state){svg?.remove();svg=create(slot,state);mounted.set(slot,svg);}

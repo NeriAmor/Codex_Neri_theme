@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="cr_left_line" x1="9.5" y1="6" x2="9.5" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#DBC7F2"/>
+      <stop offset="100%" stop-color="#A17BD4"/>
+    </linearGradient>
+    <linearGradient id="cr_right_line" x1="16" y1="7" x2="23" y2="25" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFEAF6"/>
+      <stop offset="50%" stop-color="#F284BE"/>
+      <stop offset="100%" stop-color="#B84B90"/>
+    </linearGradient>
+    <linearGradient id="cr_node_purple" x1="6" y1="5" x2="13" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60428D"/>
+      <stop offset="100%" stop-color="#271A44"/>
+    </linearGradient>
+    <linearGradient id="cr_node_pink" x1="19" y1="19" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE0F2"/>
+      <stop offset="50%" stop-color="#EB6AAA"/>
+      <stop offset="100%" stop-color="#9A2D6A"/>
+    </linearGradient>
+  </defs>
+  <!-- Left main branch line -->
+  <path d="M9.5 11.6V20.4" stroke="url(#cr_left_line)" stroke-width="2.1" stroke-linecap="round"/>
+  <!-- Right PR branch curve + arrow head -->
+  <path d="M22.5 20.2V13.8C22.5 10.8 20.4 9 17.5 9H16.2" stroke="url(#cr_right_line)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18.6 6.2L15.4 9L18.6 11.8" stroke="#FFF0FA" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Top-left node -->
+  <circle cx="9.5" cy="8.5" r="3.3" fill="url(#cr_node_purple)" stroke="#FFFFFF" stroke-width="1.6"/>
+  <circle cx="9.5" cy="8.5" r="1.1" fill="#F8C4E8"/>
+  <!-- Bottom-left node -->
+  <circle cx="9.5" cy="23.5" r="3.3" fill="url(#cr_node_purple)" stroke="#DFCCF4" stroke-width="1.6"/>
+  <circle cx="9.5" cy="23.5" r="1.1" fill="#FFFFFF"/>
+  <!-- Bottom-right rose star node -->
+  <circle cx="22.5" cy="23.5" r="3.5" fill="url(#cr_node_pink)" stroke="#FFF4FC" stroke-width="1.55"/>
+  <circle cx="22.5" cy="23.5" r="1.15" fill="#FFFFFF"/>
+</svg>

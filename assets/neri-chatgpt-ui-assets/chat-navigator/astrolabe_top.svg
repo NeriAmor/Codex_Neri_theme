@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 48" width="44" height="48" fill="none">
+  <defs>
+    <linearGradient id="atRing" x1="6" y1="4" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#F9B4DB"/>
+      <stop offset="100%" stop-color="#8A63C9"/>
+    </linearGradient>
+    <linearGradient id="atCore" x1="22" y1="8" x2="22" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="48%" stop-color="#FFB2CA"/>
+      <stop offset="100%" stop-color="#E04472"/>
+    </linearGradient>
+    <linearGradient id="atStem" x1="22" y1="30" x2="22" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFB2CA"/>
+      <stop offset="100%" stop-color="#A882D6" stop-opacity="0.1"/>
+    </linearGradient>
+    <radialGradient id="atHalo" cx="22" cy="19" r="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF96B4" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#A882D6" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#141022" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Ambient energy halo -->
+  <circle cx="22" cy="19" r="16" fill="url(#atHalo)"/>
+  <!-- Outer precision astrolabe ring -->
+  <circle cx="22" cy="19" r="13.5" stroke="url(#atRing)" stroke-opacity="0.65" stroke-width="1.0" stroke-dasharray="3 2.5"/>
+  <!-- Tilted celestial orbit ellipse -->
+  <ellipse cx="22" cy="19" rx="16.5" ry="6.2" transform="rotate(-24 22 19)" stroke="url(#atRing)" stroke-width="1.25"/>
+  <!-- Inner diamond frame -->
+  <path d="M 22 7.5 L 32.5 19 L 22 30.5 L 11.5 19 Z" stroke="#FFF2FA" stroke-opacity="0.55" stroke-width="0.95"/>
+  <!-- Glowing crescent + crimson star core -->
+  <path d="M 20.5 12.2 A 6.8 6.8 0 1 0 26.8 23.6 A 5.4 5.4 0 1 1 20.5 12.2 Z" fill="#FFF5FC" fill-opacity="0.92"/>
+  <path d="M 24.0 11.8 L 25.4 16.4 L 30.0 17.8 L 25.4 19.2 L 24.0 23.8 L 22.6 19.2 L 18.0 17.8 L 22.6 16.4 Z" fill="url(#atCore)"/>
+  <circle cx="24.0" cy="17.8" r="1.4" fill="#FFFFFF"/>
+  <!-- Orbit satellite pearls -->
+  <circle cx="8.2" cy="24.8" r="1.5" fill="#FFB2CA"/>
+  <circle cx="35.8" cy="13.2" r="1.4" fill="#FFF5FC"/>
+  <!-- Downward energy spine connector -->
+  <line x1="22" y1="30.5" x2="22" y2="47.5" stroke="url(#atStem)" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M 22 33.5 L 24.4 36.2 L 22 38.9 L 19.6 36.2 Z" fill="#FFF2FA"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 16" width="38" height="16" fill="none">
+  <defs>
+    <linearGradient id="hpBlade" x1="2" y1="8" x2="36" y2="8" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A882D6" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#F9B4DB" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#FFFFFF"/>
+      <stop offset="72%" stop-color="#F9B4DB" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#FFB2CA" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="hpGem" x1="19" y1="2" x2="19" y2="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#F9B4DB"/>
+      <stop offset="100%" stop-color="#B07AD4"/>
+    </linearGradient>
+  </defs>
+  <!-- Sharp light-blade wing -->
+  <path d="M 2 8 L 19 5.6 L 36 8 L 19 10.4 Z" fill="url(#hpBlade)"/>
+  <!-- Center faceted prism star -->
+  <path d="M 19 1.8 L 21.0 6.2 L 25.4 8.0 L 21.0 9.8 L 19 14.2 L 17.0 9.8 L 12.6 8.0 L 17.0 6.2 Z" fill="url(#hpGem)"/>
+  <circle cx="19" cy="8" r="1.4" fill="#FFFFFF"/>
+</svg>

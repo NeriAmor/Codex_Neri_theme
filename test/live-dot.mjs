@@ -8,6 +8,7 @@ const browser = await chromium.connectOverCDP(`http://127.0.0.1:${service.state.
 const page = browser.contexts()[0].pages().find(page => page.url().startsWith('app://-/index.html'));
 const entry = page.locator('#app-shell-sidebar button[data-sidebar-destination^="builtin:orbit:"]').first();
 const avatar = page.locator('[data-orbit-profile-trigger] + div > div > [role="presentation"]:visible');
+const iconsOnly = process.argv.includes('--icons-only');
 const errors = [];
 page.on('pageerror', error => errors.push(error.message));
 
@@ -33,22 +34,7 @@ async function verifyIcon(slot, asset, size) {
 let openedDot = false;
 let scroller;
 let scrollTop;
-const previous = page.locator('#app-shell-sidebar [data-sidebar-cycle-item][aria-current="page"]:visible').first();
-const previousLabel = await previous.getAttribute('aria-label', {timeout: 1500}).catch(() => null);
-const previousUrl = page.url();
-try {
-  await entry.waitFor({timeout: 8000});
-  await verifyIcon(entry.locator('.icon-leading-slot'), 'neri_dot_orbit.svg', 18);
-  await entry.screenshot({path: 'artifacts/dot-sidebar-icon.png'});
-
-  if (!await avatar.count()) {
-    await entry.click();
-    openedDot = true;
-  }
-  await avatar.waitFor({timeout: 8000});
-  await verifyIcon(avatar, 'neri_dot_icon.svg', 44);
-  await avatar.screenshot({path: 'artifacts/dot-profile-icon.png'});
-
+async function verifyConversation() {
   scroller = page.locator('main.thread-pane:visible [data-mcp-app-scroll-host][data-role="messages-scroll"]');
   scrollTop = await scroller.evaluate(node => node.scrollTop);
   const own = scroller.locator('.message-row.self [data-fitted-message-text][data-markdown-text-style="assistant-message"]:visible');
@@ -95,8 +81,27 @@ try {
   assert.ok(rendered.some(reply => reply.self) && rendered.some(reply => !reply.self), 'Verify both sides of the conversation');
 
   await page.locator('main.thread-pane:visible').screenshot({path: 'artifacts/dot-conversation.png'});
+  console.log(`${rendered.length} single-frame messages with aligned corners and transparent Dot surfaces verified.`);
+}
+
+const previous = page.locator('#app-shell-sidebar [data-sidebar-cycle-item][aria-current="page"]:visible').first();
+const previousLabel = await previous.getAttribute('aria-label', {timeout: 1500}).catch(() => null);
+const previousUrl = page.url();
+try {
+  await entry.waitFor({timeout: 8000});
+  await verifyIcon(entry.locator('.icon-leading-slot'), 'neri_dot_orbit.svg', 18);
+  await entry.screenshot({path: 'artifacts/dot-sidebar-icon.png'});
+
+  if (!await avatar.count()) {
+    await entry.click();
+    openedDot = true;
+  }
+  await avatar.waitFor({timeout: 8000});
+  await verifyIcon(avatar, 'neri_dot_icon.svg', 44);
+  await avatar.screenshot({path: 'artifacts/dot-profile-icon.png'});
+  if (!iconsOnly) await verifyConversation();
   assert.deepEqual(errors, []);
-  console.log(`Two decoded Dot icons, ${rendered.length} single-frame messages with aligned corners, and transparent Dot surfaces verified.`);
+  console.log('Two decoded Dot icons verified.');
 } finally {
   try {
     if (scrollTop !== undefined) await scroller.evaluate((node, position) => { node.scrollTop = position; }, scrollTop);

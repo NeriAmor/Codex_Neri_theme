@@ -26,12 +26,11 @@ const art = () => surface.evaluate(async node => {
     animation:ornament.animationName,filter:ornament.filter,inset:ornament.top,pointer:ornament.pointerEvents,legacy:node.querySelectorAll('.neri-composer-decor').length};
 });
 try {
-  await page.route('https://neri-assets.test/composer-v4/**', route => route.fulfill({
-    path:fileURLToPath(new URL('../assets/neri-chatgpt-ui-assets'+new URL(route.request().url()).pathname,import.meta.url)),
-    contentType:'image/svg+xml',
-  }));
   await page.route('https://neri-assets.test/**', route => {
-    if (new URL(route.request().url()).pathname.startsWith('/composer-v4/')) return route.fallback();
+    const path=new URL(route.request().url()).pathname;
+    if (/^\/(composer-v4|composer-actions)\//.test(path)) {
+      return route.fulfill({path:fileURLToPath(new URL('../assets/neri-chatgpt-ui-assets'+path,import.meta.url)),contentType:'image/svg+xml'});
+    }
     return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>'});
   });
   await page.setContent(`
@@ -46,7 +45,10 @@ try {
       <div data-composer-rail data-composer-rail-placement="above"><div data-composer-utility-rail><button id="context">⌂</button></div></div>
       <div data-composer-surface-variant>
         <button id="add">+</button><textarea aria-label="Draft"></textarea>
-        <div data-composer-trailing-controls style="background:#292d33"><button data-testid="send-button">↑</button></div>
+        <div data-composer-trailing-controls style="background:#292d33">
+          <button data-dictation-button="idle" aria-label="听写"><svg viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="5"/></svg></button>
+          <button id="primary" data-testid="send-button"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M2 8h12" stroke="currentColor"/></svg></button>
+        </div>
       </div>
     </main>`);
   await page.evaluate(script);
@@ -71,13 +73,47 @@ try {
   await surface.evaluate(node=>node.style.minHeight='220px');
   await spacing();
   for(const selector of ['#context','#add','[data-testid="send-button"]']) await page.locator(selector).click({trial:true});
-  assert.match(await page.locator('[data-testid="send-button"]').evaluate(node=>getComputedStyle(node).backgroundImage),/linear-gradient/);
+  const primary=page.locator('#primary');
+  const size=await primary.boundingBox();
+  const states = [
+    {label:'发送',asset:'send_chrono_wing.svg'},
+    {label:'发送附件',type:'submit',asset:'send_chrono_wing.svg'},
+    {label:'引导',asset:'send_chrono_wing.svg'},
+    {label:'停止',asset:'stop_chrono_seal.svg'},
+    {label:'开始新的语音聊天',asset:'voice_chrono_wave.svg'},
+    {label:'启动语音',voice:true,asset:'voice_chrono_wave.svg'},
+  ];
+  for(const {label,type,voice,asset} of states) {
+    await primary.evaluate((node,{label,type,voice})=>{
+      node.removeAttribute('data-testid');
+      node.type=type??'button';
+      node.className='size-token-button-composer bg-composer-primary';
+      node.setAttribute('aria-label',label);
+      node.toggleAttribute('data-composer-voice-start',Boolean(voice));
+      node.querySelector('svg').classList.add('icon-primary-action');
+    },{label,type,voice});
+    const paint=await primary.evaluate(async node=>{
+      const button=getComputedStyle(node), ornament=getComputedStyle(node,'::before');
+      const source=ornament.backgroundImage.match(/^url\("(.*)"\)$/)?.[1];
+      assertSource(source);
+      const image=new Image();image.src=source;await image.decode();
+      return {asset:new URL(source).pathname.split('/').pop(),imageSize:image.naturalWidth,iconSize:[ornament.width,ornament.height],pointer:ornament.pointerEvents,background:button.backgroundColor,backgroundImage:button.backgroundImage,border:button.borderTopWidth,shadow:button.boxShadow,nativeOpacity:getComputedStyle(node.querySelector('svg')).opacity};
+      function assertSource(source) { if(!source) throw Error('No composer action icon'); }
+    });
+    assert.deepEqual(paint,{asset,imageSize:44,iconSize:['38px','38px'],pointer:'none',background:'rgba(0, 0, 0, 0)',backgroundImage:'none',border:'0px',shadow:'none',nativeOpacity:'0'});
+    assert.deepEqual(await primary.boundingBox(),size);
+    await primary.click({trial:true});
+  }
+  await primary.evaluate(node=>node.setAttribute('aria-busy','true'));
+  assert.equal(await primary.evaluate(node=>getComputedStyle(node,'::before').backgroundImage),'none');
+  assert.equal(await primary.locator('svg').evaluate(node=>getComputedStyle(node).opacity),'1');
+  assert.equal(await page.locator('[data-dictation-button] svg').evaluate(node=>getComputedStyle(node).opacity),'1');
   assert.equal(await page.locator('[data-composer-trailing-controls]').evaluate(node=>getComputedStyle(node).backgroundColor),'rgba(0, 0, 0, 0)');
   await page.evaluate(payload=>window.__codexPrism.apply({...payload,enabled:false}),payload);
   assert.deepEqual((await art()).files,[]);
   assert.equal(await page.locator('[data-composer-trailing-controls]').evaluate(node=>getComputedStyle(node).backgroundColor),'rgb(41, 45, 51)');
   assert.deepEqual(errors,[]);
-  console.log('Seven SVGs decoded. Narrow layout, light mode, focus, native controls, and theme cleanup passed.');
+  console.log('Composer ornaments and three action SVGs decoded. Native hit areas, dictation, light mode and cleanup passed.');
 } finally {
   await browser.close();
 }

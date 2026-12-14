@@ -31,7 +31,7 @@ try {
   // A visible wallpaper requires both a clear backing and a translucent main surface.
   await fixture.evaluate(()=>document.querySelector('main').setAttribute('data-app-shell-main-surface','default'));
   await check(await fixture.evaluate(()=>getComputedStyle(document.querySelector('[data-app-shell-surface-backing]')).backgroundColor==='rgba(0, 0, 0, 0)'));
-  await check(await fixture.evaluate(()=>{const bg=getComputedStyle(document.querySelector('main')).backgroundColor;return bg==='rgba(18, 20, 24, 0.53)';}));
+  await check(await fixture.evaluate(()=>{const bg=getComputedStyle(document.querySelector('main')).backgroundColor;return bg==='rgba(21, 18, 38, 0.53)';}));
   await check(await fixture.evaluate(()=>getComputedStyle(document.querySelector('.top-fade')).backgroundImage==='none'));
   await check(await fixture.evaluate(()=>getComputedStyle(document.querySelector('.footer-test'),'::before').backgroundImage==='none'));
   await check(await fixture.evaluate(()=>getComputedStyle(document.querySelector('.footer-test'),'::after').backgroundColor==='rgba(0, 0, 0, 0)'));
@@ -49,13 +49,13 @@ try {
   await check(await fixture.evaluate(async () => {
     const root = getComputedStyle(document.documentElement);
     const image = new Image();
-    image.src = root.backgroundImage.slice(5,-2);
+    image.src = root.backgroundImage.match(/url\("([^"]+)"\)/)[1];
     await image.decode();
     return image.naturalWidth === 1280 && image.naturalHeight === 720 &&
-      root.backgroundSize === 'cover' && root.backgroundAttachment === 'fixed' && root.filter === 'none';
+      root.backgroundImage.startsWith('radial-gradient') && root.backgroundSize.endsWith('cover') && root.backgroundAttachment.endsWith('fixed') && root.filter === 'none';
   }));
   await fixture.setViewportSize({width:900,height:850});
-  await check(await fixture.evaluate(() => getComputedStyle(document.documentElement).backgroundSize === 'cover'));
+  await check(await fixture.evaluate(() => getComputedStyle(document.documentElement).backgroundSize.endsWith('cover')));
   await fixture.evaluate(() => document.documentElement.dataset.theme = 'light');
   await fixture.waitForFunction(() => document.documentElement.dataset.neriAppearance === 'light');
   await check(await fixture.evaluate(() => {

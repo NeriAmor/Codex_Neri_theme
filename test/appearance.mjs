@@ -49,7 +49,7 @@ try{
   check(await page.locator('#codex-prism-floating input[type=file]').count()===0,'theme panel has no wallpaper importer');
   check(report.light.ai.shadow==='none','light text has no dark halo');
   check(report.light.input.blur==='none','v4 composer stays static');
-  check(report.light.send.background==='rgb(201, 74, 97)','send stays crimson');
+  check(report.light.send.background==='rgba(0, 0, 0, 0)','astrolabe send button has a transparent backing');
   check(report.light.stage === 'rgb(243, 237, 247)','static background turns soft purple');
   check(report.light.ai.font===report.dark.ai.font,'app font preserved');
   await page.locator('textarea').fill('浅色模式可以输入');

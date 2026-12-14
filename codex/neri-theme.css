@@ -1,6 +1,6 @@
 /* 音理主题：真实 Codex DOM 的语义标记。仅启用壁纸时生效，恢复按钮仍可撤销。 */
 :root {
-  --neri-chrome: rgba(20, 19, 34, var(--neri-opacity,.72));
+  --neri-chrome: rgba(18, 16, 32, var(--neri-opacity,.72));
   --neri-ai: rgba(27, 25, 46, var(--neri-opacity,.76));
   --neri-user: rgba(56, 39, 53, var(--neri-opacity,.80));
   --neri-input: rgba(22, 21, 38, var(--neri-opacity,.88));
@@ -20,10 +20,13 @@
      等效写法：mix-blend-mode: screen。无需改壁纸路径。 */
 }
 
-/* One preprocessed image fills the dark app canvas behind the glass surfaces. */
+/* Dark violet washes soften the preprocessed image without a runtime filter. */
 html[data-codex-prism] {
-  background: var(--neri-chat-backdrop-art, radial-gradient(ellipse at 15% 95%, #302441, transparent 58%))
-    center / cover no-repeat fixed #161420 !important;
+  background:
+    radial-gradient(ellipse at 100% 0%, #38224148, transparent 48%) center / cover no-repeat fixed,
+    radial-gradient(ellipse at 12% 100%, #31264f38, transparent 44%) center / cover no-repeat fixed,
+    linear-gradient(#161328f5, #161328f5) center / cover no-repeat fixed,
+    var(--neri-chat-backdrop-art, none) center / cover no-repeat fixed #161328 !important;
 }
 html[data-codex-prism][data-neri-appearance="light"] {
   background: radial-gradient(ellipse at 15% 95%, #e9d9f0, transparent 58%), #f3edf7 !important;
@@ -216,10 +219,129 @@ html[data-codex-prism] :is([data-thread-user-message-navigation-content],[data-t
   width: calc(100% - 32px)!important; margin-inline: auto!important;
 }
 
+/* Keep the native scroll list, button hit areas, and current-message state. */
+html[data-codex-prism] nav:has(> [data-thread-user-message-navigation-rail-list])::before {
+  content:"";
+  position:absolute;
+  inset:-50px 0 -52px;
+  pointer-events:none;
+  background:
+    var(--neri-turn-cap-top,none) center top / 44px 48px no-repeat,
+    var(--neri-turn-cap-bottom,none) center bottom / 44px 46px no-repeat,
+    linear-gradient(#fff5fc0f,#f9b4db73 18%,#fff5fca6 50%,#f9b4db73 82%,#fff5fc0f) center 42px / 1.2px calc(100% - 86px) no-repeat,
+    linear-gradient(transparent,#a882d624 12%,#e0447229 50%,#a882d624 88%,transparent) center 42px / 5px calc(100% - 86px) no-repeat;
+}
+html[data-codex-prism] [data-thread-user-message-navigation-rail-list] > div > div:has(> button[data-thread-user-message-navigation-item-id]) {
+  width:46px;
+  overflow-clip-margin:7px;
+}
+html[data-codex-prism] [data-thread-user-message-navigation-rail-list] button[data-thread-user-message-navigation-item-id] {
+  position:relative;
+  margin-inline:auto;
+}
+html[data-codex-prism] [data-thread-user-message-navigation-rail-list] button[data-thread-user-message-navigation-item-id] > span {
+  visibility:hidden!important;
+  transition:none!important;
+  animation:none!important;
+}
+html[data-codex-prism] [data-thread-user-message-navigation-rail-list] button[data-thread-user-message-navigation-item-id]::before {
+  content:var(--neri-turn-decoration,none);
+  position:absolute;
+  inset:-7px -5px;
+  pointer-events:none;
+  background:var(--neri-turn-tick,none) center / var(--neri-turn-tick-size,46px 24px) no-repeat;
+}
+html[data-codex-prism] [data-thread-user-message-navigation-rail-list] button[data-thread-user-message-navigation-item-id]::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  margin:auto;
+  /* Keep the paint box fixed while the highlighted turn changes. */
+  width:28px;
+  height:2.5px;
+  scale:var(--neri-turn-scale,.2143 .72);
+  border-radius:999px;
+  background:var(--neri-turn-bar,linear-gradient(90deg,#8a63c926,var(--neri-turn-color,#deccf59e),#8a63c926));
+  box-shadow:var(--neri-turn-glow,none);
+  opacity:var(--neri-turn-bar-opacity,1);
+  pointer-events:none;
+}
+html[data-codex-prism] [data-thread-user-message-navigation-rail-list] button[data-thread-user-message-navigation-item-id]:where(
+  :has(+ button + button + button + button:is([aria-current="true"],:hover,:focus-visible)),
+  button:is([aria-current="true"],:hover,:focus-visible) + button + button + button + button,
+  div:has(+ div > button:is([aria-current="true"],:hover,:focus-visible):nth-child(4)) > button:last-child,
+  div:has(+ div > button:is([aria-current="true"],:hover,:focus-visible):nth-child(3)) > button:nth-last-child(2),
+  div:has(+ div > button:is([aria-current="true"],:hover,:focus-visible):nth-child(2)) > button:nth-last-child(3),
+  div:has(+ div > button:is([aria-current="true"],:hover,:focus-visible):first-child) > button:nth-last-child(4),
+  div:has(> button:is([aria-current="true"],:hover,:focus-visible):last-child) + div > button:nth-child(4),
+  div:has(> button:is([aria-current="true"],:hover,:focus-visible):nth-last-child(2)) + div > button:nth-child(3),
+  div:has(> button:is([aria-current="true"],:hover,:focus-visible):nth-last-child(3)) + div > button:nth-child(2),
+  div:has(> button:is([aria-current="true"],:hover,:focus-visible):nth-last-child(4)) + div > button:first-child
+) {
+  --neri-turn-scale:.3571 .76;
+  --neri-turn-color:#d2c2e6bf;
+}
+html[data-codex-prism] [data-thread-user-message-navigation-rail-list] button[data-thread-user-message-navigation-item-id]:where(
+  :has(+ button + button + button:is([aria-current="true"],:hover,:focus-visible)),
+  button:is([aria-current="true"],:hover,:focus-visible) + button + button + button,
+  div:has(+ div > button:is([aria-current="true"],:hover,:focus-visible):nth-child(3)) > button:last-child,
+  div:has(+ div > button:is([aria-current="true"],:hover,:focus-visible):nth-child(2)) > button:nth-last-child(2),
+  div:has(+ div > button:is([aria-current="true"],:hover,:focus-visible):first-child) > button:nth-last-child(3),
+  div:has(> button:is([aria-current="true"],:hover,:focus-visible):last-child) + div > button:nth-child(3),
+  div:has(> button:is([aria-current="true"],:hover,:focus-visible):nth-last-child(2)) + div > button:nth-child(2),
+  div:has(> button:is([aria-current="true"],:hover,:focus-visible):nth-last-child(3)) + div > button:first-child
+) {
+  --neri-turn-scale:.5357 .8;
+  --neri-turn-color:#f9b4dbd9;
+}
+html[data-codex-prism] [data-thread-user-message-navigation-rail-list] button[data-thread-user-message-navigation-item-id]:where(
+  :has(+ button + button:is([aria-current="true"],:hover,:focus-visible)),
+  button:is([aria-current="true"],:hover,:focus-visible) + button + button,
+  div:has(+ div > button:is([aria-current="true"],:hover,:focus-visible):nth-child(2)) > button:last-child,
+  div:has(+ div > button:is([aria-current="true"],:hover,:focus-visible):first-child) > button:nth-last-child(2),
+  div:has(> button:is([aria-current="true"],:hover,:focus-visible):last-child) + div > button:nth-child(2),
+  div:has(> button:is([aria-current="true"],:hover,:focus-visible):nth-last-child(2)) + div > button:first-child
+) {
+  --neri-turn-scale:.75 .88;
+  --neri-turn-color:#ffd2e8f2;
+  --neri-turn-glow:0 0 6px #f9b4db59;
+}
+html[data-codex-prism] [data-thread-user-message-navigation-rail-list] button[data-thread-user-message-navigation-item-id]:where(
+  :has(+ button:is([aria-current="true"],:hover,:focus-visible)),
+  button:is([aria-current="true"],:hover,:focus-visible) + button,
+  div:has(+ div > button:is([aria-current="true"],:hover,:focus-visible):first-child) > button:last-child,
+  div:has(> button:is([aria-current="true"],:hover,:focus-visible):last-child) + div > button:first-child
+) {
+  --neri-turn-scale:1;
+  --neri-turn-bar:linear-gradient(90deg,#f9b4db26,#fff 48%,#ff96b4f2 72%,#e044721f);
+  --neri-turn-glow:0 0 9px #ff96b480;
+}
+html[data-codex-prism] [data-thread-user-message-navigation-rail-list] button[data-thread-user-message-navigation-item-id][aria-current="true"] {
+  --neri-turn-scale:.9286 .96;
+  --neri-turn-bar:linear-gradient(90deg,#f9b4db2e,#fff5fc 48%,#ff96b4eb 74%,#e0447226);
+  --neri-turn-glow:0 0 8px #e044726b;
+}
+html[data-codex-prism] [data-thread-user-message-navigation-rail-list] button[data-thread-user-message-navigation-item-id]:is(:hover,:focus-visible) {
+  --neri-turn-decoration:"";
+  --neri-turn-tick:var(--neri-turn-hover);
+  --neri-turn-tick-size:38px 16px;
+  --neri-turn-bar-opacity:0;
+  z-index:1;
+}
+/* Host may mark several successive visible turns as current, even across groups. */
+html[data-codex-prism] [data-thread-user-message-navigation-rail-list] button[data-thread-user-message-navigation-item-id][aria-current="true"]:not(:has(~ button[aria-current="true"])):not(div:has(~ div > button[aria-current="true"]) > button) {
+  --neri-turn-decoration:"";
+  --neri-turn-tick:var(--neri-turn-active);
+  --neri-turn-tick-size:46px 24px;
+  --neri-turn-bar-opacity:0;
+  z-index:2;
+}
+
 /* 侧栏选中态使用现有 aria-current / action-selected，不按标题猜测会话。 */
 html[data-codex-prism] #app-shell-sidebar :is([aria-current="page"],[data-app-action-sidebar-thread-selected="true"]) {
   position: relative; border-radius: 10px!important;
-  background: linear-gradient(90deg,rgba(232,125,166,.22),rgba(123,75,148,.08))!important;
+  --neri-thread-selection-fill: linear-gradient(90deg,rgba(232,125,166,.22),rgba(123,75,148,.08));
+  background: var(--neri-thread-selection-fill)!important;
   color: var(--neri-text)!important;
 }
 html[data-codex-prism] #app-shell-sidebar :is([aria-current="page"],[data-app-action-sidebar-thread-selected="true"])::after {
@@ -245,19 +367,53 @@ html[data-codex-prism] :is([data-testid="send-button"],button[aria-label="发送
   background-color: var(--neri-action)!important; color: #fff9fc!important; border-radius: 10px;
 }
 html[data-codex-prism] :is([data-testid="send-button"],button[aria-label="发送"],button[aria-label="Send"]):hover { background-color: var(--neri-action-hover)!important; }
-/* 输入栏末端共用主操作图标标记，覆盖发送、语音和生成中的停止按钮。 */
-html[data-codex-prism] [data-composer-surface-variant] button:is([data-testid="send-button"],:has(> .icon-primary-action)) {
-  background:linear-gradient(145deg,#ffb2ca,#e04472 55%,#8f1d42) var(--neri-action)!important;
-  color:#fff5fc!important;
-  border:1px solid #fff2fa94!important;
-  border-radius:50%!important;
-  box-shadow:0 0 14px #e044724f;
-}
-html[data-codex-prism] [data-composer-surface-variant] button:is([data-testid="send-button"],:has(> .icon-primary-action)):hover:enabled {
-  background:linear-gradient(145deg,#ffc4d7,#ec5380 55%,#a02b50) var(--neri-action-hover)!important;
-}
-html[data-codex-prism] [data-composer-surface-variant] button:has(> .icon-primary-action) > svg {
-  color:inherit!important;
+/* The native primary slot also renders steer/queued sends under different accessible labels.
+   The 38px artwork extends beyond the native button without enlarging its hit area. */
+html[data-codex-prism] [data-composer-surface-variant] button:not([aria-busy="true"]):is(
+  [data-testid="send-button"],[aria-label="发送"],[aria-label="Send"],[type="submit"].size-token-button-composer.bg-composer-primary,
+  [data-composer-trailing-controls] .size-token-button-composer.bg-composer-primary:has(> svg.icon-primary-action),
+  [data-testid="stop-button"],[aria-label="停止"],[aria-label="停止生成"],[aria-label="Stop"],[aria-label="Stop generating"],
+  [data-composer-voice-start],[aria-label="开始语音聊天"],[aria-label="开始新的语音聊天"],[aria-label="Start voice chat"],[aria-label="Start new voice chat"]
+) {
+  --neri-chrono-icon:var(--neri-chrono-send);
+
+  &:is([data-testid="stop-button"],[aria-label="停止"],[aria-label="停止生成"],[aria-label="Stop"],[aria-label="Stop generating"]) {
+    --neri-chrono-icon:var(--neri-chrono-stop);
+  }
+
+  &:is([data-composer-voice-start],[aria-label="开始语音聊天"],[aria-label="开始新的语音聊天"],[aria-label="Start voice chat"],[aria-label="Start new voice chat"]) {
+    --neri-chrono-icon:var(--neri-chrono-voice);
+  }
+
+  position:relative;
+  overflow:visible;
+  background:transparent!important;
+  border:none!important;
+  box-shadow:none!important;
+
+  &::before {
+    content:"";
+    position:absolute;
+    inset:50% auto auto 50%;
+    translate:-50% -50%;
+    width:38px;
+    height:38px;
+    background:var(--neri-chrono-icon,none) center / contain no-repeat;
+    pointer-events:none;
+    transition:scale .22s cubic-bezier(.22,1,.36,1);
+  }
+  & > svg {
+    opacity:0!important;
+    pointer-events:none;
+  }
+  &:focus-visible {
+    outline:1px solid var(--neri-accent);
+    outline-offset:4px;
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    &:hover:enabled:not([aria-disabled="true"])::before { scale:1.12; }
+    &:active:enabled:not([aria-disabled="true"])::before { scale:.94; }
+  }
 }
 /* 右上工具栏原位覆盖，原生SVG仍在；不改按钮大小、提示或点击行为。 */
 html[data-codex-prism] [data-app-shell-titlebar] [data-neri-top-icon] { position:relative; }
@@ -277,9 +433,9 @@ html[data-codex-prism] [data-app-shell-titlebar] [data-neri-top-icon]:is(:hover,
 /* 主导航静态 SVG 采用本地资源背景，保留原生节点、读屏标签与按钮事件。
    第四枚星旋对应当前宿主的“插件”入口（builtin:customize）。 */
 html[data-codex-prism] button[data-sidebar-destination="builtin:home"] { --neri-nav-icon:var(--neri-rail-home); }
-html[data-codex-prism] button[data-sidebar-destination="builtin:space"] { --neri-nav-icon:var(--neri-rail-cards); }
+html[data-codex-prism] button[data-sidebar-destination="builtin:space"] { --neri-nav-icon:var(--neri-sidebar-data-space); }
 html[data-codex-prism] button[data-sidebar-destination="builtin:automations"] { --neri-nav-icon:var(--neri-rail-tasks); }
-html[data-codex-prism] button[data-sidebar-destination="builtin:customize"] { --neri-nav-icon:var(--neri-rail-explore); }
+html[data-codex-prism] button[data-sidebar-destination="builtin:customize"] { --neri-nav-icon:var(--neri-sidebar-plugins); }
 html[data-codex-prism] button:is([data-sidebar-destination="builtin:home"],[data-sidebar-destination="builtin:space"],[data-sidebar-destination="builtin:automations"],[data-sidebar-destination="builtin:customize"]) > span {
   position:relative;
 }
@@ -292,25 +448,39 @@ html[data-codex-prism] button:is([data-sidebar-destination="builtin:home"],[data
 html[data-codex-prism] button[data-sidebar-destination]:is(:hover,:focus-visible,[aria-current="page"],[data-selected]) > span::before {
   opacity:1; filter:brightness(1.08);
 }
-/* Dot 的原生入口和资料按钮仍然负责交互。 */
+html[data-codex-prism] #app-shell-sidebar button[data-sidebar-destination="builtin:skills"] { --neri-nav-icon:var(--neri-sidebar-plugins); }
+html[data-codex-prism] #app-shell-sidebar [data-sidebar-nav-list] > button[aria-haspopup="menu"]:not([data-sidebar-destination]) { --neri-nav-icon:var(--neri-sidebar-more); }
+html[data-codex-prism] #app-shell-sidebar :is(
+  button[data-sidebar-destination="builtin:space"],
+  button[data-sidebar-destination="builtin:skills"],
+  [data-sidebar-nav-list] > button[aria-haspopup="menu"]:not([data-sidebar-destination])
+) > div > .icon-leading-slot {
+  position:relative;
+  & > * { visibility:hidden; }
+  &::after {
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:var(--neri-nav-icon) center / 20px 20px no-repeat;
+  }
+}
+/* Dot 头像用资料触发器定位，兼容宿主把 Dot 移出聊天布局的版本。 */
 html[data-codex-prism] :is(
   #app-shell-sidebar button[data-sidebar-destination^="builtin:orbit:"] > div > .icon-leading-slot,
-  [data-app-shell-main-content-layout] [data-orbit-profile-trigger] + div > div > [role="presentation"]
+  [data-orbit-profile-trigger] + div > div > [role="presentation"]
 ) {
   position:relative;
 }
 html[data-codex-prism] :is(
   #app-shell-sidebar button[data-sidebar-destination^="builtin:orbit:"] > div > .icon-leading-slot,
-  [data-app-shell-main-content-layout] [data-orbit-profile-trigger] + div > div > [role="presentation"]
+  [data-orbit-profile-trigger] + div > div > [role="presentation"]
 ) > * { opacity:0; }
 html[data-codex-prism] :is(
   #app-shell-sidebar button[data-sidebar-destination^="builtin:orbit:"] > div > .icon-leading-slot,
-  [data-app-shell-main-content-layout] [data-orbit-profile-trigger] + div > div > [role="presentation"]
+  [data-orbit-profile-trigger] + div > div > [role="presentation"]
 )::after {
   content:""; position:absolute; inset:0; pointer-events:none;
   background:var(--neri-dot-art,var(--neri-dot-orbit)) center / var(--neri-dot-size,18px) no-repeat;
 }
-html[data-codex-prism] [data-app-shell-main-content-layout] [data-orbit-profile-trigger] + div > div > [role="presentation"] {
+html[data-codex-prism] [data-orbit-profile-trigger] + div > div > [role="presentation"] {
   --neri-dot-art:var(--neri-dot-icon);
   --neri-dot-size:44px;
 }
@@ -432,6 +602,8 @@ html[data-codex-prism] :is(pre > header,div:has(> pre) > header) { background: v
 html[data-codex-prism] :is(pre button,button[aria-label*="复制"],button[aria-label*="Copy"]):hover { color: var(--neri-accent)!important; box-shadow: 0 0 10px #c94a6133; }
 html[data-codex-prism] :is([role="dialog"],[role="menu"]) { background: rgba(24,22,41,.96)!important; color: var(--neri-text)!important; border-color: var(--neri-edge)!important; }
 html[data-codex-prism] * { scrollbar-width: thin; scrollbar-color: rgba(237,230,240,.22) transparent; }
+/* Keep the turn navigator scrollable while honoring the host's hidden scrollbar. */
+html[data-codex-prism] [data-thread-user-message-navigation-rail-list] { scrollbar-width: none; }
 html[data-codex-prism] ::-webkit-scrollbar { width: 6px; height: 6px; }
 html[data-codex-prism] ::-webkit-scrollbar-track { background: transparent; }
 html[data-codex-prism] ::-webkit-scrollbar-thumb { background: rgba(237,230,240,.22); border-radius: 6px; }
@@ -485,7 +657,7 @@ html[data-codex-prism][data-neri-appearance="light"] #app-shell-sidebar [data-ne
 }
 html[data-codex-prism][data-neri-appearance="light"] #app-shell-sidebar [data-neri-new-chat]:hover { background:rgba(234,216,242,.94)!important; }
 html[data-codex-prism][data-neri-appearance="light"] #app-shell-sidebar :is([aria-current="page"],[data-app-action-sidebar-thread-selected="true"]) {
-  background:linear-gradient(90deg,rgba(163,49,104,.15),rgba(123,75,148,.05))!important;
+  --neri-thread-selection-fill: linear-gradient(90deg,rgba(163,49,104,.15),rgba(123,75,148,.05));
 }
 html[data-codex-prism][data-neri-appearance="light"] #app-shell-sidebar :is([data-app-action-sidebar-thread-selected="true"],[data-sidebar-cycle-item][aria-current="page"]) [aria-current="page"] { background:transparent!important; }
 html[data-codex-prism][data-neri-appearance="light"] :is(button[aria-label="滚动到底部"],button[aria-label="Scroll to bottom"],[data-testid="scroll-to-bottom-button"]) {
@@ -504,6 +676,20 @@ html[data-codex-prism][data-neri-appearance="light"] #app-shell-sidebar [data-ap
 html[data-codex-prism][data-neri-appearance="light"] #codex-prism-button { color:var(--neri-text); border-color:var(--neri-edge); }
 
 /* Static v4 composer. The native rails and editor retain their own layout and events. */
+html[data-codex-prism] [role="group"]:is([aria-label="撰写器模式"],[aria-label="Composer mode"]) > span[aria-hidden="true"]:first-child {
+  background:var(--neri-mode-track,#29213b)!important;
+  box-shadow:inset 0 0 0 1px var(--neri-mode-edge,#e9b7df30);
+}
+html[data-codex-prism] [role="group"]:is([aria-label="撰写器模式"],[aria-label="Composer mode"]) > span[aria-hidden="true"]:nth-child(2) {
+  background:linear-gradient(145deg,var(--neri-mode-active-start,#55304e),var(--neri-mode-active-end,#322743))!important;
+  border-color:var(--neri-mode-edge,#e9b7df66)!important;
+}
+html[data-codex-prism] [role="group"]:is([aria-label="撰写器模式"],[aria-label="Composer mode"]) > button[aria-pressed] {
+  color:var(--neri-muted)!important;
+}
+html[data-codex-prism] [role="group"]:is([aria-label="撰写器模式"],[aria-label="Composer mode"]) > button[aria-pressed]:is([aria-pressed="true"],:hover,:focus-visible) {
+  color:var(--neri-text)!important;
+}
 html[data-codex-prism] [data-codex-composer-root] > [data-composer-rail][data-composer-rail-placement="above"]:has(> [data-composer-utility-rail]) {
   margin-inline:22px;
   border:1px solid var(--neri-composer-edge,#f9b4db57);
@@ -517,12 +703,17 @@ html[data-codex-prism] [data-composer-rail][data-composer-rail-placement="above"
   background:transparent!important;
   backdrop-filter:none!important;
 }
-html[data-codex-prism] [data-composer-utility-rail][data-composer-rail-placement="above"] button:is([aria-haspopup],[data-composer-navigation-target="workspace-project"]) {
+html[data-codex-prism] [data-responsive-home-utility-bar] [data-composer-utility-rail] {
+  background:radial-gradient(120% 180% at 15% 0%, #f9b4db24, transparent 55%), var(--neri-input)!important;
+  box-shadow:inset 0 0 0 1px var(--neri-composer-edge,#f9b4db57);
+  backdrop-filter:none!important;
+}
+html[data-codex-prism] [data-composer-utility-rail]:is([data-composer-rail-placement="above"],[data-composer-rail-placement="responsive"]) button:is([aria-haspopup],[data-composer-navigation-target="workspace-project"]) {
   border-radius:999px;
   background-color:var(--neri-composer-pill,#fff2fa0d);
   box-shadow:inset 0 0 0 1px var(--neri-composer-edge,#d2c2e624);
 }
-html[data-codex-prism] [data-composer-utility-rail][data-composer-rail-placement="above"] button:is([aria-haspopup],[data-composer-navigation-target="workspace-project"]):is(:hover,:focus-visible) {
+html[data-codex-prism] [data-composer-utility-rail]:is([data-composer-rail-placement="above"],[data-composer-rail-placement="responsive"]) button:is([aria-haspopup],[data-composer-navigation-target="workspace-project"]):is(:hover,:focus-visible) {
   background-color:var(--neri-composer-pill-hover,#f9b4db26);
 }
 html[data-codex-prism] [data-composer-surface-variant][data-composer-surface-variant] {
@@ -540,7 +731,7 @@ html[data-codex-prism] [data-composer-surface-variant][data-composer-surface-var
   backdrop-filter:none!important;
   box-shadow:inset 0 1px 0 #fff5fc3d, inset 0 -1px 0 #a882d62e, 0 12px 32px #0a061a66!important;
 }
-html[data-codex-prism] [data-composer-surface-variant] > [data-composer-body] {
+html[data-codex-prism] [data-composer-surface-variant] [data-composer-body] {
   background:transparent!important;
   backdrop-filter:none!important;
 }
@@ -570,6 +761,10 @@ html[data-codex-prism][data-neri-appearance="light"] {
   --neri-composer-focus:#a3316873;
   --neri-composer-pill:#8550920d;
   --neri-composer-pill-hover:#a331681f;
+  --neri-mode-track:#e9ddef;
+  --neri-mode-edge:#89568e55;
+  --neri-mode-active-start:#fff0fa;
+  --neri-mode-active-end:#dec6ea;
 }
 html[data-codex-prism][data-neri-appearance="light"] [data-composer-surface-variant]::before {
   opacity:.78;
@@ -603,19 +798,317 @@ html[data-codex-prism] button:is([aria-label="打开个人资料菜单"],[aria-l
 }
 
 /* Replace the leading glyph only; the label, shortcut and submenu arrow are native. */
-html[data-codex-prism] [data-leading-icon-slot="menu"]:has(> .neri-chat-menu-icon) {
-  width: 18px;
-  height: 18px;
+html[data-codex-prism] [data-neri-menu-icon-slot] {
+  --neri-menu-icon-size: 18px;
+  width: var(--neri-menu-icon-size);
+  height: var(--neri-menu-icon-size);
 }
-html[data-codex-prism] [data-leading-icon-slot="menu"] > .neri-chat-menu-icon {
+html[data-codex-prism] [data-neri-menu-icon-slot="sidebar-more"] {
+  --neri-menu-icon-size: 20px;
+}
+html[data-codex-prism] [data-neri-menu-icon-slot] > .neri-chat-menu-icon {
   display: block;
-  width: 18px;
-  height: 18px;
+  width: var(--neri-menu-icon-size);
+  height: var(--neri-menu-icon-size);
   object-fit: contain;
   pointer-events: none;
 }
-html[data-codex-prism] [data-leading-icon-slot="menu"]:has(> .neri-chat-menu-icon) > :not(.neri-chat-menu-icon) {
+html[data-codex-prism] [data-neri-menu-icon-slot] > :not(.neri-chat-menu-icon) {
   display: none;
+}
+
+@keyframes neri-sky {
+  from { opacity: .42; transform: translateY(-1px); }
+  to { opacity: 1; transform: translateY(1px); }
+}
+@keyframes neri-zenith {
+  from { transform: translateX(-24%); }
+  to { transform: translateX(24%); }
+}
+@keyframes neri-orbit { to { transform: rotate(1turn); } }
+@keyframes neri-pulse {
+  0% { opacity: .68; transform: scale(.82); }
+  75%, 100% { opacity: 0; transform: scale(1.27); }
+}
+@keyframes neri-ignite {
+  25% { scale: 1.6; box-shadow: 0 0 8px 2px #fff2fc; }
+}
+
+/* Native advanced view keeps its own measured width, scroll area and focus. */
+html[data-codex-prism] [role="menu"][data-radix-menu-content]:has([data-model-picker-view="advanced"] [data-model-picker-list]) {
+  position: relative;
+  --squircle-k: 1 !important;
+  backdrop-filter: none !important;
+  padding: 8px !important;
+  border-radius: 18px !important;
+  background:
+    radial-gradient(125% 95% at 88% 0%, rgba(232, 125, 166, 0.14) 0%, transparent 56%),
+    radial-gradient(110% 95% at 10% 100%, rgba(146, 108, 224, 0.14) 0%, transparent 60%),
+    linear-gradient(172deg, #1E1633 0%, #161027 56%, #120D21 100%) !important;
+  border: 1px solid rgba(244, 186, 228, 0.34) !important;
+  box-shadow:
+    0 18px 44px rgba(6, 3, 16, 0.72),
+    inset 0 1px 0 rgba(255, 242, 252, 0.18),
+    inset 0 -1px 0 rgba(176, 134, 224, 0.12) !important;
+  color: #EAE0F5;
+  user-select: none;
+  &::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 22%;
+    right: 22%;
+    height: 1.5px;
+    border-radius: 999px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(248, 196, 234, 0.55) 28%,
+      #FFF8FD 50%,
+      rgba(248, 196, 234, 0.55) 72%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+  & [data-model-picker-list] {
+    scrollbar-color: #e87da647 transparent;
+    scrollbar-width: thin;
+    & > [data-menu-section-label]:first-child {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px 9px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: #B9A6D0;
+      position: relative;
+      &::before {
+        content: "";
+        width: 11px;
+        height: 11px;
+        flex-shrink: 0;
+        background: var(--neri-model-header) center / contain no-repeat;
+        pointer-events: none;
+      }
+      &::after {
+        content: "";
+        position: absolute;
+        left: 8px;
+        right: 8px;
+        bottom: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          rgba(244, 186, 228, 0.28) 50%,
+          transparent 100%
+        );
+        pointer-events: none;
+      }
+    }
+    & [role="menuitemradio"] {
+      border-radius: 10px !important;
+      border: 1px solid transparent;
+      padding: 8px 11px;
+      color: #e2d8ee;
+      font-size: 13.5px;
+      line-height: 1.3;
+      &:not([aria-disabled="true"], [aria-checked="true"], [data-state="checked"]):is(:hover, :focus-visible, [data-highlighted]) {
+        background: rgba(232, 125, 166, 0.12) !important;
+        border-color: rgba(244, 186, 228, 0.22) !important;
+        color: #FFF6FC;
+      }
+      &:is([aria-checked="true"], [data-state="checked"]) {
+        background: linear-gradient(
+          90deg,
+          rgba(232, 125, 166, 0.22) 0%,
+          rgba(154, 108, 224, 0.14) 100%
+        ) !important;
+        border-color: rgba(246, 182, 226, 0.40) !important;
+        color: #FFF9FD !important;
+        font-weight: 600 !important;
+        box-shadow: inset 0 1px 0 rgba(255, 242, 252, 0.16);
+        & > [data-menu-row-content] > svg:last-child:not([aria-hidden="true"]) {
+          width: 16px;
+          height: 16px;
+          flex-shrink: 0;
+          background: var(--neri-model-check) center / contain no-repeat;
+          opacity: 1;
+          pointer-events: none;
+          & > * { visibility: hidden; }
+        }
+      }
+    }
+  }
+}
+
+/* Reasoning popover: keep the host panel geometry and slider hit areas. */
+html[data-codex-prism] [role="menu"][data-radix-menu-content]:has([data-model-picker-view="simple"] [data-model-picker-power-slider]) {
+  position: relative;
+  color: #f4ecfa;
+  background:
+    radial-gradient(125% 110% at 86% 0%, #e87da624 0%, transparent 56%),
+    radial-gradient(110% 100% at 12% 100%, #926ce024 0%, transparent 60%),
+    linear-gradient(168deg, #1e1633, #161027 56%, #120d21) !important;
+  border-radius: 20px;
+  backdrop-filter: none !important;
+  box-shadow: 0 18px 42px #060310ad, inset 0 0 0 1px #f4bae457, inset 0 2px 0 #fff2fc2e !important;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    inset-inline: 24%;
+    height: 1.5px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, #f8c4ea8c 28%, #fff8fd 50%, #f8c4ea8c 72%, transparent);
+    pointer-events: none;
+  }
+
+  & [data-model-picker-view="simple"] [data-effort-header] {
+    & [data-power-disabled="false"] {
+      background: linear-gradient(180deg, #fff, #ffe4f4 62%, #dfc0f0);
+      background-clip: text;
+      color: transparent;
+    }
+
+    & [data-model-picker-view-toggle] {
+      & [data-model-selection-label] { color: #bfb0d4; }
+      & [data-model-selection-label] ~ svg { color: #e89ec8; transition: transform .15s ease; }
+      &:is(:hover, :focus-visible) {
+        background-color: #e87da61f;
+        & [data-model-selection-label] { color: #fff2fa; }
+        & [data-model-selection-label] ~ svg { transform: translateX(2px); }
+      }
+    }
+
+    & [data-fast-mode-enabled] { --neri-effort-button-icon: var(--neri-effort-fast-bolt); }
+    & [aria-label="重置为默认"],
+    & [aria-label="Reset to default" i] { --neri-effort-button-icon: var(--neri-effort-reset-orbit); }
+    & :is([data-fast-mode-enabled], [aria-label="重置为默认"], [aria-label="Reset to default" i]) svg {
+      width: 18px;
+      height: 18px;
+      background: var(--neri-effort-button-icon) center / contain no-repeat;
+      pointer-events: none;
+      & > * { visibility: hidden; }
+    }
+  }
+
+  /* Leave the centre and both native actions clear. */
+  &::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    inset: 8px 36px auto;
+    height: 24px;
+    --spark: #fff5fe 0 .8px, #ffa7e190 1px, transparent 3px;
+    background:
+      radial-gradient(circle at 3% 50%, var(--spark)),
+      radial-gradient(circle at 15% 30%, var(--spark)),
+      radial-gradient(circle at 24% 56%, var(--spark)),
+      radial-gradient(circle at 31% 48%, white .5px, transparent 1px),
+      radial-gradient(circle at 69% 48%, white .5px, transparent 1px),
+      radial-gradient(circle at 76% 56%, var(--spark)),
+      radial-gradient(circle at 85% 30%, var(--spark)),
+      radial-gradient(circle at 97% 50%, var(--spark)),
+      linear-gradient(90deg, transparent, #f6c0ff66 17%, transparent 34% 66%, #f6c0ff66 83%, transparent) center / 100% 1px no-repeat;
+  }
+
+  & .codex-effort-slider .ces-track {
+    background: linear-gradient(180deg, #100b1e, #171029);
+    box-shadow: inset 0 0 0 1px #e6b8e838, inset 0 2px 6px #06030fb8;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset-inline: 14px;
+      top: 50%;
+      height: 1px;
+      background: repeating-linear-gradient(90deg, #dec6f633 0 4px, transparent 4px 9px);
+      pointer-events: none;
+    }
+    & .ces-fill {
+      inset-block: 2px;
+      border-radius: 999px;
+      background: var(--neri-effort-stardust) left center / auto 100% no-repeat,
+        linear-gradient(90deg, #4e2f96, #8e43a6 46%, #df68ae 82%, #ffc4e6) !important;
+      box-shadow: inset 0 1px 0 #fff4fc59;
+      will-change: auto;
+    }
+    & :is(.ces-claude-canvas, .ces-knob-notch) { display: none; }
+    & .ces-tick {
+      width: 5px;
+      height: 5px;
+      margin: -2.5px 0 0 -2.5px;
+      border-radius: 1px;
+      transform: rotate(45deg);
+      background: #d6c0f06b;
+    }
+    & .ces-tick.is-on { background: #fff4fcd9; }
+    & .ces-knob {
+      width: 32px;
+      height: 32px;
+      margin: -16px 0 0 -16px;
+      border-radius: 50%;
+      background: var(--neri-effort-star-core) center / contain no-repeat;
+      box-shadow: none;
+      transition: scale .15s ease;
+    }
+    /* Keep the engine's particle timing, direction, energy and clipping. */
+    & :is(.ces-energy, .ces-stars) { inset-block: 2px; }
+    & .ces-energy {
+      background: linear-gradient(90deg, #412182cf, #7e38acbf 46%, #ce579ea8 85%, #ffbad899);
+    }
+    & .ces-energy__sweep {
+      background: linear-gradient(100deg, transparent 18%, #e7ccff40 42%, #fff2fc66 50%, #ffcae733 60%, transparent 82%);
+    }
+    & .ces-star__dot { background: #fff4fd; box-shadow: 0 0 4px #ffc1ed; }
+    & .ces-star:nth-child(5n) .ces-star__dot {
+      background: #fff;
+      box-shadow: 0 0 6px #e2ccff;
+      &::before, &::after {
+        content: "";
+        position: absolute;
+        inset: -2px 1px;
+        background: inherit;
+        border-radius: 100%;
+      }
+      &::after { transform: rotate(90deg); }
+    }
+    & .ces-knob {
+      box-shadow: 0 0 calc(8px + 7px * var(--ces-energy, 0)) #ff9dda88;
+      &::before, &::after {
+        content: "";
+        position: absolute;
+        inset: -3px;
+        border-radius: 50%;
+        pointer-events: none;
+      }
+      &::before {
+        background: radial-gradient(circle at 50% 5%, white 1px, #ffb7e9 1.5px, transparent 3px),
+                    radial-gradient(circle at 50% 95%, #e2d5ff 1px, transparent 2px);
+        border: 1px solid #e7bcff40;
+      }
+      &::after { border: 1px solid #ffc2e7; opacity: 0; }
+    }
+    &:hover .ces-knob { scale: 1.06; }
+    &:active .ces-knob { scale: .94; }
+    & .ces-tick.is-on { box-shadow: 0 0 5px #ffe0f7; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    &::after { animation: neri-sky 2.6s ease-in-out infinite alternate; }
+    &::before { animation: neri-zenith 6s ease-in-out infinite alternate; }
+    & .ces-track:not(.is-locked) {
+      & .ces-knob::before { animation: neri-orbit 5s linear infinite; }
+      & .ces-knob::after { animation: neri-pulse 2.4s ease-out infinite; }
+      & .ces-tick.is-on { animation: neri-ignite .42s ease-out; }
+      &:active .ces-knob::after { animation: none; }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-codex-prism] [role="menu"] :is([data-model-picker-view-toggle] svg, .codex-effort-slider .ces-knob) { transition: none; }
 }
 
 /* Play once on a state change. The static highlights remain visible after the animation. */
@@ -658,6 +1151,36 @@ html[data-codex-prism] #app-shell-sidebar :is([data-app-action-sidebar-thread-se
   box-shadow: 0 0 8px #f58ec899;
   pointer-events: none;
   animation: neriRibbonBreath 3.2s ease-in-out;
+}
+
+@property --neri-thread-ring-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes neriThreadRing {
+  to { --neri-thread-ring-angle: 360deg; }
+}
+@supports (background-clip: border-area) {
+  /* Paint the ring only in the border so it cannot tint the translucent capsule. */
+  html[data-codex-prism] #app-shell-sidebar :is([data-app-action-sidebar-thread-selected="true"], [data-sidebar-cycle-item][aria-current="page"]:has([data-thread-title])) {
+    border: 1px solid transparent !important;
+    background-image: var(--neri-thread-selection-fill),
+      conic-gradient(from var(--neri-thread-ring-angle), var(--woodfish-thread-ring-stops, #f18ac4, #ffc0d3, #ff9299, #ffabb6, #f18ac4)) !important;
+    background-clip: padding-box, border-area !important;
+    animation: neriThreadRing var(--woodfish-thread-ring-turn-seconds, 3.2s) linear infinite;
+  }
+  html[data-codex-prism][data-woodfish-paused] #app-shell-sidebar :is([data-app-action-sidebar-thread-selected="true"], [data-sidebar-cycle-item][aria-current="page"]:has([data-thread-title])) {
+    animation-play-state: paused;
+  }
+  html[data-codex-prism][data-reduced-motion="true"] #app-shell-sidebar :is([data-app-action-sidebar-thread-selected="true"], [data-sidebar-cycle-item][aria-current="page"]:has([data-thread-title])) {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-codex-prism] #app-shell-sidebar :is([data-app-action-sidebar-thread-selected="true"], [data-sidebar-cycle-item][aria-current="page"]:has([data-thread-title])) {
+      animation: none;
+    }
+  }
 }
 
 html[data-codex-prism] :is([role="menu"][data-radix-menu-content] [role="menuitem"]:not([aria-disabled="true"], [data-disabled]), [data-app-shell-titlebar] button[data-neri-top-icon]:not(:disabled)):is(:hover, :focus-visible, [data-highlighted]) {

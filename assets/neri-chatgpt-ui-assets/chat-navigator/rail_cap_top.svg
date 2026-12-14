@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 24" width="28" height="24" fill="none">
+  <defs>
+    <linearGradient id="rcTopMoon" x1="6" y1="3" x2="22" y2="21" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="52%" stop-color="#F9B4DB"/>
+      <stop offset="100%" stop-color="#A882D6"/>
+    </linearGradient>
+    <linearGradient id="rcTopStem" x1="14" y1="15" x2="14" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F9B4DB" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#A882D6" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+  <!-- Delicate stem connecting to vertical track -->
+  <line x1="14" y1="15.5" x2="14" y2="23.5" stroke="url(#rcTopStem)" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- Starry crescent finial -->
+  <path d="M 15.6 4.2 A 5.4 5.4 0 1 0 19.6 13.0 A 4.2 4.2 0 1 1 15.6 4.2 Z" fill="url(#rcTopMoon)"/>
+  <!-- Tiny rose starlight beside moon -->
+  <path d="M 18.8 5.2 L 19.4 7.0 L 21.2 7.6 L 19.4 8.2 L 18.8 10.0 L 18.2 8.2 L 16.4 7.6 L 18.2 7.0 Z" fill="#FF96B4"/>
+  <circle cx="14" cy="15.5" r="1.4" fill="#FFF5FC"/>
+</svg>

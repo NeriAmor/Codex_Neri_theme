@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none">
+  <defs>
+    <radialGradient id="swAura" cx="22" cy="22" r="19" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E04472" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#6B255E" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#141022" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="swRing" x1="4" y1="4" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="48%" stop-color="#F9B4DB"/>
+      <stop offset="100%" stop-color="#8A63C9"/>
+    </linearGradient>
+    <linearGradient id="swWingTop" x1="12" y1="12" x2="32" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#FFE6F4"/>
+      <stop offset="100%" stop-color="#FFB2CA"/>
+    </linearGradient>
+    <linearGradient id="swWingBot" x1="16" y1="20" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFB2CA"/>
+      <stop offset="50%" stop-color="#E04472"/>
+      <stop offset="100%" stop-color="#8F1D42"/>
+    </linearGradient>
+  </defs>
+  <circle cx="22" cy="22" r="19" fill="url(#swAura)"/>
+  <!-- Outer broken celestial astrolabe arcs -->
+  <path d="M 10.5 7.2 A 18.2 18.2 0 0 1 36.8 11.5" stroke="url(#swRing)" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M 33.5 36.8 A 18.2 18.2 0 0 1 7.2 32.5" stroke="url(#swRing)" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- Fine dashed precision scale ring -->
+  <circle cx="22" cy="22" r="14.5" stroke="#D2C2E6" stroke-opacity="0.42" stroke-width="0.9" stroke-dasharray="2.5 3"/>
+  <!-- Tilted starlight orbit ring -->
+  <ellipse cx="22" cy="22" rx="18.2" ry="6.4" transform="rotate(-32 22 22)" stroke="url(#swRing)" stroke-opacity="0.78" stroke-width="1.1"/>
+  <!-- Trailing stardust motion lines -->
+  <path d="M 10.4 31.2 L 15.6 26.8" stroke="#F9B4DB" stroke-opacity="0.78" stroke-width="1.15" stroke-linecap="round"/>
+  <path d="M 14.0 33.2 L 17.8 29.8" stroke="#FFF5FC" stroke-opacity="0.6" stroke-width="0.95" stroke-linecap="round"/>
+  <!-- Starlight origami paper glider / shooting-star wing soaring top-right -->
+  <path d="M 31.6 12.6 L 11.8 20.0 L 19.6 23.0 Z" fill="url(#swWingTop)" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="0.7" stroke-linejoin="round"/>
+  <path d="M 31.6 12.6 L 19.6 23.0 L 23.2 31.4 Z" fill="url(#swWingBot)" stroke="#FFF2FA" stroke-opacity="0.7" stroke-width="0.7" stroke-linejoin="round"/>
+  <!-- Inner fold crease highlight -->
+  <path d="M 19.6 23.0 L 18.4 27.6 L 21.8 25.0 Z" fill="#6B183C" fill-opacity="0.85"/>
+  <!-- Leading starlight spark at nose tip -->
+  <path d="M 33.6 9.4 L 34.3 11.4 L 36.3 12.1 L 34.3 12.8 L 33.6 14.8 L 32.9 12.8 L 30.9 12.1 L 32.9 11.4 Z" fill="#FFF5FC"/>
+  <circle cx="7.8" cy="30.8" r="1.2" fill="#FF96B4"/>
+</svg>

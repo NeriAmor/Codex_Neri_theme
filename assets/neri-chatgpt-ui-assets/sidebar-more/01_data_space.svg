@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="ds_back_bg" x1="5" y1="4" x2="21" y2="23" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4A346E"/>
+      <stop offset="100%" stop-color="#211638"/>
+    </linearGradient>
+    <linearGradient id="ds_back_stroke" x1="5" y1="4" x2="21" y2="23" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D8C8F0"/>
+      <stop offset="100%" stop-color="#8A6BB8"/>
+    </linearGradient>
+    <linearGradient id="ds_front_bg" x1="11" y1="8" x2="27" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5B3D84"/>
+      <stop offset="55%" stop-color="#352354"/>
+      <stop offset="100%" stop-color="#201536"/>
+    </linearGradient>
+    <linearGradient id="ds_front_stroke" x1="11" y1="8" x2="27" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#F6B8DF"/>
+      <stop offset="100%" stop-color="#A882D6"/>
+    </linearGradient>
+    <linearGradient id="ds_accent" x1="14" y1="14" x2="24" y2="23" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF0FA"/>
+      <stop offset="100%" stop-color="#E87DA6"/>
+    </linearGradient>
+  </defs>
+  <!-- Back sheet -->
+  <rect x="5" y="4.5" width="15.5" height="19.5" rx="3.8" fill="url(#ds_back_bg)" stroke="url(#ds_back_stroke)" stroke-width="1.5"/>
+  <!-- Front sheet -->
+  <rect x="11" y="8" width="16" height="20" rx="4" fill="url(#ds_front_bg)" stroke="url(#ds_front_stroke)" stroke-width="1.6"/>
+  <!-- Inner subtle top sheen -->
+  <path d="M14.5 9.8H23.5" stroke="#FFF4FC" stroke-opacity="0.45" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- Content lines -->
+  <path d="M15 15.5H23" stroke="url(#ds_accent)" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M15 19.5H20.5" stroke="#D9C8F0" stroke-opacity="0.88" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Neri 4-point star emblem -->
+  <path d="M22.2 21.2L22.9 22.9L24.6 23.6L22.9 24.3L22.2 26L21.5 24.3L19.8 23.6L21.5 22.9Z" fill="#FFF2FA"/>
+  <circle cx="8.6" cy="8.4" r="1.1" fill="#F8C2E6" fill-opacity="0.8"/>
+</svg>

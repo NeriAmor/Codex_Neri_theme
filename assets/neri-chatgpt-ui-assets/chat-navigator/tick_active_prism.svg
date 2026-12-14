@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 24" width="46" height="24" fill="none">
+  <defs>
+    <linearGradient id="apWing" x1="2" y1="12" x2="44" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A882D6" stop-opacity="0"/>
+      <stop offset="26%" stop-color="#F9B4DB" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#FFFFFF"/>
+      <stop offset="76%" stop-color="#FF96B4"/>
+      <stop offset="100%" stop-color="#E04472" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="apCore" x1="22" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="42%" stop-color="#FFB2CA"/>
+      <stop offset="100%" stop-color="#E04472"/>
+    </linearGradient>
+    <radialGradient id="apGlow" cx="22" cy="12" r="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF8AB2" stop-opacity="0.48"/>
+      <stop offset="65%" stop-color="#C44E92" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#141022" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Radiant crimson-pink core aura -->
+  <circle cx="22" cy="12" r="12" fill="url(#apGlow)"/>
+  <!-- Tilted micro orbital ring -->
+  <ellipse cx="22" cy="12" rx="13.5" ry="4.5" transform="rotate(-18 22 12)" stroke="#FFF2FA" stroke-opacity="0.72" stroke-width="1.05"/>
+  <!-- Razor-sharp dual starlight wings pointing right toward active message -->
+  <path d="M 2 12 L 22 8.8 L 44 12 L 22 15.2 Z" fill="url(#apWing)"/>
+  <!-- Secondary chevron energy fins -->
+  <path d="M 11 7.2 L 16.5 12 L 11 16.8" stroke="#F9B4DB" stroke-opacity="0.7" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 33 7.2 L 38.5 12 L 33 16.8" stroke="#FFB2CA" stroke-opacity="0.92" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Central crimson-rose 4-point star prism -->
+  <path d="M 22 1.8 L 24.4 9.0 L 31.6 12.0 L 24.4 15.0 L 22 22.2 L 19.6 15.0 L 12.4 12.0 L 19.6 9.0 Z" fill="url(#apCore)"/>
+  <circle cx="22" cy="12" r="2.0" fill="#FFFFFF"/>
+  <!-- Leading pointer spark on the right -->
+  <circle cx="43" cy="12" r="1.4" fill="#FFF5FC"/>
+</svg>

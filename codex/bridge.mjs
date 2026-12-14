@@ -5,6 +5,7 @@ import { effortSliderScript } from './effort-slider/bundle.mjs';
 import { frameScript } from './frame.mjs';
 import { chatMenuIconsScript } from './chat-menu-icons.mjs';
 import { quotaIconScript } from './quota-icon.mjs';
+import { collectTinyFishCards, syncTinyFishCards } from './tinyfish-card.mjs';
 
 export const script = readFileSync(new URL('./inject.js', import.meta.url), 'utf8').replace('/* NERI_THEME_CSS */', readFileSync(new URL('./neri-theme.css', import.meta.url), 'utf8')).replace('/* NERI_QUOTA_SCRIPT */',quotaIconScript).replace('/* NERI_FRAME_SCRIPT */',frameScript).replace('/* NERI_CHAT_MENU_ICONS */',chatMenuIconsScript);
 // 本地素材统一前缀；随插件移动，不依赖用户的临时素材目录。
@@ -60,7 +61,8 @@ export function createCodexBridge({ settings, port = 9340 }) {
     const session = entry.session;
     // The steady-state check drains user actions without rescanning the shell or rebuilding its styles.
     let state = await session.evaluate(`window.__codexPrism?.themeOnly && window.__codexPrismPanel && window.__codexEffortSlider
-      ? {actions:[...window.__codexPrism.drain(),...window.__codexPrismPanel.drain()],open:window.__codexPrismPanel.isOpen}
+      ? {actions:[...window.__codexPrism.drain(),...window.__codexPrismPanel.drain()],open:window.__codexPrismPanel.isOpen,
+         cards:document.documentElement.hasAttribute('data-codex-prism') ? ${collectTinyFishCards} : []}
       : null`);
     if (!state) {
       if (!await session.evaluate(`Boolean(document.querySelector('[data-app-shell-frame]'))`)) return false;
@@ -77,6 +79,10 @@ export function createCodexBridge({ settings, port = 9340 }) {
     }
     const config = settings.getConfig();
     if (entry.config !== config) await apply(entry, config);
+    if (config.skinEnabled && (state.cards?.length || entry.hadTinyFishCards)) {
+      await syncTinyFishCards(session, port, state.cards || []);
+    }
+    entry.hadTinyFishCards = Boolean(config.skinEnabled && state.cards?.length);
     if (open && !state.open) {
       await session.evaluate('window.__codexPrismPanel.toggle()');
       state.open = true;

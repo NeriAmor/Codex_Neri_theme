@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none">
+  <defs>
+    <radialGradient id="csAura" cx="22" cy="22" r="19" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E04472" stop-opacity="0.34"/>
+      <stop offset="52%" stop-color="#6B255E" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#141022" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="csRing" x1="4" y1="4" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="48%" stop-color="#F9B4DB"/>
+      <stop offset="100%" stop-color="#8A63C9"/>
+    </linearGradient>
+    <linearGradient id="csCore" x1="15" y1="15" x2="29" y2="29" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF2FA"/>
+      <stop offset="42%" stop-color="#FF96B4"/>
+      <stop offset="100%" stop-color="#C92A5B"/>
+    </linearGradient>
+  </defs>
+  <!-- Soft deep starry aura (no solid traffic-sign disc) -->
+  <circle cx="22" cy="22" r="19" fill="url(#csAura)"/>
+  <!-- Outer broken celestial astrolabe arcs -->
+  <path d="M 10.5 7.2 A 18.2 18.2 0 0 1 36.8 11.5" stroke="url(#csRing)" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M 33.5 36.8 A 18.2 18.2 0 0 1 7.2 32.5" stroke="url(#csRing)" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- Fine dashed precision scale ring -->
+  <circle cx="22" cy="22" r="14.5" stroke="#D2C2E6" stroke-opacity="0.45" stroke-width="0.9" stroke-dasharray="2.5 3"/>
+  <!-- Tilted starlight orbit ring -->
+  <ellipse cx="22" cy="22" rx="18.2" ry="6.6" transform="rotate(-32 22 22)" stroke="url(#csRing)" stroke-opacity="0.82" stroke-width="1.15"/>
+  <!-- Cardinal micro light-blades locking the core -->
+  <path d="M 22 3.8 L 23.1 9.6 L 22 11.4 L 20.9 9.6 Z" fill="#FFF5FC"/>
+  <path d="M 22 40.2 L 23.1 34.4 L 22 32.6 L 20.9 34.4 Z" fill="#F9B4DB"/>
+  <path d="M 3.8 22 L 9.6 20.9 L 11.4 22 L 9.6 23.1 Z" fill="#F9B4DB"/>
+  <path d="M 40.2 22 L 34.4 20.9 L 32.6 22 L 34.4 23.1 Z" fill="#FFF5FC"/>
+  <!-- Faceted diamond stop crystal core -->
+  <path d="M 22 13.6 L 30.4 22 L 22 30.4 L 13.6 22 Z" fill="url(#csCore)" stroke="#FFFFFF" stroke-width="1.05" stroke-linejoin="round"/>
+  <!-- Inner bright stop prism facet -->
+  <path d="M 22 17.4 L 26.6 22 L 22 26.6 L 17.4 22 Z" fill="#FFF5FC" fill-opacity="0.82"/>
+  <circle cx="22" cy="22" r="1.4" fill="#E04472"/>
+  <!-- Orbiting micro star -->
+  <circle cx="36.2" cy="13.2" r="1.45" fill="#FFF5FC"/>
+  <circle cx="7.8" cy="30.8" r="1.2" fill="#FF96B4"/>
+</svg>

@@ -56,7 +56,7 @@ try {
   const luminance=rgb=>rgb.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
   const blend=(front,back,a)=>front.map((v,i)=>v*a+back[i]*(1-a));
   const veil=paint.backdrop.match(/\d+/g).map(Number);
-  const main=blend(light?[247,249,252]:[18,20,24],veil,opacity);
+  const main=blend(light?[247,249,252]:[21,18,38],veil,opacity);
   const contrast=(fg,bg)=>{const f=luminance(fg),b=luminance(blend(bg,main,opacity));return (Math.max(f,b)+.05)/(Math.min(f,b)+.05);};
   const text=light?[32,22,41]:[237,230,240];
   report.contrast={assistant:contrast(text,colors.assistant.split(',').map(Number)),user:contrast(text,colors.user.split(',').map(Number)),composer:contrast(text,colors.composer.split(',').map(Number))};

@@ -34,12 +34,13 @@ for(const target of selectCodexTargets(all)){
       const image=new Image();
       image.src=style.backgroundImage.match(/url\\("(.*?)"\\)/)?.[1]||'';
       await image.decode();
-      return {dark,width:image.naturalWidth,height:image.naturalHeight,size:style.backgroundSize,
-        attachment:style.backgroundAttachment,filter:style.filter,blur:style.backdropFilter,
+      return {dark,width:image.naturalWidth,height:image.naturalHeight,size:style.backgroundSize.split(', ').at(-1),
+        attachment:style.backgroundAttachment.split(', ').at(-1),filter:style.filter,blur:style.backdropFilter,
+        tinted:style.backgroundImage.startsWith('radial-gradient') && style.backgroundColor==='rgb(22, 19, 40)',
         snowStairs:image.src.endsWith('neri_backdrop_snow_stairs.webp')};
     })()`, {awaitPromise:true});
     if (art.dark) {
-      assert.deepEqual(art,{dark:true,width:1280,height:720,size:'cover',attachment:'fixed',filter:'none',blur:'none',snowStairs:true});
+      assert.deepEqual(art,{dark:true,width:1280,height:720,size:'cover',attachment:'fixed',filter:'none',blur:'none',tinted:true,snowStairs:true});
     } else {
       assert.equal(art.image,'none');
     }

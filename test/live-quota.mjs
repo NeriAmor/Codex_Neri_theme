@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import {writeFileSync} from 'node:fs';
 import {CdpSession,listCdpTargets} from '../sidecars/prism_studio/cdp-bridge.mjs';
 
-const target=(await listCdpTargets(9340)).find(t=>t.url==='app://-/index.html');
+import {runningService} from '../codex/service-client.mjs';
+const service=await runningService();
+const target=(await listCdpTargets(service.state.host.port)).find(t=>t.url==='app://-/index.html');
 const session=await CdpSession.connect(target.webSocketDebuggerUrl);
 try {
   const report=await session.evaluate(`(async()=>{

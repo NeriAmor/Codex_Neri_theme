@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none">
+  <defs>
+    <radialGradient id="svAura" cx="22" cy="22" r="19" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E04472" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#6B255E" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#141022" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="svRing" x1="4" y1="4" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="48%" stop-color="#F9B4DB"/>
+      <stop offset="100%" stop-color="#8A63C9"/>
+    </linearGradient>
+    <linearGradient id="svBar" x1="22" y1="12" x2="22" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="48%" stop-color="#FFB2CA"/>
+      <stop offset="100%" stop-color="#E04472"/>
+    </linearGradient>
+  </defs>
+  <circle cx="22" cy="22" r="19" fill="url(#svAura)"/>
+  <!-- Outer broken celestial astrolabe arcs -->
+  <path d="M 10.5 7.2 A 18.2 18.2 0 0 1 36.8 11.5" stroke="url(#svRing)" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M 33.5 36.8 A 18.2 18.2 0 0 1 7.2 32.5" stroke="url(#svRing)" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- Fine dashed precision scale ring -->
+  <circle cx="22" cy="22" r="14.5" stroke="#D2C2E6" stroke-opacity="0.42" stroke-width="0.9" stroke-dasharray="2.5 3"/>
+  <!-- Tilted starlight orbit ring -->
+  <ellipse cx="22" cy="22" rx="18.2" ry="6.4" transform="rotate(-32 22 22)" stroke="url(#svRing)" stroke-opacity="0.78" stroke-width="1.1"/>
+  <!-- Starry voice waveform crystal bars -->
+  <rect x="12.6" y="19.6" width="2.2" height="4.8" rx="1.1" fill="#F9B4DB"/>
+  <rect x="16.7" y="15.8" width="2.3" height="12.4" rx="1.15" fill="url(#svBar)"/>
+  <rect x="20.85" y="12.6" width="2.3" height="18.8" rx="1.15" fill="url(#svBar)" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="0.45"/>
+  <rect x="25.0" y="16.2" width="2.3" height="11.6" rx="1.15" fill="url(#svBar)"/>
+  <rect x="29.2" y="19.6" width="2.2" height="4.8" rx="1.1" fill="#F9B4DB"/>
+  <!-- Orbiting micro stars -->
+  <circle cx="36.2" cy="13.2" r="1.45" fill="#FFF5FC"/>
+  <circle cx="7.8" cy="30.8" r="1.2" fill="#FF96B4"/>
+</svg>

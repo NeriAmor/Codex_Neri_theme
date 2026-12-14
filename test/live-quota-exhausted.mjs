@@ -37,34 +37,32 @@ try{
  const nativeWarning=await session.evaluate(`(async()=>{
    const button=document.querySelector('button[aria-label="用量"],button[aria-label="Usage"]');
    const native=button.querySelector('[data-neri-quota-slot] > svg:not([data-neri-quota])');
-   function findArtworkClass(rules) {
-     for (const rule of rules) {
-       const match=rule.selectorText?.match(/^\\.(artwork-[\\w-]+)$/);
-       if(match&&rule.style.position==='absolute')return match[1];
-       if(rule.cssRules){const found=findArtworkClass(rule.cssRules);if(found)return found;}
-     }
-   }
-   let artworkClass;
-   for(const sheet of document.styleSheets){
-     try {artworkClass=findArtworkClass(sheet.cssRules);} catch {}
-     if(artworkClass)break;
-   }
-   if(!artworkClass)throw Error('Native quota artwork positioning class not found');
-   const slot=document.createElement('span');
-   slot.className=artworkClass;
+   const symbolSlot=[...native.parentElement.children].find(element=>
+     element.tagName==='SPAN'&&element.querySelector(':scope > svg')&&getComputedStyle(element).position==='absolute');
+   if(!symbolSlot)throw Error('Native quota symbol overlay not found');
+   const slot=symbolSlot.cloneNode(false);
    const warning=document.createElementNS('http://www.w3.org/2000/svg','svg');
    warning.setAttribute('viewBox','0 0 28 28');
    warning.innerHTML='<g transform="translate(7 7) scale(.875)"><rect x="7" y="2.5" width="2" height="7" rx="1"/><circle cx="8" cy="12.25" r="1.25"/></g>';
    button.setAttribute('aria-description','5 小时用量：剩余 80%；每周用量：剩余 70%');
    slot.append(warning);
-   native.replaceWith(slot);
+   const placeholder=document.createElementNS('http://www.w3.org/2000/svg','svg');
+   placeholder.innerHTML='<circle cx="14" cy="14" r="13" stroke="gray"/>';
+   native.replaceWith(placeholder);
+   symbolSlot.replaceWith(slot);
    try {
-     await new Promise(resolve=>requestAnimationFrame(resolve));
+     // Let the mutation observer and its queued icon update run before measuring.
+     await Promise.resolve();
+     await Promise.resolve();
      const icon=button.querySelector('[data-quota-state="exhausted"]');
      const r=icon?.getBoundingClientRect(),b=button.getBoundingClientRect();
-     const centered=!!r&&Math.abs(r.x+r.width/2-b.x-b.width/2)<1&&Math.abs(r.y+r.height/2-b.y-b.height/2)<1;
-     return {centered,position:getComputedStyle(slot).position,mark:!!icon?.querySelector('[data-quota-part="exhausted-mark"]'),hidden:getComputedStyle(warning).opacity==='0',count:button.querySelectorAll('[data-neri-quota]').length};
-   } finally { slot.replaceWith(native); }
+     const center=new DOMPoint(32,29).matrixTransform(icon.getScreenCTM());
+     const centered=!!r&&Math.abs(center.x-b.x-b.width/2)<.5&&Math.abs(center.y-b.y-b.height/2)<.5&&Math.abs(r.x+r.width/2-b.x-b.width/2)<1&&Math.abs(r.y+r.height/2-b.y-b.height/2)<1;
+     return {centered,position:getComputedStyle(slot).position,mark:!!icon?.querySelector('[data-quota-part="exhausted-mark"]'),hidden:getComputedStyle(slot).opacity==='0'&&getComputedStyle(placeholder).opacity==='0',count:button.querySelectorAll('[data-neri-quota]').length};
+   } finally {
+     slot.replaceWith(symbolSlot);
+     placeholder.replaceWith(native);
+   }
  })()`,{awaitPromise:true});
  check(nativeWarning,{centered:true,position:'absolute',mark:true,hidden:true,count:1});await wait();check((await read()).state,'normal');
  const report={checks,failures:0,menuInExhaustedState:true,zeroLayoutShift:true,realQuotaUnchanged:true,note:'Temporary DOM display attributes only; original attributes restored in finally.'};

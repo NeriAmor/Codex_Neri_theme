@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="mr_orb_fill" x1="6" y1="6" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#583C82"/>
+      <stop offset="100%" stop-color="#251940"/>
+    </linearGradient>
+    <linearGradient id="mr_orb_stroke" x1="6" y1="6" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#DFCCF4"/>
+      <stop offset="100%" stop-color="#A680D6"/>
+    </linearGradient>
+    <linearGradient id="mr_rose_fill" x1="17" y1="5" x2="27" y2="15" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE6F4"/>
+      <stop offset="50%" stop-color="#F078B6"/>
+      <stop offset="100%" stop-color="#A83676"/>
+    </linearGradient>
+  </defs>
+  <!-- Top-left orb -->
+  <circle cx="10.2" cy="10.2" r="4.4" fill="url(#mr_orb_fill)" stroke="url(#mr_orb_stroke)" stroke-width="1.6"/>
+  <circle cx="8.9" cy="8.9" r="1.1" fill="#FFFFFF" fill-opacity="0.88"/>
+  <!-- Top-right Neri rose-crystal orb with star highlight -->
+  <circle cx="21.8" cy="10.2" r="4.5" fill="url(#mr_rose_fill)" stroke="#FFF2FA" stroke-width="1.5"/>
+  <path d="M21.8 7.6L22.4 9.6L24.4 10.2L22.4 10.8L21.8 12.8L21.2 10.8L19.2 10.2L21.2 9.6Z" fill="#FFFFFF"/>
+  <!-- Bottom-left orb -->
+  <circle cx="10.2" cy="21.8" r="4.4" fill="url(#mr_orb_fill)" stroke="url(#mr_orb_stroke)" stroke-width="1.6"/>
+  <circle cx="8.9" cy="20.5" r="1.1" fill="#FFFFFF" fill-opacity="0.82"/>
+  <!-- Bottom-right orb -->
+  <circle cx="21.8" cy="21.8" r="4.4" fill="url(#mr_orb_fill)" stroke="url(#mr_orb_stroke)" stroke-width="1.6"/>
+  <circle cx="20.5" cy="20.5" r="1.1" fill="#F8C4E8" fill-opacity="0.88"/>
+</svg>
